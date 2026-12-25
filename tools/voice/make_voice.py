@@ -25,6 +25,8 @@ from phrases import CLIPS
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent.parent / 'voice'
 GOOD_TAKES, MAX_TAKES = 3, 25
+DEVICE = 'cuda' if torch.cuda.device_count() else 'cpu'
+DTYPE = torch.float16 if DEVICE == 'cuda' else torch.float32
 LEAD_IN = 'טוֹב. '  # spoken first and cut off, because the start of a very short text comes out clipped
 ASCII_TO_IPA = {'dZ': 'dʒ', 'tS': 'tʃ', 'S': 'ʃ', 'Z': 'ʒ', 'q': 'ʔ', "'": 'ˈ', 'r': 'ʁ', 'x': 'χ', 'g': 'ɡ'}
 VOWELS = 'aeiou'
@@ -60,23 +62,29 @@ def cut(x, sr):
     return None
 
 
-def sounds(word):
-    """Drops the differences that are not mistakes in everyday Hebrew, such as ej/e and a silent ʔ or h."""
-    word = re.sub('[ˈʔh]', '', word).replace('w', 'v').replace('ej', 'e').replace('ij', 'i').replace('ji', 'i')
-    return re.sub('[^a-zʃʒχʁɡ]', '', word)
+def sounds(text):
+    """The sounds of a text, with stressed vowels in capitals.
 
-
-def stressed_vowel(word):
-    return sum(c in VOWELS for c in word[:word.index('ˈ')]) if 'ˈ' in word else None
+    Drops the differences that are not mistakes in everyday Hebrew, such as ej/e and a silent ʔ or h.
+    """
+    text = re.sub('ˈ(.)', lambda m: m[1].upper(), text)
+    text = re.sub('[^a-zAEIOUʃʒχʁɡ]', '', text.replace('h', '')).replace('w', 'v')
+    return re.sub('([eE])j', r'\1', re.sub('([iI])j|j([iI])', r'\1\2', text))
 
 
 def is_exact(heard, wanted):
-    heard = [w for w in heard.split() if sounds(w)]
+    """Compares sounds and not words, because the recognizer sometimes splits words elsewhere."""
+    heard = sounds(heard)
     for option in wanted.split('|'):
-        option = option.split()
-        if [sounds(w) for w in heard] == [sounds(w) for w in option] and all(
-                stressed_vowel(o) is None or stressed_vowel(h) in (None, stressed_vowel(o)) or sum(c in VOWELS for c in o) < 2
-                for h, o in zip(heard, option)):
+        if heard.lower() != sounds(option).lower():
+            continue
+        start, stress_is_right = 0, True
+        for word in map(sounds, option.split()):
+            said = heard[start:start + len(word)]
+            start += len(word)
+            if sum(c in VOWELS for c in word.lower()) > 1 and word != word.lower() and said != said.lower():
+                stress_is_right &= [c.isupper() for c in said] == [c.isupper() for c in word]
+        if stress_is_right:
             return True
     return False
 
@@ -92,20 +100,20 @@ def main():
     logging.disable(logging.WARNING)
     names = sys.argv[1:] or [n for n in CLIPS if not (OUT / f'{n}.mp3').exists()]
     tokenizer.add_hebrew_diacritics = lambda text: text  # phrases.py already has niqqud
-    voice = ChatterboxMultilingualTTS.from_pretrained(device='cuda', t3_model='v3')
+    voice = ChatterboxMultilingualTTS.from_pretrained(device=DEVICE, t3_model='v3')
     voice.prepare_conditionals(str(HERE / 'reference.wav'), exaggeration=0.55)
     processor = AutoProcessor.from_pretrained('renikud/whisper-he-ipa')
-    ear = AutoModelForSpeechSeq2Seq.from_pretrained('renikud/whisper-he-ipa', dtype=torch.float16).to('cuda').eval()
-    judge = torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True).to('cuda').eval()
+    ear = AutoModelForSpeechSeq2Seq.from_pretrained('renikud/whisper-he-ipa', dtype=DTYPE).to(DEVICE).eval()
+    judge = torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True).to(DEVICE).eval()
 
     @torch.inference_mode()
     def listen(x16):
         features = processor(np.pad(x16, 3200), sampling_rate=16000, return_tensors='pt').input_features
-        ids = ear.generate(features.to('cuda', torch.float16), language='he', task='transcribe', max_new_tokens=120)
+        ids = ear.generate(features.to(DEVICE, DTYPE), language='he', task='transcribe', max_new_tokens=120)
         heard = processor.batch_decode(ids, skip_special_tokens=True)[0]
         for a, b in ASCII_TO_IPA.items():
             heard = heard.replace(a, b)
-        return heard, float(judge(torch.from_numpy(x16).unsqueeze(0).to('cuda'), 16000))
+        return heard, float(judge(torch.from_numpy(x16).unsqueeze(0).to(DEVICE), 16000))
 
     failed = []
     for name in names:

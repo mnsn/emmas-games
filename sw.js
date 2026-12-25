@@ -2,7 +2,7 @@
 // The page and the .json lists come from the network first, so an update shows up on the next visit.
 // Fonts, icons and voice clips come from the cache first, and are refreshed in the background.
 const CACHE_PREFIX = 'emma-numbers-'; // other sites on this github.io address have caches of their own
-const CACHE = CACHE_PREFIX + 'v2';
+const CACHE = CACHE_PREFIX + 'v3';
 const PAGE = './';
 const CORE = [
   PAGE,

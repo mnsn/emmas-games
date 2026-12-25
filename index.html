@@ -142,7 +142,7 @@
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
       border-radius: 36px;
-      padding: clamp(28px, 5vw, 56px) clamp(24px, 6vw, 68px);
+      padding: clamp(14px, min(5vw, 5vh), 56px) clamp(20px, 6vw, 68px);
       text-align: center;
       box-shadow: 0 18px 45px rgba(45, 49, 66, 0.1), 0 0 0 6px rgba(255, 255, 255, 0.7);
       max-width: 580px;
@@ -150,13 +150,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: clamp(8px, 2.6vh, 24px);
     }
 
     .start-icons {
       display: flex;
       gap: 16px;
-      font-size: clamp(2.6rem, 6vw, 3.8rem);
+      font-size: clamp(1.8rem, min(6vw, 7vh), 3.8rem);
       animation: bounceSlow 2.8s ease-in-out infinite;
     }
 
@@ -166,7 +166,7 @@
     }
 
     .start-title {
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-size: clamp(1.8rem, min(8vw, 7vh), 3.4rem);
       font-weight: 800;
       color: #FF6B8B;
       text-shadow: 0 3px 0 rgba(255, 107, 139, 0.18);
@@ -174,7 +174,7 @@
     }
 
     .start-subtitle {
-      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-size: clamp(1rem, min(4.4vw, 3.2vh), 1.45rem);
       color: var(--text-soft);
     }
 
@@ -183,9 +183,9 @@
       color: #FFFFFF;
       border: none;
       border-radius: var(--btn-radius);
-      padding: clamp(18px, 3vw, 24px) clamp(42px, 8vw, 72px);
+      padding: clamp(10px, 2.8vh, 24px) clamp(42px, 8vw, 72px);
       font-family: var(--font-main);
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-size: clamp(1.4rem, min(7vw, 4.8vh), 2.2rem);
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 0 #249A42, 0 14px 28px rgba(52, 199, 89, 0.35);
@@ -202,13 +202,29 @@
       color: #FFFFFF;
       border: none;
       border-radius: var(--btn-radius);
-      padding: clamp(13px, 2.2vw, 18px) clamp(30px, 6vw, 48px);
+      padding: clamp(8px, 2vh, 18px) clamp(24px, 5vw, 44px);
       font-family: var(--font-main);
-      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-size: clamp(1.05rem, min(5vw, 3.4vh), 1.55rem);
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 0 #6D3FD6, 0 10px 22px rgba(139, 92, 246, 0.28);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .start-more {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(12px, 2vh, 18px);
+    }
+
+    @media (orientation: landscape) and (max-height: 620px) {
+      .start-card { max-width: 760px; }
+    }
+
+    .btn-album {
+      background: linear-gradient(180deg, #FFB45C 0%, #F98A1C 100%);
+      box-shadow: 0 6px 0 #C96A0A, 0 10px 22px rgba(249, 138, 28, 0.28);
     }
 
     .btn-learn:active {
@@ -263,6 +279,13 @@
       padding: 8px 18px;
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* On phones the stars and buttons need the whole row */
+    @media (max-width: 640px) {
+      #gameScreen .game-title-mini {
+        display: none;
+      }
     }
 
     /* Gear button positioned in top-left corner (in RTL, end of flex row) */
@@ -416,6 +439,13 @@
       font-size: clamp(4.5rem, 12vw, 6.5rem);
       line-height: 1;
       animation: bounceSlow 1.4s ease-in-out infinite;
+    }
+
+    .reward-emoji.is-number {
+      color: #8B5CF6;
+      font-family: var(--font-num);
+      font-size: clamp(6rem, 24vh, 10rem);
+      font-weight: 800;
     }
 
     .reward-title {
@@ -845,6 +875,330 @@
     }
 
     /* =========================================
+       "Put 4 strawberries in the basket"
+       ========================================= */
+    .give-stage {
+      --item: clamp(30px, min(7.6vw, 11vh), 88px);
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template: 'tray basket' auto 'tray done' auto / 1fr 1fr;
+      gap: clamp(8px, 2vh, 20px) clamp(12px, 3vw, 40px);
+      align-items: center;
+      justify-items: center;
+    }
+
+    @media (orientation: portrait) {
+      .give-stage {
+        --item: clamp(30px, min(14vw, 8vh), 92px);
+        grid-template: 'tray' auto 'basket' auto 'done' auto / 1fr;
+      }
+    }
+
+    .give-tray, .give-basket-items {
+      display: grid;
+      grid-template-columns: repeat(5, var(--item));
+      grid-auto-rows: var(--item);
+      gap: clamp(2px, 0.8vh, 8px);
+    }
+
+    .give-tray {
+      grid-area: tray;
+      padding: clamp(8px, 1.8vh, 18px);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 28px rgba(45, 49, 66, 0.07), inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+    }
+
+    .give-slot {
+      display: flex;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgba(45, 49, 66, 0.07);
+    }
+
+    .give-item {
+      position: relative;
+      width: var(--item);
+      height: var(--item);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(var(--item) * 0.74);
+      line-height: 1;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .give-item.sliding {
+      pointer-events: none;
+    }
+
+    .give-item.dragging {
+      z-index: 30;
+      cursor: grabbing;
+    }
+
+    .give-item.counted {
+      filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.8));
+    }
+
+    .give-basket {
+      grid-area: basket;
+      position: relative;
+      margin-top: calc(var(--item) * 0.55);
+      padding: clamp(6px, 1.4vh, 14px) clamp(10px, 2vw, 20px) clamp(10px, 2vh, 20px);
+      border: clamp(5px, 1vh, 9px) solid #B9803F;
+      border-radius: 16px 16px 46px 46px;
+      background: repeating-linear-gradient(90deg, #F3D9A8 0 18px, #EBCB91 18px 36px);
+      box-shadow: 0 10px 22px rgba(120, 78, 30, 0.22);
+    }
+
+    /* The handle */
+    .give-basket::before {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 100%;
+      height: calc(var(--item) * 0.55);
+      border: clamp(5px, 1vh, 9px) solid #B9803F;
+      border-bottom: none;
+      border-radius: 999px 999px 0 0;
+    }
+
+    .give-basket-items {
+      min-height: calc(var(--item) * 2 + clamp(2px, 0.8vh, 8px));
+      align-content: end;
+    }
+
+    .give-tag {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + var(--item) * 0.08);
+      transform: translateX(-50%);
+      z-index: 2;
+      min-width: 1.7em;
+      padding: 0 0.3em;
+      border-radius: 0.5em;
+      background: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(45, 49, 66, 0.22);
+      color: var(--text-main);
+      font-family: var(--font-num);
+      font-size: calc(var(--item) * 0.56);
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .btn-give-done {
+      grid-area: done;
+      position: relative;
+      border: none;
+      border-radius: var(--btn-radius);
+      padding: clamp(8px, 1.8vh, 18px) clamp(28px, 5vw, 56px);
+      background: linear-gradient(180deg, #4CD964 0%, #34C759 100%);
+      box-shadow: 0 6px 0 #249A42, 0 10px 22px rgba(52, 199, 89, 0.3);
+      color: #FFFFFF;
+      font-family: var(--font-main);
+      font-size: clamp(1.15rem, min(4.6vw, 3.8vh), 1.9rem);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-give-done:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #249A42;
+    }
+
+    .give-basket.wrong-wiggle, .compare-panel.wrong-wiggle {
+      animation: gentleWiggle 0.48s ease-in-out;
+    }
+
+    .look-here .give-item {
+      animation: lookHere 0.6s ease-in-out 3;
+    }
+
+    @keyframes lookHere {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-14%) rotate(-6deg); }
+    }
+
+    /* =========================================
+       "Where are there more?"
+       ========================================= */
+    .compare-stage {
+      flex: 0 1 auto;
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 3vw, 40px);
+      padding: 6px;
+    }
+
+    .compare-panel {
+      position: relative;
+      height: clamp(170px, 48vh, 420px);
+      padding: 10px 6px clamp(34px, 8vh, 72px);
+      border: clamp(5px, 0.9vw, 9px) solid #FF85A1;
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 28px rgba(45, 49, 66, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+
+    .compare-panel.side-1 {
+      border-color: #8B5CF6;
+    }
+
+    .compare-panel.fade-other {
+      opacity: 0.45;
+    }
+
+    .compare-items {
+      display: grid;
+      grid-template-columns: repeat(var(--columns), auto);
+      gap: clamp(2px, 1vh, 12px) clamp(2px, 1.4vw, 18px);
+      pointer-events: none;
+    }
+
+    .compare-items .count-item {
+      font-size: clamp(1.6rem, min(9vw, 9.5vh), 4.6rem);
+      padding: 2px;
+    }
+
+    @media (orientation: portrait) and (max-width: 640px) {
+      .compare-items {
+        grid-template-columns: repeat(var(--narrow-columns), auto);
+      }
+      .compare-items .count-item {
+        font-size: min(13vw, 7.2vh);
+      }
+    }
+
+    .compare-number {
+      position: absolute;
+      bottom: clamp(2px, 1vh, 12px);
+      color: var(--text-main);
+      font-family: var(--font-num);
+      font-size: clamp(1.5rem, 6vh, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .compare-panel.show-number .compare-number {
+      opacity: 1;
+    }
+
+    .give-basket.correct-celebrate, .compare-panel.correct-celebrate {
+      animation: softCelebrate 0.7s ease-in-out infinite alternate;
+      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.9), 0 14px 36px rgba(255, 193, 7, 0.5);
+    }
+
+    @keyframes softCelebrate {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.035); }
+    }
+
+    .btn-give-done.teach-highlight, .compare-panel.teach-highlight {
+      box-shadow: 0 0 0 8px #FFE066, 0 0 28px rgba(255, 193, 7, 0.75);
+    }
+
+    .compare-panel .unicorn-pointer {
+      top: -10px;
+    }
+
+    /* =========================================
+       Sticker Album
+       ========================================= */
+    .album-stage {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2.4vh, 24px);
+    }
+
+    .album-grid {
+      --slot: clamp(38px, min(10.4vw, 21vh), 112px);
+      display: grid;
+      grid-template-columns: repeat(8, var(--slot));
+      grid-auto-rows: var(--slot);
+      gap: clamp(4px, 1.2vh, 14px);
+    }
+
+    @media (orientation: portrait) {
+      .album-grid {
+        --slot: clamp(38px, min(20.5vw, 11vh), 130px);
+        grid-template-columns: repeat(4, var(--slot));
+      }
+    }
+
+    .album-slot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 26%;
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 0 0 3px rgba(139, 92, 246, 0.14);
+      color: rgba(45, 49, 66, 0.2);
+      font-family: var(--font-num);
+      font-size: calc(var(--slot) * 0.46);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .album-slot.owned {
+      color: var(--text-main);
+      background: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(45, 49, 66, 0.12);
+      font-size: calc(var(--slot) * 0.62);
+      cursor: pointer;
+    }
+
+    .album-slot.counted {
+      background: #FFF4C7;
+      animation: popBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .album-times {
+      position: absolute;
+      bottom: -4px;
+      left: -4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #8B5CF6;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      direction: ltr;
+    }
+
+    .album-next {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 16px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-soft);
+      font-size: clamp(1rem, 2.6vh, 1.35rem);
+      font-weight: 700;
+    }
+
+    /* =========================================
        Number Cards Grid
        ========================================= */
     .cards-grid {
@@ -1100,6 +1454,20 @@
       background: #F1F5F9;
       padding: 5px;
       border-radius: 16px;
+    }
+
+    .segmented-control.wraps {
+      flex-wrap: wrap;
+    }
+
+    .segmented-control.wraps .seg-btn {
+      flex: 1 1 30%;
+    }
+
+    .setting-note {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text-soft);
     }
 
     .seg-btn {
@@ -1422,7 +1790,7 @@
   <div id="rewardOverlay" class="reward-overlay hidden" role="dialog" aria-modal="true">
     <div class="reward-card">
       <div id="rewardEmoji" class="reward-emoji">🦄</div>
-      <div class="reward-title">כל הכבוד אמה!</div>
+      <div id="rewardTitle" class="reward-title">כל הכבוד אמה!</div>
       <div id="rewardSub" class="reward-sub">אספת 5 כוכבים וזכית במדבקה חדשה!</div>
     </div>
   </div>
@@ -1443,7 +1811,10 @@
         <h1 class="start-title">המספרים של אמה</h1>
         <p class="start-subtitle">בואי נשחק, נספור ונמצא מספרים ביחד!</p>
         <button id="btnStartGame" class="btn-play" type="button">בואי נשחק!</button>
-        <button id="btnStartLearn" class="btn-learn" type="button">בואי נכיר מספרים 🦄</button>
+        <div class="start-more">
+          <button id="btnStartLearn" class="btn-learn" type="button">בואי נכיר מספרים 🦄</button>
+          <button id="btnOpenAlbum" class="btn-learn btn-album" type="button">המדבקות שלי 🎁</button>
+        </div>
       </div>
     </section>
 
@@ -1484,6 +1855,19 @@
 
         <!-- Interactive Counting Objects (shown in Count mode) -->
         <div id="countStage" class="count-stage hidden" aria-label="פריטים לספירה"></div>
+
+        <!-- "Put 4 strawberries in the basket" -->
+        <div id="giveStage" class="give-stage hidden">
+          <div id="giveTray" class="give-tray" aria-label="מגש"></div>
+          <div id="giveBasket" class="give-basket" aria-label="סל">
+            <span id="giveTag" class="give-tag"></span>
+            <div id="giveBasketItems" class="give-basket-items"></div>
+          </div>
+          <button id="btnGiveDone" class="btn-give-done" type="button">✔ סיימתי</button>
+        </div>
+
+        <!-- "Where are there more?" -->
+        <div id="compareStage" class="compare-stage hidden"></div>
 
         <!-- Big Chunky Number Cards -->
         <div id="cardsGrid" class="cards-grid cols-4"></div>
@@ -1531,6 +1915,25 @@
       </main>
     </section>
 
+    <!-- =========================================
+         2c. Sticker Album
+         ========================================= -->
+    <section id="albumScreen" class="screen hidden">
+      <header class="top-bar">
+        <div class="game-title-mini">המדבקות של אמה 🦄</div>
+        <button id="btnBackHomeFromAlbum" class="btn-home" type="button" aria-label="מסך הבית" title="מסך הבית">
+          🏠
+        </button>
+      </header>
+      <main class="album-stage">
+        <div id="albumGrid" class="album-grid"></div>
+        <div class="album-next">
+          <div id="albumStars" class="star-track"></div>
+          <span id="albumNext"></span>
+        </div>
+      </main>
+    </section>
+
   </div>
 
   <!-- =========================================
@@ -1547,19 +1950,23 @@
       <div class="setting-group">
         <span class="setting-label">טווח מספרים</span>
         <div class="segmented-control" data-setting="maxNumber">
-          <button type="button" class="seg-btn" data-value="5">1–5</button>
-          <button type="button" class="seg-btn" data-value="10">1–10</button>
-          <button type="button" class="seg-btn" data-value="20">1–20</button>
+          <button type="button" class="seg-btn" data-value="auto">אוטומטי</button>
+          <button type="button" class="seg-btn" data-value="5" dir="ltr">1–5</button>
+          <button type="button" class="seg-btn" data-value="10" dir="ltr">1–10</button>
+          <button type="button" class="seg-btn" data-value="20" dir="ltr">1–20</button>
         </div>
+        <p id="rangeNote" class="setting-note"></p>
       </div>
 
       <!-- Game Mode -->
       <div class="setting-group">
         <span class="setting-label">מצב משחק</span>
-        <div class="segmented-control" data-setting="mode">
+        <div class="segmented-control wraps" data-setting="mode">
+          <button type="button" class="seg-btn" data-value="mixed">כל המשחקים</button>
           <button type="button" class="seg-btn" data-value="find">זיהוי מספר</button>
           <button type="button" class="seg-btn" data-value="count">ספירה</button>
-          <button type="button" class="seg-btn" data-value="mixed">משולב</button>
+          <button type="button" class="seg-btn" data-value="give">לשים בסל</button>
+          <button type="button" class="seg-btn" data-value="compare">איפה יש יותר</button>
         </div>
       </div>
 
@@ -1685,7 +2092,10 @@
       };
 
       const COUNT_EMOJIS = ['🐶', '🐱', '🦋', '🍓', '🎈', '🦄', '🐥', '🌸'];
-      const REWARD_STICKERS = ['🦄', '🦋', '🌈', '👑', '🧁', '🐬', '🌸', '🎀', '🐞', '🌟', '🐱', '🍓'];
+      const REWARD_STICKERS = [
+        '🦄', '🦋', '🌈', '👑', '🧁', '🐬', '🌸', '🎀', '🐞', '🌟', '🐱', '🍓',
+        '🐢', '🦊', '🐼', '🍭', '🚀', '🐙', '🌻', '🦖', '🍦', '🎠', '🐳', '🦉'
+      ];
 
       // Kid-friendly SVG stroke paths (viewBox 0 0 100 120) matching how digits are drawn in Israel
       const DIGIT_STROKES = {
@@ -1710,8 +2120,9 @@
       const PROGRESS_KEY = 'emma_numbers_progress_v1';
 
       const DEFAULT_SETTINGS = {
-        maxNumber: 10,
-        mode: 'mixed',      // 'find' | 'count' | 'mixed'
+        version: 3,
+        maxNumber: 'auto',  // 'auto' (grows with her, see progress.level) | 5 | 10 | 20
+        mode: 'mixed',      // 'mixed' | 'find' | 'count' | 'give' | 'compare'
         cardCount: 4,       // 3 | 4
         voiceMode: 'natural', // 'natural' (clips in voice/) | 'device' (the tablet's own speech)
         speechRate: 1.0,    // device voice only; 1.0 avoids Android TTS time-stretch robotic distortion
@@ -1726,7 +2137,10 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return { ...DEFAULT_SETTINGS };
-          return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+          const stored = JSON.parse(raw);
+          // The automatic range is new. Older settings move to it once, unless 1–20 was chosen on purpose.
+          if (!stored.version && stored.maxNumber !== 20) stored.maxNumber = 'auto';
+          return { ...DEFAULT_SETTINGS, ...stored, version: DEFAULT_SETTINGS.version };
         } catch (e) {
           return { ...DEFAULT_SETTINGS };
         }
@@ -1743,19 +2157,23 @@
       let progress = loadProgress();
 
       function loadProgress() {
-        const empty = { stars: 0, stickers: [], misses: {} };
+        let stored = {};
         try {
-          const raw = localStorage.getItem(PROGRESS_KEY);
-          if (!raw) return empty;
-          const parsed = JSON.parse(raw);
-          return {
-            stars: Number(parsed.stars) || 0,
-            stickers: Array.isArray(parsed.stickers) ? parsed.stickers : [],
-            misses: parsed.misses && typeof parsed.misses === 'object' ? parsed.misses : {} // number -> 0-4
-          };
-        } catch (e) {
-          return empty;
-        }
+          stored = JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+        } catch (e) {}
+        const number = (value, min, max, fallback) => Math.min(max, Math.max(min, Number(value) || fallback));
+        const map = (value) => (value && typeof value === 'object' ? value : {});
+        const level = number(stored.level, 3, 20, 5);
+        return {
+          stars: number(stored.stars, 0, 4, 0),
+          stickers: Array.isArray(stored.stickers) ? stored.stickers : [],
+          misses: map(stored.misses),   // number -> recent mistakes, 0-4
+          hits: map(stored.hits),       // number -> first-try successes, 0-3
+          level,                        // highest number in the game when the range is automatic
+          bestLevel: number(stored.bestLevel, level, 20, level),
+          streak: number(stored.streak, -3, 99, 0), // first-try successes in a row, or mistakes when negative
+          compareSkill: number(stored.compareSkill, 0, 12, 0)
+        };
       }
 
       function saveProgress() {
@@ -2202,6 +2620,51 @@
           return { clips: [`counted_${num}`], text: `יפה! ספרת ${word}. איפה המספר ${word}?` };
         },
 
+        give(num, kind) {
+          return { clips: [`give_${kind.id}_${num}`], text: `${getSpokenName()}, שימי ${kind.amounts[num - 1]} בסל!` };
+        },
+
+        fixBasket(hasTooFew, request) {
+          const comment = hasTooFew ? 'עוד לא מספיק. תוסיפי עוד!' : 'אופס, יש יותר מדי! בואי נוציא קצת.';
+          return { clips: [hasTooFew ? 'too_few' : 'too_many', ...request.clips], text: `${comment} ${request.text}` };
+        },
+
+        pressGreen() {
+          return { clips: ['press_green'], text: 'מוכנה? לחצי על הכפתור הירוק!' };
+        },
+
+        compare(isLess) {
+          return { clips: [isLess ? 'less_ask' : 'more_ask'], text: `${getSpokenName()}, איפה יש ${isLess ? 'פחות' : 'יותר'}?` };
+        },
+
+        compareAgain(isLess) {
+          return { clips: [isLess ? 'less_again' : 'more_again'], text: `אז איפה יש ${isLess ? 'פחות' : 'יותר'}?` };
+        },
+
+        comparePraise(isLess) {
+          return {
+            parent: this.success(1, 'find').parent,
+            clips: [isLess ? 'less_yes' : 'more_yes'],
+            text: `נכון! כאן יש ${isLess ? 'פחות' : 'יותר'}!`
+          };
+        },
+
+        compareTeach(isLess) {
+          return { clips: [isLess ? 'less_here' : 'more_here'], text: `הנה, כאן יש ${isLess ? 'פחות' : 'יותר'}! לחצי כאן.` };
+        },
+
+        newNumber(num) {
+          return {
+            clips: ['new_number', `here_${num}`, `hint_${num}`],
+            text: `${getSpokenName()}, יש מספר חדש! הנה המספר ${HEBREW_NUMBERS[num]}! ${NUMBER_SHAPE_HINTS[num]}`
+          };
+        },
+
+        album(isEmpty) {
+          return isEmpty
+            ? { clips: ['album_empty'], text: 'עוד אין מדבקות. בואי נשחק!' }
+            : { clips: ['album_open'], text: `${getSpokenName()}, תראי איזה מדבקות יפות!` };
+        },
         reward() {
           return { clips: ['reward'], text: `וואו, ${getSpokenName()}! חמישה כוכבים! הנה מדבקה חדשה!` };
         },
@@ -2220,22 +2683,38 @@
       };
 
       // Fetches what this round may say, so answers to her taps start immediately
-      function preloadRoundClips(choices) {
+      function preloadRoundClips() {
         if (settings.voiceMode !== 'natural') return;
-        const names = ['tap_it', `yes_${targetNumber}`, `look_${targetNumber}`, `here_${targetNumber}`, `hint_${targetNumber}`];
-        choices.forEach(num => names.push(`this_${num}`));
-        if (currentRoundType === 'count') {
-          names.push('count_together', 'so_how_many', `counted_${targetNumber}`);
-          for (let n = 1; n <= targetNumber; n++) names.push(`num_${n}`);
+        const names = ['count_together'];
+        const addNumbers = (last) => {
+          for (let n = 1; n <= last; n++) names.push(`num_${n}`);
+        };
+        if (currentRoundType === 'compare') {
+          names.push(...Phrases.comparePraise(asksForLess).clips, ...Phrases.compareAgain(asksForLess).clips, ...Phrases.compareTeach(asksForLess).clips);
+          addNumbers(COMPARE_MAX);
+        } else {
+          names.push(`yes_${targetNumber}`);
+          if (currentRoundType === 'give') {
+            names.push('too_few', 'too_many', 'press_green');
+            addNumbers(TRAY_SIZE);
+          } else {
+            names.push('tap_it', `look_${targetNumber}`, `here_${targetNumber}`, `hint_${targetNumber}`);
+            Array.from(cardsGrid.children).forEach(card => names.push(`this_${card.dataset.num}`));
+          }
+          if (currentRoundType === 'count') {
+            names.push('so_how_many', `counted_${targetNumber}`);
+            addNumbers(targetNumber);
+          }
         }
         names.forEach(loadNaturalClip);
       }
       /* =========================================
          6. Game State & Adaptive Selection
          ========================================= */
-      let currentRoundType = 'find'; // 'find' | 'count'
+      let currentRoundType = null; // 'find' | 'count' | 'give' | 'compare'
       let targetNumber = 1;
       let lastTargetNumber = null;
+      let newNumberToMeet = null; // set when the range grows, so the next round is about the new number
       let currentPhrase = null;
       let isRoundLocked = false;
       let countedCount = 0;
@@ -2250,18 +2729,62 @@
       let guidedCountFlow = null;
 
       const DOUBLE_TAP_MS = 800;
+      const LOWEST_LEVEL = 3;
+      const HIGHEST_LEVEL = 20;
+
+      // Digits that are easy to mix up
+      const LOOKALIKES = {
+        1: [7], 2: [5], 3: [8], 4: [7], 5: [2], 6: [9], 7: [1], 8: [3], 9: [6], 10: [1, 20],
+        11: [1, 17], 12: [2, 15], 13: [3, 18], 14: [4, 17], 15: [5, 12], 16: [6, 19], 17: [7, 11], 18: [8, 13], 19: [9, 16], 20: [2, 12]
+      };
 
       function isGuidedCounting() {
         return guidedCountFlow === flowId;
       }
 
+      function shuffle(items) {
+        const arr = Array.from(items);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function randomInt(min, max) {
+        return min + Math.floor(Math.random() * (max - min + 1));
+      }
+
+      // The highest number in the game right now
+      function topNumber() {
+        return settings.maxNumber === 'auto' ? progress.level : settings.maxNumber;
+      }
+
+      // Exploring is open further than the game itself
+      function topLearnNumber() {
+        return settings.maxNumber === 'auto' ? Math.max(10, progress.level) : settings.maxNumber;
+      }
+
+      let roundBag = [];
+
+      // Every game once, in a new order each time around, and never the same one twice in a row
+      function pickRoundType() {
+        if (settings.mode !== 'mixed') return settings.mode;
+        if (newNumberToMeet) return 'find';
+        if (roundBag.length === 0) {
+          roundBag = shuffle(['find', 'count', 'give', 'compare']);
+          if (roundBag[0] === currentRoundType) roundBag.push(roundBag.shift());
+        }
+        return roundBag.shift();
+      }
+
       // Numbers she missed come up more often, also after the game is closed and opened again
-      function pickTargetNumber() {
-        const max = settings.maxNumber;
+      function pickTargetNumber(max) {
         const candidates = [];
         for (let n = 1; n <= max; n++) {
           if (n === lastTargetNumber && max > 1) continue;
-          const weight = 1 + (Number(progress.misses[n]) || 0) * 1.4;
+          let weight = 1 + (Number(progress.misses[n]) || 0) * 1.4;
+          if (settings.maxNumber === 'auto' && n === progress.level && !progress.hits[n]) weight += 2;
           candidates.push({ num: n, weight });
         }
         const totalWeight = candidates.reduce((sum, c) => sum + c.weight, 0);
@@ -2273,21 +2796,51 @@
         return candidates[0].num;
       }
 
+      // While a number is new to her, the other cards look clearly different. Once she knows it,
+      // one of them is a lookalike, or the number right next to it when she counts.
       function pickChoices(target, count, max) {
-        const set = new Set([target]);
-        while (set.size < count && set.size < max) {
-          const candidate = Math.floor(Math.random() * max) + 1;
-          set.add(candidate);
+        const others = [];
+        for (let n = 1; n <= max; n++) {
+          if (n !== target) others.push(n);
         }
-        // Shuffle choices
-        const arr = Array.from(set);
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
+        const near = currentRoundType === 'count' ? [target - 1, target + 1] : LOOKALIKES[target];
+        const tricky = shuffle(others.filter(n => near.includes(n)));
+        const plain = shuffle(others.filter(n => !near.includes(n)));
+        const isKnown = progress.hits[target] >= 2;
+        const picked = isKnown ? [...tricky.slice(0, 1), ...plain, ...tricky.slice(1)] : [...plain, ...tricky];
+        return shuffle([target, ...picked.slice(0, count - 1)]);
       }
 
+      // Remembers what she knows. Returns the new number when the automatic range grows.
+      function recordResult(isFirstTry) {
+        if (currentRoundType === 'compare') {
+          if (isFirstTry) progress.compareSkill = Math.min(12, progress.compareSkill + 1);
+          return null;
+        }
+        // Only a first-try success clears an earlier miss. The answer that follows a hint does not.
+        if (isFirstTry && progress.misses[targetNumber] > 0) progress.misses[targetNumber] -= 1;
+        if (currentRoundType === 'give') return null;
+
+        const hits = progress.hits[targetNumber] || 0;
+        progress.hits[targetNumber] = isFirstTry ? Math.min(3, hits + 1) : Math.max(0, hits - 1);
+        progress.streak = isFirstTry ? Math.max(0, progress.streak) + 1 : Math.min(0, progress.streak) - 1;
+        if (settings.maxNumber !== 'auto') return null;
+
+        const successesNeeded = progress.level < 10 ? 4 : 6;
+        const knowsTopNumber = progress.hits[progress.level] > 0;
+        if (progress.streak >= successesNeeded && knowsTopNumber && progress.level < HIGHEST_LEVEL) {
+          progress.level += 1;
+          progress.streak = 0;
+          if (progress.level <= progress.bestLevel) return null; // she has met this number before
+          progress.bestLevel = progress.level;
+          return progress.level;
+        }
+        if (progress.streak <= -3 && progress.level > LOWEST_LEVEL) {
+          progress.level -= 1;
+          progress.streak = 0;
+        }
+        return null;
+      }
       /* =========================================
          7. DOM References
          ========================================= */
@@ -2305,14 +2858,30 @@
       const stickerBadge = document.getElementById('stickerBadge');
       const rewardOverlay = document.getElementById('rewardOverlay');
       const rewardEmoji = document.getElementById('rewardEmoji');
+      const rewardTitle = document.getElementById('rewardTitle');
       const rewardSub = document.getElementById('rewardSub');
       const btnSpeakAgain = document.getElementById('btnSpeakAgain');
       const hintBanner = document.getElementById('hintBanner');
       const hintText = document.getElementById('hintText');
       const hintDots = document.getElementById('hintDots');
       const countStage = document.getElementById('countStage');
+      const giveStage = document.getElementById('giveStage');
+      const giveTray = document.getElementById('giveTray');
+      const giveBasket = document.getElementById('giveBasket');
+      const giveBasketItems = document.getElementById('giveBasketItems');
+      const giveTag = document.getElementById('giveTag');
+      const btnGiveDone = document.getElementById('btnGiveDone');
+      const compareStage = document.getElementById('compareStage');
       const cardsGrid = document.getElementById('cardsGrid');
       const celebrationLayer = document.getElementById('celebrationLayer');
+
+      // Album DOM
+      const albumScreen = document.getElementById('albumScreen');
+      const albumGrid = document.getElementById('albumGrid');
+      const albumStars = document.getElementById('albumStars');
+      const albumNext = document.getElementById('albumNext');
+      const btnOpenAlbum = document.getElementById('btnOpenAlbum');
+      const btnBackHomeFromAlbum = document.getElementById('btnBackHomeFromAlbum');
 
       // Learn Screen DOM
       const learnGridWrap = document.getElementById('learnGridWrap');
@@ -2345,18 +2914,23 @@
       const studioStatus = document.getElementById('studioStatus');
       const deviceVoiceOptions = document.getElementById('deviceVoiceOptions');
       const noHebrewVoice = document.getElementById('noHebrewVoice');
+      const rangeNote = document.getElementById('rangeNote');
 
       /* =========================================
          8. Round Rendering, Star Progress & Interaction
          ========================================= */
-      function renderProgressBar() {
-        starTrack.innerHTML = '';
+      function renderStars(track) {
+        track.innerHTML = '';
         for (let i = 0; i < 5; i++) {
           const s = document.createElement('span');
           s.className = 'star-slot' + (i < progress.stars ? ' filled' : '');
           s.textContent = '⭐';
-          starTrack.appendChild(s);
+          track.appendChild(s);
         }
+      }
+
+      function renderProgressBar() {
+        renderStars(starTrack);
 
         if (progress.stickers.length > 0) {
           const latest = progress.stickers[progress.stickers.length - 1];
@@ -2391,41 +2965,42 @@
         hideHintBanner();
         renderProgressBar();
 
-        // Decide round type
-        if (settings.mode === 'mixed') {
-          currentRoundType = currentRoundType === 'find' ? 'count' : 'find';
-        } else {
-          currentRoundType = settings.mode;
-        }
+        currentRoundType = pickRoundType();
+        const hasCards = currentRoundType === 'find' || currentRoundType === 'count';
+        cardsGrid.classList.toggle('hidden', !hasCards);
+        countStage.classList.toggle('hidden', currentRoundType !== 'count');
+        giveStage.classList.toggle('hidden', currentRoundType !== 'give');
+        compareStage.classList.toggle('hidden', currentRoundType !== 'compare');
 
-        targetNumber = pickTargetNumber();
+        if (hasCards) startCardRound();
+        else if (currentRoundType === 'give') startGiveRound();
+        else startCompareRound();
+
+        say(currentPhrase);
+        preloadRoundClips();
+      }
+
+      // "Where is 7?" and "how many are there?"
+      function startCardRound() {
+        targetNumber = newNumberToMeet || pickTargetNumber(topNumber());
+        newNumberToMeet = null;
         lastTargetNumber = targetNumber;
 
-        const choices = pickChoices(targetNumber, settings.cardCount, settings.maxNumber);
-
-        // Render Count Stage if in 'count' mode
         if (currentRoundType === 'count') {
           renderCountObjects(targetNumber);
-          countStage.classList.remove('hidden');
           currentPhrase = Phrases.howMany();
         } else {
-          countStage.classList.add('hidden');
           countStage.innerHTML = '';
           currentPhrase = Phrases.find(targetNumber);
         }
-
-        // Render Number Cards
-        renderNumberCards(choices);
-
-        say(currentPhrase);
-        preloadRoundClips(choices);
+        renderNumberCards(pickChoices(targetNumber, settings.cardCount, topNumber()));
       }
 
       function createCountItem(emoji, isCompact, onTap) {
         const item = document.createElement('div');
         item.className = 'count-item' + (isCompact ? ' compact' : '');
         item.textContent = emoji;
-        item.addEventListener('click', () => onTap(item));
+        if (onTap) item.addEventListener('click', () => onTap(item));
         return item;
       }
 
@@ -2448,11 +3023,15 @@
 
       // Tapping an item again repeats its number instead of counting it twice
       function repeatCounted(item) {
-        item.classList.remove('counted');
-        void item.offsetWidth;
-        item.classList.add('counted');
+        restartAnimation(item, 'counted');
         playPopTick();
         say(Phrases.number(Number(item.dataset.countNum)));
+      }
+
+      function restartAnimation(element, className) {
+        element.classList.remove(className);
+        void element.offsetWidth;
+        element.classList.add(className);
       }
 
       function renderCountObjects(count) {
@@ -2487,24 +3066,35 @@
         say(Phrases.counted(targetNumber));
       }
 
-      // After a wrong answer the items light up one by one, instead of telling her the number
-      async function countTogether() {
-        const id = ++flowId;
-        guidedCountFlow = id;
-        const items = Array.from(countStage.children);
+      // Lights up items one by one with their number. Returns false if something else started meanwhile.
+      async function countAloud(items, id) {
         items.forEach(clearCounted);
-        countedCount = 0;
-        showHintBanner('🦄 בואי נספור ביחד!', false);
-
-        await afterSpeech(sayAfter(250, Phrases.countTogether()), 0, 6000);
-        for (const item of items) {
-          if (id !== flowId) return;
-          countedCount++;
+        for (const [i, item] of items.entries()) {
+          if (id !== flowId) return false;
+          countedCount = i + 1;
           markCounted(item, countedCount);
           await afterSpeech(say(Phrases.number(countedCount)), 450, 3000);
           await wait(120);
         }
-        if (id !== flowId) return;
+        return id === flowId;
+      }
+
+      // Announces a guided count. Returns its flow id, or null if something else started meanwhile.
+      async function startCountingTogether() {
+        const id = ++flowId;
+        guidedCountFlow = id;
+        showHintBanner('🦄 בואי נספור ביחד!', false);
+        await afterSpeech(sayAfter(250, Phrases.countTogether()), 0, 6000);
+        return id === flowId ? id : null;
+      }
+
+      // After a wrong answer the items light up one by one, instead of telling her the number
+      async function countTogether() {
+        const items = Array.from(countStage.children);
+        items.forEach(clearCounted);
+        countedCount = 0;
+        const id = await startCountingTogether();
+        if (id === null || !(await countAloud(items, id))) return;
         guidedCountFlow = null;
 
         if (wrongAttempts === 1) {
@@ -2516,7 +3106,7 @@
 
       function revealAnswer() {
         showHintBanner(`🦄 הנה המספר ${targetNumber}! ${NUMBER_SHAPE_HINTS[targetNumber]}`, true);
-        highlightCorrectCardForTeaching();
+        pointAt(Array.from(cardsGrid.children).find(el => Number(el.dataset.num) === targetNumber));
         sayAfter(250, Phrases.teach(targetNumber));
       }
 
@@ -2524,7 +3114,7 @@
         cardsGrid.innerHTML = '';
         cardsGrid.className = `cards-grid cols-${choices.length}`;
 
-        const colorIndices = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+        const colorIndices = shuffle([0, 1, 2, 3]);
 
         choices.forEach((num, idx) => {
           const btn = document.createElement('button');
@@ -2541,64 +3131,11 @@
       function handleCardTap(cardBtn, tappedNum) {
         if (isRoundLocked) return;
         if (tappedNum === targetNumber) {
-          handleCorrectTap(cardBtn);
-        } else {
-          handleWrongTap(cardBtn, tappedNum);
+          fadeSiblings(cardBtn);
+          completeRound(cardBtn, Phrases.success(targetNumber, currentRoundType));
+          return;
         }
-      }
-
-      async function handleCorrectTap(cardBtn) {
-        const id = ++flowId;
-        isRoundLocked = true;
-
-        // Only a first-try success clears an earlier miss. The tap that follows a hint does not.
-        if (wrongAttempts === 0 && progress.misses[targetNumber] > 0) {
-          progress.misses[targetNumber] -= 1;
-        }
-
-        cardBtn.classList.add('correct-celebrate');
-        Array.from(cardsGrid.children).forEach(el => {
-          if (el !== cardBtn) el.classList.add('fade-other');
-        });
-
-        playChime();
-        launchCelebration();
-
-        const earnedSticker = awardStarAndCheckReward();
-        if (earnedSticker) {
-          stopAllVoice();
-          await wait(700);
-          if (id !== flowId) return;
-          rewardEmoji.textContent = earnedSticker;
-          rewardSub.textContent = `אספת 5 כוכבים וזכית במדבקה חדשה!`;
-          rewardOverlay.classList.remove('hidden');
-          launchCelebration();
-          playChime();
-          await afterSpeech(sayAfter(450, Phrases.reward()), 3000, 10000);
-        } else {
-          await afterSpeech(sayAfter(450, Phrases.success(targetNumber, currentRoundType)), 1850, 7000);
-        }
-        if (id === flowId) startNewRound();
-      }
-
-      // Gentle progressive teaching retry
-      function handleWrongTap(cardBtn, tappedNum) {
-        const now = performance.now();
-        const isSameMistake = now - lastWrongTapAt < DOUBLE_TAP_MS;
-        lastWrongTapAt = now;
-        if (isSameMistake) return;
-
-        flowId++;
-        wrongAttempts++;
-        progress.misses[targetNumber] = Math.min(4, (Number(progress.misses[targetNumber]) || 0) + 1);
-        saveProgress();
-
-        cardBtn.classList.remove('wrong-wiggle');
-        void cardBtn.offsetWidth;
-        cardBtn.classList.add('wrong-wiggle');
-
-        playGentleBoop();
-
+        if (!registerMistake(cardBtn)) return;
         if (currentRoundType === 'count') {
           countTogether();
         } else if (wrongAttempts === 1) {
@@ -2607,6 +3144,331 @@
         } else {
           revealAnswer();
         }
+      }
+
+      function fadeSiblings(winner) {
+        Array.from(winner.parentElement.children).forEach(el => {
+          if (el !== winner) el.classList.add('fade-other');
+        });
+      }
+
+      // The same ending for every game: praise, a star, maybe a sticker, maybe a new number, and the next round
+      async function completeRound(winner, praise) {
+        const id = ++flowId;
+        isRoundLocked = true;
+        const newNumber = recordResult(wrongAttempts === 0);
+
+        winner.classList.add('correct-celebrate');
+        playChime();
+        launchCelebration();
+
+        const earnedSticker = awardStarAndCheckReward();
+        if (earnedSticker) {
+          stopAllVoice();
+          await wait(700);
+          if (id !== flowId) return;
+          await showReward(earnedSticker, 'כל הכבוד אמה!', 'אספת 5 כוכבים וזכית במדבקה חדשה!', Phrases.reward());
+        } else {
+          await afterSpeech(sayAfter(450, praise), 1850, 7000);
+        }
+        if (id !== flowId) return;
+
+        if (newNumber) {
+          newNumberToMeet = newNumber;
+          await showReward(String(newNumber), 'מספר חדש!', NUMBER_SHAPE_HINTS[newNumber], Phrases.newNumber(newNumber));
+        }
+        if (id === flowId) startNewRound();
+      }
+
+      function showReward(symbol, title, subtitle, phrase) {
+        rewardEmoji.textContent = symbol;
+        rewardEmoji.classList.toggle('is-number', /^\d+$/.test(symbol));
+        rewardTitle.textContent = title;
+        rewardSub.textContent = subtitle;
+        rewardOverlay.classList.remove('hidden');
+        launchCelebration();
+        playChime();
+        return afterSpeech(sayAfter(450, phrase), 3000, 12000);
+      }
+
+      // Returns false for the second tap of a double tap, which is not another mistake
+      function registerMistake(element) {
+        const now = performance.now();
+        const isSameMistake = now - lastWrongTapAt < DOUBLE_TAP_MS;
+        lastWrongTapAt = now;
+        if (isSameMistake) return false;
+
+        flowId++;
+        wrongAttempts++;
+        if (currentRoundType === 'compare') {
+          progress.compareSkill = Math.max(0, progress.compareSkill - 1);
+        } else {
+          progress.misses[targetNumber] = Math.min(4, (Number(progress.misses[targetNumber]) || 0) + 1);
+        }
+        saveProgress();
+
+        restartAnimation(element, 'wrong-wiggle');
+        playGentleBoop();
+        return true;
+      }
+
+      /* =========================================
+         8a. "Put 4 strawberries in the basket"
+         ========================================= */
+      const TRAY_SIZE = 10; // always more than she is asked for, so she has to decide when to stop
+      const GIVE_KINDS = [
+        { id: 'a', emoji: '🍓', amounts: ['תות אחד', 'שני תותים', 'שלושה תותים', 'ארבעה תותים', 'חמישה תותים', 'שישה תותים', 'שבעה תותים', 'שמונה תותים'] },
+        { id: 'b', emoji: '🍪', amounts: ['עוגייה אחת', 'שתי עוגיות', 'שלוש עוגיות', 'ארבע עוגיות', 'חמש עוגיות', 'שש עוגיות', 'שבע עוגיות', 'שמונה עוגיות'] }
+      ];
+      let isBasketReady = false; // filled together with the game, so it doesn't need another count
+      let giveNudgeTimer = null;
+      let wasNudged = false;
+
+      function startGiveRound() {
+        const kind = pickRandom(GIVE_KINDS);
+        targetNumber = pickTargetNumber(Math.min(kind.amounts.length, topNumber()));
+        lastTargetNumber = targetNumber;
+        currentPhrase = Phrases.give(targetNumber, kind);
+
+        giveTag.textContent = String(targetNumber);
+        giveBasket.classList.remove('correct-celebrate', 'wrong-wiggle');
+        giveBasketItems.innerHTML = '';
+        giveTray.innerHTML = '';
+        for (let i = 0; i < TRAY_SIZE; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'give-slot';
+          slot.appendChild(createGiveItem(kind.emoji, slot));
+          giveTray.appendChild(slot);
+        }
+        isBasketReady = false;
+        wasNudged = false;
+        clearTimeout(giveNudgeTimer);
+        stopPointingAt(btnGiveDone);
+      }
+
+      // A tap moves an item in or out of the basket, and so does dragging it there
+      function createGiveItem(emoji, homeSlot) {
+        const item = document.createElement('div');
+        item.className = 'give-item';
+        item.textContent = emoji;
+        item.homeSlot = homeSlot;
+        let drag = null;
+
+        item.addEventListener('pointerdown', (e) => {
+          if (drag || isRoundLocked || isGuidedCounting()) return;
+          e.preventDefault();
+          unlockAudio();
+          item.setPointerCapture(e.pointerId);
+          drag = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, hasMoved: false };
+        });
+
+        item.addEventListener('pointermove', (e) => {
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          const dx = e.clientX - drag.x;
+          const dy = e.clientY - drag.y;
+          if (!drag.hasMoved && Math.hypot(dx, dy) < 12) return;
+          drag.hasMoved = true;
+          item.classList.add('dragging');
+          item.style.transform = `translate(${dx}px, ${dy}px) scale(1.15)`;
+        });
+
+        const drop = (e) => {
+          if (!drag || e.pointerId !== drag.pointerId) return;
+          const { hasMoved } = drag;
+          drag = null;
+          const from = item.getBoundingClientRect();
+          item.classList.remove('dragging');
+          item.style.transform = '';
+
+          const isInBasket = item.parentElement === giveBasketItems;
+          let goesIn = hasMoved ? isOverBasket(e.clientX, e.clientY) : !isInBasket;
+          if (e.type === 'pointercancel' || isRoundLocked || isGuidedCounting()) goesIn = isInBasket;
+          if (moveGiveItem(item, goesIn)) playPopTick();
+          slideFrom(item, from, 230);
+        };
+        item.addEventListener('pointerup', drop);
+        item.addEventListener('pointercancel', drop);
+        return item;
+      }
+
+      function isOverBasket(x, y) {
+        const r = giveBasket.getBoundingClientRect();
+        const margin = 36; // small hands let go a little early
+        return x > r.left - margin && x < r.right + margin && y > r.top - margin && y < r.bottom + margin;
+      }
+
+      // Returns whether the item really changed places
+      function moveGiveItem(item, goesIn) {
+        const destination = goesIn ? giveBasketItems : item.homeSlot;
+        if (item.parentElement === destination) return false;
+        Array.from(giveBasketItems.children).forEach(clearCounted);
+        clearCounted(item);
+        destination.appendChild(item);
+        isBasketReady = false;
+        stopPointingAt(btnGiveDone);
+        scheduleGiveNudge();
+        return true;
+      }
+
+      // On its way an item ignores taps, so quick taps on its neighbours don't send it back
+      function slideFrom(item, from, duration) {
+        const to = item.getBoundingClientRect();
+        item.classList.add('sliding');
+        item.animate(
+          [{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: 'none' }],
+          { duration, easing: 'ease-out' }
+        ).onfinish = () => item.classList.remove('sliding');
+      }
+
+      // She can't read the button, so after a quiet moment the game tells her what it is for
+      function scheduleGiveNudge() {
+        clearTimeout(giveNudgeTimer);
+        if (wasNudged || giveBasketItems.children.length === 0) return;
+        const id = flowId;
+        giveNudgeTimer = setTimeout(() => {
+          if (id !== flowId || isRoundLocked || isGuidedCounting()) return;
+          wasNudged = true;
+          say(Phrases.pressGreen());
+        }, 6000);
+      }
+
+      async function checkBasket() {
+        if (isRoundLocked || isGuidedCounting()) return;
+        const items = Array.from(giveBasketItems.children);
+        if (items.length === 0) {
+          say(currentPhrase);
+          return;
+        }
+        if (!isBasketReady) {
+          const id = ++flowId;
+          guidedCountFlow = id;
+          hideHintBanner();
+          if (!(await countAloud(items, id))) return;
+          guidedCountFlow = null;
+        }
+        if (items.length === targetNumber) {
+          stopPointingAt(btnGiveDone);
+          completeRound(giveBasket, Phrases.success(targetNumber, 'count'));
+        } else {
+          handleWrongBasket(items.length < targetNumber);
+        }
+      }
+
+      function handleWrongBasket(hasTooFew) {
+        registerMistake(giveBasket);
+        if (wrongAttempts > 1) {
+          fillBasketTogether();
+          return;
+        }
+        showHintBanner(hasTooFew ? '🦄 עוד לא מספיק, תוסיפי עוד!' : '🦄 יש יותר מדי, בואי נוציא קצת!', false);
+        restartAnimation(hasTooFew ? giveTray : giveBasketItems, 'look-here');
+        sayAfter(250, Phrases.fixBasket(hasTooFew, currentPhrase));
+      }
+
+      // The second time, the game fills the basket with her, and she presses the button
+      async function fillBasketTogether() {
+        Array.from(giveBasketItems.children).forEach(item => moveGiveItem(item, false));
+        const id = await startCountingTogether();
+        if (id === null) return;
+        const items = Array.from(giveTray.children, slot => slot.firstElementChild).slice(0, targetNumber);
+        for (const [i, item] of items.entries()) {
+          if (id !== flowId) return;
+          const from = item.getBoundingClientRect();
+          giveBasketItems.appendChild(item);
+          markCounted(item, i + 1);
+          slideFrom(item, from, 300);
+          await afterSpeech(say(Phrases.number(i + 1)), 450, 3000);
+          await wait(120);
+        }
+        if (id !== flowId) return;
+        guidedCountFlow = null;
+        isBasketReady = true;
+        pointAt(btnGiveDone);
+        say(Phrases.pressGreen());
+      }
+
+      /* =========================================
+         8b. "Where are there more?"
+         ========================================= */
+      const COMPARE_MAX = 8;
+      let asksForLess = false;
+
+      // The two amounts get closer as she improves
+      function pickCompareAmounts() {
+        const top = Math.min(COMPARE_MAX, Math.max(5, topNumber()));
+        const gap = progress.compareSkill < 3 ? 3 : progress.compareSkill < 6 ? 2 : 1;
+        const fewer = randomInt(1, top - gap);
+        return [fewer, fewer + randomInt(gap, Math.min(gap + 2, top - fewer))];
+      }
+
+      function startCompareRound() {
+        const [fewer, more] = pickCompareAmounts();
+        asksForLess = progress.compareSkill >= 8 && Math.random() < 0.4;
+        targetNumber = asksForLess ? fewer : more;
+        currentPhrase = Phrases.compare(asksForLess);
+
+        const emojis = shuffle(COUNT_EMOJIS);
+        compareStage.innerHTML = '';
+        shuffle([fewer, more]).forEach((amount, side) => {
+          compareStage.appendChild(createComparePanel(amount, emojis[side], side));
+        });
+      }
+
+      function createComparePanel(amount, emoji, side) {
+        const panel = document.createElement('button');
+        panel.type = 'button';
+        panel.className = `compare-panel side-${side}`;
+        panel.dataset.amount = String(amount);
+
+        const items = document.createElement('div');
+        items.className = 'compare-items';
+        items.style.setProperty('--columns', amount === 1 ? 1 : amount <= 4 ? 2 : 3);
+        items.style.setProperty('--narrow-columns', amount <= 3 ? 1 : 2);
+        for (let i = 0; i < amount; i++) items.appendChild(createCountItem(emoji, false));
+
+        const number = document.createElement('span');
+        number.className = 'compare-number';
+        number.textContent = String(amount);
+
+        panel.append(items, number);
+        panel.addEventListener('click', () => handlePanelTap(panel));
+        return panel;
+      }
+
+      function showCompareNumbers() {
+        Array.from(compareStage.children).forEach(panel => panel.classList.add('show-number'));
+      }
+
+      function handlePanelTap(panel) {
+        if (isRoundLocked) return;
+        if (Number(panel.dataset.amount) === targetNumber) {
+          showCompareNumbers();
+          fadeSiblings(panel);
+          completeRound(panel, Phrases.comparePraise(asksForLess));
+          return;
+        }
+        if (!registerMistake(panel)) return;
+        if (wrongAttempts === 1) {
+          countBothSides();
+        } else {
+          showCompareNumbers();
+          showHintBanner(asksForLess ? '🦄 כאן יש פחות!' : '🦄 כאן יש יותר!', false);
+          pointAt(Array.from(compareStage.children).find(el => Number(el.dataset.amount) === targetNumber));
+          sayAfter(250, Phrases.compareTeach(asksForLess));
+        }
+      }
+
+      async function countBothSides() {
+        const id = await startCountingTogether();
+        if (id === null) return;
+        for (const panel of Array.from(compareStage.children)) {
+          if (!(await countAloud(Array.from(panel.querySelectorAll('.count-item')), id))) return;
+          panel.classList.add('show-number');
+          await wait(350);
+        }
+        if (id !== flowId) return;
+        guidedCountFlow = null;
+        say(Phrases.compareAgain(asksForLess));
       }
       function hideHintBanner() {
         hintBanner.classList.add('hidden');
@@ -2627,22 +3489,24 @@
         hintBanner.classList.remove('hidden');
       }
 
-      function highlightCorrectCardForTeaching() {
-        const correctBtn = Array.from(cardsGrid.children).find(
-          el => Number(el.dataset.num) === targetNumber
-        );
-        if (!correctBtn || correctBtn.classList.contains('teach-highlight')) return;
-
-        correctBtn.classList.add('teach-highlight');
+      function pointAt(element) {
+        if (!element || element.classList.contains('teach-highlight')) return;
+        element.classList.add('teach-highlight');
         const pointer = document.createElement('span');
         pointer.className = 'unicorn-pointer';
         pointer.textContent = '🦄👇';
         pointer.setAttribute('aria-hidden', 'true');
-        correctBtn.appendChild(pointer);
+        element.appendChild(pointer);
+      }
+
+      function stopPointingAt(element) {
+        element.classList.remove('teach-highlight');
+        const pointer = element.querySelector('.unicorn-pointer');
+        if (pointer) pointer.remove();
       }
 
       /* =========================================
-         8b. Learn Numbers Mode + Finger Glitter Tracing
+         8c. Learn Numbers Mode + Finger Glitter Tracing
          ========================================= */
       let traceHue = 330;
       const tracePoints = new Map(); // pointerId -> last point, so a resting palm never joins the finger's line
@@ -2842,7 +3706,7 @@
 
       function renderLearnGrid() {
         learnGrid.innerHTML = '';
-        for (let n = 1; n <= settings.maxNumber; n++) {
+        for (let n = 1; n <= topLearnNumber(); n++) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `learn-num-btn card-color-${(n - 1) % 4}`;
@@ -2892,6 +3756,64 @@
         learnGridWrap.classList.remove('hidden');
         renderLearnGrid();
       }
+      /* =========================================
+         8d. Sticker Album
+         ========================================= */
+      let albumCounted = 0;
+
+      function openAlbum() {
+        unlockAudio();
+        loadHebrewVoices();
+        renderAlbum();
+        startScreen.classList.add('hidden');
+        albumScreen.classList.remove('hidden');
+        say(Phrases.album(progress.stickers.length === 0));
+      }
+
+      function renderAlbum() {
+        albumCounted = 0;
+        const owned = new Map();
+        progress.stickers.forEach(sticker => owned.set(sticker, (owned.get(sticker) || 0) + 1));
+
+        albumGrid.innerHTML = '';
+        REWARD_STICKERS.forEach(sticker => {
+          const times = owned.get(sticker) || 0;
+          const slot = document.createElement('div');
+          slot.className = 'album-slot' + (times > 0 ? ' owned' : '');
+          slot.textContent = times > 0 ? sticker : '?';
+          if (times > 1) {
+            const badge = document.createElement('span');
+            badge.className = 'album-times';
+            badge.textContent = `×${times}`;
+            slot.appendChild(badge);
+          }
+          if (times > 0) slot.addEventListener('click', () => handleAlbumTap(slot));
+          albumGrid.appendChild(slot);
+        });
+
+        const missing = 5 - progress.stars;
+        albumNext.textContent = missing === 1 ? 'עוד כוכב אחד למדבקה הבאה!' : `עוד ${missing} כוכבים למדבקה הבאה!`;
+        renderStars(albumStars);
+      }
+
+      // Her stickers are something to count too
+      function handleAlbumTap(slot) {
+        if (slot.dataset.countNum) {
+          repeatCounted(slot);
+          return;
+        }
+        playPopTick();
+        if (albumCounted >= HIGHEST_LEVEL) return; // there are number words up to 20
+        albumCounted++;
+        markCounted(slot, albumCounted);
+        say(Phrases.number(albumCounted));
+      }
+
+      function renderAlbumButton() {
+        const count = progress.stickers.length;
+        btnOpenAlbum.textContent = count > 0 ? `המדבקות שלי ${progress.stickers[count - 1]} ${count}` : 'המדבקות שלי 🎁';
+      }
+
       /* =========================================
          9. Confetti & Balloons Celebration
          ========================================= */
@@ -3012,7 +3934,7 @@
           { key: 'success_2', label: '״יופי אמה! איזו חכמה!״' },
           { key: 'retry', label: '״בואי ננסה שוב!״' }
         ];
-        for (let n = 1; n <= settings.maxNumber; n++) {
+        for (let n = 1; n <= topLearnNumber(); n++) {
           items.push({ key: `num_${n}`, label: `מספר ${n} (${HEBREW_NUMBERS[n]})` });
         }
         return items;
@@ -3167,6 +4089,12 @@
         }
       }
 
+      function updateRangeNote() {
+        rangeNote.classList.toggle('hidden', settings.maxNumber !== 'auto');
+        const range = (last) => `\u20661–${last}\u2069`; // keeps "1–5" from showing as "5–1" inside Hebrew
+        rangeNote.textContent = `מתחיל ב-${range(5)}, ומוסיף מספר חדש כשאמה מצליחה. עכשיו: ${range(progress.level)}.`;
+      }
+
       function updateVoiceOptions() {
         deviceVoiceOptions.classList.toggle('hidden', settings.voiceMode !== 'device');
         noHebrewVoice.classList.toggle('hidden', hebrewVoices.length > 0);
@@ -3188,6 +4116,7 @@
         showStudioStatus('');
         populateVoiceDropdown();
         updateVoiceOptions();
+        updateRangeNote();
         renderStudioList();
       }
 
@@ -3220,7 +4149,7 @@
           if (applyChanges || isRoundLocked) startNewRound();
           else say(currentPhrase);
         } else if (applyChanges && !learnScreen.classList.contains('hidden')) {
-          if (spotlightCard.classList.contains('hidden') || currentSpotlightNum > settings.maxNumber) showLearnGrid();
+          if (spotlightCard.classList.contains('hidden') || currentSpotlightNum > topLearnNumber()) showLearnGrid();
         }
       }
 
@@ -3262,11 +4191,14 @@
           if (!btn) return;
           const key = group.dataset.setting;
           const rawVal = btn.dataset.value;
-          settings[key] = (key === 'maxNumber' || key === 'cardCount') ? Number(rawVal) : rawVal;
+          settings[key] = Number(rawVal) || rawVal;
 
           group.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          if (key === 'maxNumber') renderStudioList();
+          if (key === 'maxNumber') {
+            updateRangeNote();
+            renderStudioList();
+          }
           if (key === 'voiceMode') updateVoiceOptions();
         });
       });
@@ -3336,6 +4268,8 @@
         stopAllVoice();
         gameScreen.classList.add('hidden');
         learnScreen.classList.add('hidden');
+        albumScreen.classList.add('hidden');
+        renderAlbumButton();
         startScreen.classList.remove('hidden');
       }
 
@@ -3360,6 +4294,9 @@
 
       btnBackHomeFromGame.addEventListener('click', goHome);
       btnBackHomeFromLearn.addEventListener('click', goHome);
+      btnBackHomeFromAlbum.addEventListener('click', goHome);
+      btnOpenAlbum.addEventListener('click', openAlbum);
+      btnGiveDone.addEventListener('click', checkBasket);
 
       btnSpotlightSpeak.addEventListener('click', () => {
         unlockAudio();
@@ -3374,13 +4311,13 @@
 
       btnSpotlightPrev.addEventListener('click', () => {
         unlockAudio();
-        const prev = currentSpotlightNum > 1 ? currentSpotlightNum - 1 : settings.maxNumber;
+        const prev = currentSpotlightNum > 1 ? currentSpotlightNum - 1 : topLearnNumber();
         showNumberSpotlight(prev);
       });
 
       btnSpotlightNext.addEventListener('click', () => {
         unlockAudio();
-        const next = currentSpotlightNum < settings.maxNumber ? currentSpotlightNum + 1 : 1;
+        const next = currentSpotlightNum < topLearnNumber() ? currentSpotlightNum + 1 : 1;
         showNumberSpotlight(next);
       });
 
@@ -3395,6 +4332,8 @@
         flowId++; // replaces a guided count or a follow-up question
         say(currentPhrase);
       });
+
+      renderAlbumButton();
 
       // Initialize Hebrew voices, local recordings & recordings uploaded to audio/
       loadRecordedClips();
