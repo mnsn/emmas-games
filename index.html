@@ -388,7 +388,7 @@
     }
 
     /* =========================================
-       Learn Numbers Screen (Explore & Learn)
+       Learn Numbers Screen (Explore & See Shapes)
        ========================================= */
     .learn-stage {
       flex: 1;
@@ -396,11 +396,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
+      justify-content: flex-start;
+      gap: 12px;
       min-height: 0;
       overflow-y: auto;
-      padding: 6px 4px;
+      padding: 6px 4px 14px 4px;
+    }
+
+    #learnGridWrap {
+      margin: auto 0;
     }
 
     .learn-intro {
@@ -441,16 +445,18 @@
 
     .spotlight-card {
       background: rgba(255, 255, 255, 0.92);
-      border-radius: 34px;
-      padding: clamp(20px, 3.5vw, 36px);
+      border-radius: 32px;
+      padding: clamp(14px, 2.5vh, 28px) clamp(16px, 3vw, 32px);
       width: 100%;
       max-width: 680px;
+      margin: auto 0;
       box-shadow: 0 18px 42px rgba(45, 49, 66, 0.12), 0 0 0 5px rgba(255, 255, 255, 0.8);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: clamp(8px, 1.8vh, 15px);
       text-align: center;
+      flex-shrink: 0;
     }
 
     .spotlight-card.hidden {
@@ -458,50 +464,92 @@
     }
 
     .spotlight-digit {
-      font-family: var(--font-num);
-      font-size: clamp(5.5rem, 15vw, 9rem);
-      font-weight: 800;
-      line-height: 1;
-      color: #FF5C8A;
-      text-shadow: 0 6px 0 rgba(255, 92, 138, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(115px, 25vh, 185px);
       cursor: pointer;
-      animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      padding: 4px 12px;
+      border-radius: 24px;
+      background: #FFF9FB;
+      border: 2px dashed #FFD1E0;
+      transition: transform 0.12s ease;
+    }
+
+    .spotlight-digit:active {
+      transform: scale(0.96);
+    }
+
+    .spotlight-svg {
+      height: 100%;
+      width: auto;
+      overflow: visible;
+    }
+
+    .stroke-guide {
+      fill: none;
+      stroke: #FCE1EC;
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 2 18;
+    }
+
+    .stroke-draw {
+      fill: none;
+      stroke: #FF5C8A;
+      stroke-width: 13;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .spotlight-desc {
-      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.4;
+      line-height: 1.3;
     }
 
     .spotlight-items {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: clamp(6px, 1.2vw, 10px);
+      padding: 8px 12px;
       background: #FFF8EE;
-      border-radius: 22px;
+      border-radius: 20px;
       width: 100%;
+      max-height: 24vh;
+      overflow-y: auto;
+    }
+
+    .spotlight-items .count-item {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      padding: 4px;
+    }
+
+    .spotlight-items .count-item.compact {
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+      padding: 3px;
     }
 
     .spotlight-nav {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       width: 100%;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .btn-nav-pill {
       border: none;
       border-radius: var(--btn-radius);
-      padding: 12px 22px;
+      padding: clamp(9px, 1.5vh, 12px) clamp(14px, 2.5vw, 22px);
       font-family: var(--font-main);
-      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
       font-weight: 700;
       cursor: pointer;
       color: #FFFFFF;
@@ -1185,12 +1233,12 @@
         </div>
 
         <div id="spotlightCard" class="spotlight-card hidden">
-          <div id="spotlightDigit" class="spotlight-digit" title="לחצי לשמוע שוב">5</div>
+          <div id="spotlightDigit" class="spotlight-digit" title="לחצי כדי לראות איך כותבים ולשמוע שוב"></div>
           <div id="spotlightDesc" class="spotlight-desc"></div>
           <div id="spotlightItems" class="spotlight-items"></div>
           <div class="spotlight-nav">
             <button id="btnSpotlightPrev" class="btn-nav-pill" type="button">➡️ הקודם</button>
-            <button id="btnSpotlightSpeak" class="btn-nav-pill secondary" type="button">🔊 שמעי שוב</button>
+            <button id="btnSpotlightSpeak" class="btn-nav-pill secondary" type="button">✏️ ציירי שוב</button>
             <button id="btnSpotlightNext" class="btn-nav-pill" type="button">הבא ⬅️</button>
             <button id="btnSpotlightBack" class="btn-nav-pill" type="button">כל המספרים</button>
           </div>
@@ -1342,6 +1390,22 @@
       };
 
       const COUNT_EMOJIS = ['🐶', '🐱', '🦋', '🍓', '🎈', '🦄', '🐥', '🌸'];
+
+      // Kid-friendly SVG stroke paths (viewBox 0 0 100 120) matching how digits are drawn in Israel
+      const DIGIT_STROKES = {
+        '0': ['M 50 16 C 20 16, 20 104, 50 104 C 80 104, 80 16, 50 16'],
+        '1': ['M 34 34 L 52 16 L 52 104'],
+        '2': ['M 24 38 C 24 14, 76 14, 76 38 C 76 62, 24 84, 22 104 L 80 104'],
+        '3': ['M 26 28 C 34 12, 74 14, 74 36 C 74 52, 54 58, 42 58 C 58 58, 78 66, 78 84 C 78 106, 34 108, 24 92'],
+        '4': ['M 28 18 L 28 66 L 78 66', 'M 66 18 L 66 104'],
+        '5': ['M 72 18 L 32 18 L 28 54 C 42 46, 78 52, 78 78 C 78 106, 36 108, 24 92'],
+        '6': ['M 68 20 C 38 18, 22 52, 22 78 C 22 106, 78 106, 78 78 C 78 52, 34 52, 24 74'],
+        '7': ['M 22 20 L 78 20 L 38 104'],
+        '8': ['M 50 58 C 26 54, 24 16, 50 16 C 76 16, 74 54, 50 58 C 20 62, 20 104, 50 104 C 80 104, 80 62, 50 58'],
+        '9': ['M 74 44 C 74 16, 26 16, 26 44 C 26 68, 70 68, 74 44 L 74 78 C 74 102, 50 106, 32 98']
+      };
+
+      let drawAnimFrameId = null;
 
       /* =========================================
          1b. Dynamic Unicorn Home-Screen Icon & PWA Manifest
@@ -2100,6 +2164,111 @@
       /* =========================================
          8b. Learn Numbers Mode ("בואי נכיר מספרים")
          ========================================= */
+      function stopNumberDrawingAnimation() {
+        if (drawAnimFrameId) {
+          cancelAnimationFrame(drawAnimFrameId);
+          drawAnimFrameId = null;
+        }
+      }
+
+      function animateNumberDrawing(num) {
+        stopNumberDrawingAnimation();
+        spotlightDigit.innerHTML = '';
+
+        const digits = String(num).split('');
+        const digitW = 100;
+        const gap = digits.length > 1 ? 8 : 0;
+        const totalW = digits.length * digitW + (digits.length - 1) * gap;
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'spotlight-svg');
+        svg.setAttribute('viewBox', `0 0 ${totalW} 120`);
+        svg.setAttribute('dir', 'ltr');
+
+        const strokeQueue = [];
+
+        digits.forEach((ch, idx) => {
+          const offsetX = idx * (digitW + gap);
+          const paths = DIGIT_STROKES[ch] || [];
+
+          paths.forEach((d) => {
+            const g = document.createElementNS(svgNS, 'g');
+            g.setAttribute('transform', `translate(${offsetX}, 0)`);
+
+            const guide = document.createElementNS(svgNS, 'path');
+            guide.setAttribute('d', d);
+            guide.setAttribute('class', 'stroke-guide');
+            g.appendChild(guide);
+
+            const drawPath = document.createElementNS(svgNS, 'path');
+            drawPath.setAttribute('d', d);
+            drawPath.setAttribute('class', 'stroke-draw');
+            g.appendChild(drawPath);
+
+            svg.appendChild(g);
+            strokeQueue.push({ path: drawPath, offsetX });
+          });
+        });
+
+        // Cute pencil tip that follows the stroke while drawing
+        const pencil = document.createElementNS(svgNS, 'text');
+        pencil.textContent = '✏️';
+        pencil.setAttribute('font-size', '26');
+        pencil.setAttribute('text-anchor', 'middle');
+        pencil.setAttribute('dominant-baseline', 'central');
+        pencil.style.pointerEvents = 'none';
+        svg.appendChild(pencil);
+
+        spotlightDigit.appendChild(svg);
+
+        // Measure stroke lengths and hide them initially
+        strokeQueue.forEach((item) => {
+          const len = item.path.getTotalLength();
+          item.length = len;
+          item.duration = Math.max(420, Math.min(1100, len * 3.8));
+          item.path.style.strokeDasharray = `${len}`;
+          item.path.style.strokeDashoffset = `${len}`;
+        });
+
+        let currentIdx = 0;
+        let strokeStartTime = null;
+
+        function step(timestamp) {
+          if (currentIdx >= strokeQueue.length) {
+            pencil.style.display = 'none';
+            drawAnimFrameId = null;
+            return;
+          }
+
+          const current = strokeQueue[currentIdx];
+          if (strokeStartTime === null) strokeStartTime = timestamp;
+
+          const elapsed = timestamp - strokeStartTime;
+          const progress = Math.min(1, elapsed / current.duration);
+          const eased = progress < 0.5
+            ? 2 * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+          const drawnLen = current.length * eased;
+          current.path.style.strokeDashoffset = `${current.length - drawnLen}`;
+
+          try {
+            const pt = current.path.getPointAtLength(drawnLen);
+            pencil.setAttribute('x', String(pt.x + current.offsetX + 10));
+            pencil.setAttribute('y', String(pt.y - 10));
+          } catch (e) {}
+
+          if (progress >= 1) {
+            currentIdx++;
+            strokeStartTime = null;
+          }
+          drawAnimFrameId = requestAnimationFrame(step);
+        }
+
+        drawAnimFrameId = requestAnimationFrame(step);
+      }
+
       function renderLearnGrid() {
         learnGrid.innerHTML = '';
         for (let n = 1; n <= settings.maxNumber; n++) {
@@ -2122,11 +2291,7 @@
         learnGridWrap.classList.add('hidden');
         spotlightCard.classList.remove('hidden');
 
-        spotlightDigit.textContent = String(num);
-        spotlightDigit.style.animation = 'none';
-        void spotlightDigit.offsetWidth;
-        spotlightDigit.style.animation = '';
-
+        animateNumberDrawing(num);
         spotlightDesc.textContent = NUMBER_SHAPE_HINTS[num] || '';
 
         spotlightItems.innerHTML = '';
@@ -2504,6 +2669,7 @@
           clearTimeout(nextRoundTimer);
           nextRoundTimer = null;
         }
+        stopNumberDrawingAnimation();
         stopAllVoice();
         gameScreen.classList.add('hidden');
         learnScreen.classList.add('hidden');
@@ -2536,11 +2702,13 @@
 
       spotlightDigit.addEventListener('click', () => {
         unlockAudio();
+        animateNumberDrawing(currentSpotlightNum);
         speakSpotlightNumber(currentSpotlightNum);
       });
 
       btnSpotlightSpeak.addEventListener('click', () => {
         unlockAudio();
+        animateNumberDrawing(currentSpotlightNum);
         speakSpotlightNumber(currentSpotlightNum);
       });
 
@@ -2557,6 +2725,7 @@
       });
 
       btnSpotlightBack.addEventListener('click', () => {
+        stopNumberDrawingAnimation();
         spotlightCard.classList.add('hidden');
         learnGridWrap.classList.remove('hidden');
       });
