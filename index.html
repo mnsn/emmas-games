@@ -260,6 +260,149 @@
       background: #FFFFFF;
     }
 
+    .btn-settings {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-settings::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(59, 130, 246, 0.25);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.1s linear;
+      pointer-events: none;
+    }
+
+    .btn-settings.holding::after {
+      transform: scaleY(1);
+      transition: transform 1.8s linear;
+    }
+
+    .start-settings-btn {
+      position: absolute;
+      top: clamp(14px, 2.5vw, 24px);
+      left: clamp(14px, 2.5vw, 24px);
+      z-index: 10;
+    }
+
+    .hold-toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(45, 49, 66, 0.92);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .hold-toast.hidden {
+      opacity: 0;
+      display: none;
+    }
+
+    /* =========================================
+       Star Progress Track & Sticker Rewards
+       ========================================= */
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .star-track {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+    }
+
+    .star-slot {
+      opacity: 0.26;
+      filter: grayscale(1);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .star-slot.filled {
+      opacity: 1;
+      filter: grayscale(0) drop-shadow(0 2px 6px rgba(255, 193, 7, 0.55));
+      transform: scale(1.15);
+    }
+
+    .sticker-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 800;
+      color: #D97706;
+      border-right: 2px solid #F1F5F9;
+      padding-right: 8px;
+    }
+
+    .reward-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 35, 50, 0.48);
+      backdrop-filter: blur(6px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .reward-overlay.hidden {
+      display: none;
+    }
+
+    .reward-card {
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF0F6 100%);
+      border: 5px solid #FFD166;
+      border-radius: 36px;
+      padding: 32px 38px;
+      text-align: center;
+      max-width: 440px;
+      width: 92%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: hintPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reward-emoji {
+      font-size: clamp(4.5rem, 12vw, 6.5rem);
+      line-height: 1;
+      animation: bounceSlow 1.4s ease-in-out infinite;
+    }
+
+    .reward-title {
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+      font-weight: 800;
+      color: #FF5C8A;
+    }
+
+    .reward-sub {
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
     /* =========================================
        Game Stage
        ========================================= */
@@ -467,14 +610,41 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: clamp(115px, 25vh, 185px);
-      cursor: pointer;
+      height: clamp(135px, 28vh, 210px);
+      min-width: clamp(170px, 38vw, 280px);
       position: relative;
-      padding: 4px 12px;
+      padding: 8px 18px;
       border-radius: 24px;
       background: #FFF9FB;
       border: 2px dashed #FFD1E0;
-      transition: transform 0.12s ease;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .trace-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      z-index: 3;
+    }
+
+    .trace-hint-pill {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #EC4899;
+      background: #FDF2F8;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .spotlight-svg {
+      height: 100%;
+      width: auto;
+      overflow: visible;
+      pointer-events: none;
     }
 
     .spotlight-digit:active {
@@ -1119,6 +1289,24 @@
       color: #B91C1C;
     }
 
+    .btn-export-clips {
+      background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: var(--font-main);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #C2410C;
+    }
+
+    .btn-export-clips:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #C2410C;
+    }
+
     .btn-save-close {
       background: linear-gradient(180deg, #4CD964 0%, #34C759 100%);
       color: #FFFFFF;
@@ -1154,12 +1342,27 @@
   <!-- Celebration Confetti & Balloons Layer -->
   <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
 
+  <!-- Parent Hold-Lock Toast -->
+  <div id="holdToast" class="hold-toast hidden" role="status">החזיקו 2 שניות להגדרות הורים 🔒</div>
+
+  <!-- 5-Star Sticker Reward Overlay -->
+  <div id="rewardOverlay" class="reward-overlay hidden" role="dialog" aria-modal="true">
+    <div class="reward-card">
+      <div id="rewardEmoji" class="reward-emoji">🦄</div>
+      <div class="reward-title">כל הכבוד אמה!</div>
+      <div id="rewardSub" class="reward-sub">אספת 5 כוכבים וזכית במדבקה חדשה!</div>
+    </div>
+  </div>
+
   <div class="app-container">
 
     <!-- =========================================
          1. Welcome / Start Screen
          ========================================= -->
     <section id="startScreen" class="screen">
+      <button id="btnOpenSettingsFromStart" class="btn-settings start-settings-btn" type="button" aria-label="הגדרות הורים" title="החזיקו 2 שניות להגדרות הורים">
+        ⚙️
+      </button>
       <div class="start-card">
         <div class="start-icons" aria-hidden="true">
           <span>🦄</span><span>🎈</span><span>🦋</span>
@@ -1177,11 +1380,15 @@
     <section id="gameScreen" class="screen hidden">
       <header class="top-bar">
         <div class="game-title-mini">המספרים של אמה 🦄</div>
+        <div class="progress-pill" aria-label="מסלול כוכבים">
+          <div id="starTrack" class="star-track"></div>
+          <div id="stickerBadge" class="sticker-badge" title="המדבקות של אמה"></div>
+        </div>
         <div class="top-bar-actions">
           <button id="btnBackHomeFromGame" class="btn-home" type="button" aria-label="מסך הבית" title="מסך הבית">
             🏠
           </button>
-          <button id="btnOpenSettings" class="btn-settings" type="button" aria-label="הגדרות הורים" title="הגדרות הורים">
+          <button id="btnOpenSettings" class="btn-settings" type="button" aria-label="הגדרות הורים" title="החזיקו 2 שניות להגדרות הורים">
             ⚙️
           </button>
         </div>
@@ -1233,12 +1440,17 @@
         </div>
 
         <div id="spotlightCard" class="spotlight-card hidden">
-          <div id="spotlightDigit" class="spotlight-digit" title="לחצי כדי לראות איך כותבים ולשמוע שוב"></div>
+          <div id="spotlightDigit" class="spotlight-digit">
+            <div id="spotlightSvgHost" style="height: 100%; display: flex; align-items: center; justify-content: center;"></div>
+            <canvas id="traceCanvas" class="trace-canvas"></canvas>
+          </div>
+          <div class="trace-hint-pill">✨ נסי לצייר עם האצבע על המספר!</div>
           <div id="spotlightDesc" class="spotlight-desc"></div>
           <div id="spotlightItems" class="spotlight-items"></div>
           <div class="spotlight-nav">
             <button id="btnSpotlightPrev" class="btn-nav-pill" type="button">➡️ הקודם</button>
             <button id="btnSpotlightSpeak" class="btn-nav-pill secondary" type="button">✏️ ציירי שוב</button>
+            <button id="btnSpotlightClear" class="btn-nav-pill" type="button">🧹 נקי</button>
             <button id="btnSpotlightNext" class="btn-nav-pill" type="button">הבא ⬅️</button>
             <button id="btnSpotlightBack" class="btn-nav-pill" type="button">כל המספרים</button>
           </div>
@@ -1328,6 +1540,7 @@
           <span>השתמש בהקלטות שלי</span>
           <input id="useRecordedToggle" type="checkbox" checked />
         </label>
+        <button id="btnExportClips" class="btn-export-clips" type="button">⬇️ הורד הקלטות לתיקיית audio בגיטהאב</button>
         <div id="studioList" class="studio-list"></div>
       </div>
 
@@ -1390,6 +1603,7 @@
       };
 
       const COUNT_EMOJIS = ['🐶', '🐱', '🦋', '🍓', '🎈', '🦄', '🐥', '🌸'];
+      const REWARD_STICKERS = ['🦄', '🦋', '🌈', '👑', '🧁', '🐬', '🌸', '🎀', '🐞', '🌟', '🐱', '🍓'];
 
       // Kid-friendly SVG stroke paths (viewBox 0 0 100 120) matching how digits are drawn in Israel
       const DIGIT_STROKES = {
@@ -1488,6 +1702,7 @@
          2. Settings & Persistence
          ========================================= */
       const STORAGE_KEY = 'emma_numbers_settings_v2';
+      const PROGRESS_KEY = 'emma_numbers_progress_v1';
 
       const DEFAULT_SETTINGS = {
         maxNumber: 10,
@@ -1517,6 +1732,28 @@
         } catch (e) {
           // Ignore storage quota errors
         }
+      }
+
+      let progress = loadProgress();
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(PROGRESS_KEY);
+          if (!raw) return { stars: 0, stickers: [] };
+          const parsed = JSON.parse(raw);
+          return {
+            stars: Number(parsed.stars) || 0,
+            stickers: Array.isArray(parsed.stickers) ? parsed.stickers : []
+          };
+        } catch (e) {
+          return { stars: 0, stickers: [] };
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+        } catch (e) {}
       }
 
       /* =========================================
@@ -1641,25 +1878,6 @@
             tx.onerror = () => reject(tx.error);
           });
         },
-        async getAll() {
-          const db = await this.open();
-          return new Promise((resolve, reject) => {
-            const tx = db.transaction('clips', 'readonly');
-            const store = tx.objectStore('clips');
-            const map = {};
-            const req = store.openCursor();
-            req.onsuccess = (e) => {
-              const cursor = e.target.result;
-              if (cursor) {
-                map[cursor.key] = cursor.value;
-                cursor.continue();
-              } else {
-                resolve(map);
-              }
-            };
-            req.onerror = () => reject(req.error);
-          });
-        },
         async remove(key) {
           const db = await this.open();
           return new Promise((resolve, reject) => {
@@ -1668,11 +1886,31 @@
             tx.oncomplete = () => resolve();
             tx.onerror = () => reject(tx.error);
           });
+        },
+        async getAll() {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('clips', 'readonly');
+            const store = tx.objectStore('clips');
+            const result = {};
+            const req = store.openCursor();
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                result[cursor.key] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve(result);
+              }
+            };
+            req.onerror = () => reject(req.error);
+          });
         }
       };
 
-      // In-memory cache of recorded audio Blobs (key -> Blob)
+      // In-memory cache of recorded audio Blobs (key -> Blob) and static GitHub audio/ URLs (key -> url)
       const recordedClips = {};
+      const staticAudioUrls = {};
 
       async function loadRecordedClips() {
         try {
@@ -1681,6 +1919,41 @@
         } catch (e) {
           // IndexedDB unavailable; fallback silently to TTS
         }
+      }
+
+      // Auto-detect static audio files hosted in ./audio/ (e.g. GitHub Pages)
+      async function probeStaticAudioFolder() {
+        if (!window.location.protocol.startsWith('http')) return;
+        const exts = ['webm', 'mp3', 'm4a', 'ogg'];
+        let detectedExt = null;
+
+        // Quick probe of a single file first to avoid 404 console spam when audio/ isn't used
+        for (const ext of exts) {
+          try {
+            const res = await fetch(`audio/num_1.${ext}`, { method: 'HEAD' });
+            if (res.ok) {
+              detectedExt = ext;
+              staticAudioUrls['num_1'] = `audio/num_1.${ext}`;
+              break;
+            }
+          } catch (e) {}
+        }
+        if (!detectedExt) return;
+
+        const allKeys = ['prompt_find', 'prompt_count', 'success_1', 'success_2', 'retry'];
+        for (let n = 2; n <= 20; n++) allKeys.push(`num_${n}`);
+
+        await Promise.all(allKeys.map(async (key) => {
+          try {
+            const url = `audio/${key}.${detectedExt}`;
+            const res = await fetch(url, { method: 'HEAD' });
+            if (res.ok) staticAudioUrls[key] = url;
+          } catch (e) {}
+        }));
+      }
+
+      function hasCustomClip(key) {
+        return Boolean(recordedClips[key] || staticAudioUrls[key]);
       }
 
       function stopAllVoice() {
@@ -1697,10 +1970,38 @@
           activeAudioEl = null;
         }
         if ('speechSynthesis' in window) {
-          try {
-            window.speechSynthesis.cancel();
-          } catch (e) {}
+          try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+      }
+
+      function playClipKeyOnce(key, token) {
+        return new Promise((resolve) => {
+          if (token !== playbackToken) {
+            resolve();
+            return;
+          }
+          const blob = recordedClips[key];
+          const staticUrl = staticAudioUrls[key];
+          if (!blob && !staticUrl) {
+            resolve();
+            return;
+          }
+          try {
+            const url = blob ? URL.createObjectURL(blob) : staticUrl;
+            const audio = new Audio(url);
+            activeAudioEl = audio;
+            const cleanup = () => {
+              if (blob) URL.revokeObjectURL(url);
+              if (activeAudioEl === audio) activeAudioEl = null;
+              resolve();
+            };
+            audio.onended = cleanup;
+            audio.onerror = cleanup;
+            audio.play().catch(cleanup);
+          } catch (e) {
+            resolve();
+          }
+        });
       }
 
       function playBlobOnce(blob, token) {
@@ -1731,7 +2032,7 @@
         const canUseRecorded =
           settings.useRecordedVoice &&
           keys.length > 0 &&
-          keys.every(k => Boolean(recordedClips[k]));
+          keys.every(k => hasCustomClip(k));
 
         if (!canUseRecorded) {
           speakHebrew(fallbackTtsText);
@@ -1742,7 +2043,7 @@
         const myToken = playbackToken;
         for (const key of keys) {
           if (myToken !== playbackToken) return;
-          await playBlobOnce(recordedClips[key], myToken);
+          await playClipKeyOnce(key, myToken);
         }
       }
 
@@ -1874,7 +2175,7 @@
       }
 
       function speakSuccess(num) {
-        const availableSuccess = ['success_1', 'success_2'].filter(k => Boolean(recordedClips[k]));
+        const availableSuccess = ['success_1', 'success_2'].filter(k => hasCustomClip(k));
         if (settings.useRecordedVoice && availableSuccess.length > 0) {
           playRecordedSequence([pickRandom(availableSuccess)], getSuccessPhrase(num));
         } else {
@@ -1942,7 +2243,14 @@
       const btnStartLearn = document.getElementById('btnStartLearn');
       const btnBackHomeFromGame = document.getElementById('btnBackHomeFromGame');
       const btnBackHomeFromLearn = document.getElementById('btnBackHomeFromLearn');
+      const btnOpenSettingsFromStart = document.getElementById('btnOpenSettingsFromStart');
       const btnOpenSettingsFromLearn = document.getElementById('btnOpenSettingsFromLearn');
+      const holdToast = document.getElementById('holdToast');
+      const starTrack = document.getElementById('starTrack');
+      const stickerBadge = document.getElementById('stickerBadge');
+      const rewardOverlay = document.getElementById('rewardOverlay');
+      const rewardEmoji = document.getElementById('rewardEmoji');
+      const rewardSub = document.getElementById('rewardSub');
       const btnSpeakAgain = document.getElementById('btnSpeakAgain');
       const hintBanner = document.getElementById('hintBanner');
       const hintText = document.getElementById('hintText');
@@ -1956,11 +2264,14 @@
       const learnGrid = document.getElementById('learnGrid');
       const spotlightCard = document.getElementById('spotlightCard');
       const spotlightDigit = document.getElementById('spotlightDigit');
+      const spotlightSvgHost = document.getElementById('spotlightSvgHost');
+      const traceCanvas = document.getElementById('traceCanvas');
       const spotlightDesc = document.getElementById('spotlightDesc');
       const spotlightItems = document.getElementById('spotlightItems');
       const btnSpotlightPrev = document.getElementById('btnSpotlightPrev');
       const btnSpotlightNext = document.getElementById('btnSpotlightNext');
       const btnSpotlightSpeak = document.getElementById('btnSpotlightSpeak');
+      const btnSpotlightClear = document.getElementById('btnSpotlightClear');
       const btnSpotlightBack = document.getElementById('btnSpotlightBack');
 
       // Settings Modal DOM
@@ -1974,21 +2285,57 @@
       const spokenNameInput = document.getElementById('spokenNameInput');
       const btnTestSpeech = document.getElementById('btnTestSpeech');
       const useRecordedToggle = document.getElementById('useRecordedToggle');
+      const btnExportClips = document.getElementById('btnExportClips');
       const studioList = document.getElementById('studioList');
       const studioStatus = document.getElementById('studioStatus');
 
       /* =========================================
-         8. Round Rendering & Interaction
+         8. Round Rendering, Star Progress & Interaction
          ========================================= */
+      function renderProgressBar() {
+        starTrack.innerHTML = '';
+        for (let i = 0; i < 5; i++) {
+          const s = document.createElement('span');
+          s.className = 'star-slot' + (i < progress.stars ? ' filled' : '');
+          s.textContent = '⭐';
+          starTrack.appendChild(s);
+        }
+
+        if (progress.stickers.length > 0) {
+          const latest = progress.stickers[progress.stickers.length - 1];
+          stickerBadge.textContent = `${latest} ${progress.stickers.length}`;
+          stickerBadge.style.display = 'flex';
+        } else {
+          stickerBadge.style.display = 'none';
+        }
+      }
+
+      function awardStarAndCheckReward() {
+        progress.stars += 1;
+        if (progress.stars >= 5) {
+          progress.stars = 0;
+          const nextSticker = REWARD_STICKERS[progress.stickers.length % REWARD_STICKERS.length];
+          progress.stickers.push(nextSticker);
+          saveProgress();
+          renderProgressBar();
+          return nextSticker;
+        }
+        saveProgress();
+        renderProgressBar();
+        return null;
+      }
+
       function startNewRound() {
         if (nextRoundTimer) {
           clearTimeout(nextRoundTimer);
           nextRoundTimer = null;
         }
+        rewardOverlay.classList.add('hidden');
         isRoundLocked = false;
         countedCount = 0;
         wrongAttempts = 0;
         hideHintBanner();
+        renderProgressBar();
 
         // Decide round type
         if (settings.mode === 'mixed') {
@@ -2055,6 +2402,17 @@
 
             playPopTick();
             speakNumberWord(countedCount);
+
+            // Automatic encouraging prompt when Emma finishes counting all objects
+            if (countedCount === count) {
+              const finishedNum = count;
+              setTimeout(() => {
+                if (isRoundLocked || targetNumber !== finishedNum || currentRoundType !== 'count') return;
+                const word = HEBREW_NUMBERS[finishedNum];
+                showHintBanner(`🌟 יופי! ספרת ${finishedNum}! עכשיו איפה המספר ${finishedNum}?`, false);
+                speakHebrew(`יופי ${getSpokenName()}! ספרת ${word}! עכשיו איפה המספר ${word}?`);
+              }, 680);
+            }
           });
 
           countStage.appendChild(item);
@@ -2096,11 +2454,28 @@
 
           playChime();
           launchCelebration();
-          speakSuccess(targetNumber);
 
-          nextRoundTimer = setTimeout(() => {
-            startNewRound();
-          }, 1850);
+          const earnedSticker = awardStarAndCheckReward();
+          if (earnedSticker) {
+            rewardEmoji.textContent = earnedSticker;
+            rewardSub.textContent = `אספת 5 כוכבים וזכית במדבקה חדשה!`;
+            setTimeout(() => {
+              rewardOverlay.classList.remove('hidden');
+              launchCelebration();
+              playChime();
+              speakHebrew(`ואוו ${getSpokenName()}! אספת חמישה כוכבים וזכית במדבקה חדשה!`);
+            }, 700);
+
+            nextRoundTimer = setTimeout(() => {
+              rewardOverlay.classList.add('hidden');
+              startNewRound();
+            }, 3500);
+          } else {
+            speakSuccess(targetNumber);
+            nextRoundTimer = setTimeout(() => {
+              startNewRound();
+            }, 1850);
+          }
         } else {
           // Gentle progressive teaching retry
           wrongAttempts++;
@@ -2114,8 +2489,8 @@
 
           if (wrongAttempts === 1) {
             showHintBanner(`🦄 רמז: ${NUMBER_SHAPE_HINTS[targetNumber]}`, false);
-            if (settings.useRecordedVoice && recordedClips['retry']) {
-              const seq = recordedClips[`num_${targetNumber}`] ? ['retry', `num_${targetNumber}`] : ['retry'];
+            if (settings.useRecordedVoice && hasCustomClip('retry')) {
+              const seq = hasCustomClip(`num_${targetNumber}`) ? ['retry', `num_${targetNumber}`] : ['retry'];
               playRecordedSequence(seq, getRetryPhrase(tappedNum, targetNumber));
             } else {
               speakHebrew(getRetryPhrase(tappedNum, targetNumber));
@@ -2162,8 +2537,97 @@
       }
 
       /* =========================================
-         8b. Learn Numbers Mode ("בואי נכיר מספרים")
+         8b. Learn Numbers Mode + Finger Glitter Tracing
          ========================================= */
+      let isTracing = false;
+      let traceHue = 330;
+      let lastTracePt = null;
+
+      function clearTraceCanvas() {
+        const ctx = traceCanvas.getContext('2d');
+        if (!ctx) return;
+        ctx.clearRect(0, 0, traceCanvas.width, traceCanvas.height);
+      }
+
+      function resizeTraceCanvas() {
+        const rect = spotlightDigit.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        traceCanvas.width = Math.round(rect.width * dpr);
+        traceCanvas.height = Math.round(rect.height * dpr);
+        const ctx = traceCanvas.getContext('2d');
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getCanvasPoint(e) {
+        const rect = traceCanvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      function drawSparkleAt(ctx, x, y, hue) {
+        for (let i = 0; i < 2; i++) {
+          const ox = x + (Math.random() - 0.5) * 24;
+          const oy = y + (Math.random() - 0.5) * 24;
+          const r = 1.8 + Math.random() * 2.8;
+          ctx.save();
+          ctx.fillStyle = `hsl(${(hue + 40) % 360}, 95%, 65%)`;
+          ctx.beginPath();
+          ctx.arc(ox, oy, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      traceCanvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        unlockAudio();
+        if (traceCanvas.width === 0) resizeTraceCanvas();
+        isTracing = true;
+        traceCanvas.setPointerCapture(e.pointerId);
+        lastTracePt = getCanvasPoint(e);
+        const ctx = traceCanvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = `hsl(${traceHue}, 90%, 60%)`;
+          ctx.beginPath();
+          ctx.arc(lastTracePt.x, lastTracePt.y, 7, 0, Math.PI * 2);
+          ctx.fill();
+          drawSparkleAt(ctx, lastTracePt.x, lastTracePt.y, traceHue);
+        }
+      });
+
+      traceCanvas.addEventListener('pointermove', (e) => {
+        if (!isTracing) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        const ctx = traceCanvas.getContext('2d');
+        if (ctx && lastTracePt) {
+          traceHue = (traceHue + 3) % 360;
+          ctx.strokeStyle = `hsl(${traceHue}, 92%, 58%)`;
+          ctx.lineWidth = 14;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(lastTracePt.x, lastTracePt.y);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+
+          if (Math.random() < 0.45) {
+            drawSparkleAt(ctx, pt.x, pt.y, traceHue);
+          }
+        }
+        lastTracePt = pt;
+      });
+
+      function endTrace() {
+        isTracing = false;
+        lastTracePt = null;
+      }
+      traceCanvas.addEventListener('pointerup', endTrace);
+      traceCanvas.addEventListener('pointercancel', endTrace);
+      window.addEventListener('resize', () => {
+        if (!spotlightCard.classList.contains('hidden')) resizeTraceCanvas();
+      });
+
       function stopNumberDrawingAnimation() {
         if (drawAnimFrameId) {
           cancelAnimationFrame(drawAnimFrameId);
@@ -2173,7 +2637,7 @@
 
       function animateNumberDrawing(num) {
         stopNumberDrawingAnimation();
-        spotlightDigit.innerHTML = '';
+        spotlightSvgHost.innerHTML = '';
 
         const digits = String(num).split('');
         const digitW = 100;
@@ -2220,7 +2684,11 @@
         pencil.style.pointerEvents = 'none';
         svg.appendChild(pencil);
 
-        spotlightDigit.appendChild(svg);
+        spotlightSvgHost.appendChild(svg);
+        requestAnimationFrame(() => {
+          resizeTraceCanvas();
+          clearTraceCanvas();
+        });
 
         // Measure stroke lengths and hide them initially
         strokeQueue.forEach((item) => {
@@ -2334,7 +2802,7 @@
       function speakSpotlightNumber(num) {
         const word = HEBREW_NUMBERS[num];
         const shapeHint = NUMBER_SHAPE_HINTS[num] || '';
-        if (settings.useRecordedVoice && recordedClips[`num_${num}`]) {
+        if (settings.useRecordedVoice && hasCustomClip(`num_${num}`)) {
           playRecordedSequence([`num_${num}`], `הנה המספר ${word}! ${shapeHint}`);
         } else {
           speakHebrew(`הנה המספר ${word}! ${shapeHint}`);
@@ -2342,20 +2810,20 @@
       }
 
       /* =========================================
-         9. Celebration Animation (Confetti & Balloons)
+         9. Confetti & Balloons Celebration
          ========================================= */
       function launchCelebration() {
         celebrationLayer.innerHTML = '';
-        const colors = ['#FF6B8B', '#FFD166', '#4CD964', '#5AC8FA', '#A78BFA', '#FF9F43'];
+        const colors = ['#FF5C8A', '#FFD166', '#34D399', '#5AC8FA', '#A78BFA', '#FF9F43'];
 
-        for (let i = 0; i < 28; i++) {
+        for (let i = 0; i < 36; i++) {
           const piece = document.createElement('div');
           piece.className = 'confetti-piece';
           piece.style.left = Math.random() * 100 + 'vw';
           piece.style.backgroundColor = colors[i % colors.length];
           piece.style.width = (10 + Math.random() * 10) + 'px';
-          piece.style.height = (10 + Math.random() * 10) + 'px';
-          piece.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+          piece.style.height = (10 + Math.random() * 12) + 'px';
+          piece.style.animationDuration = (1.2 + Math.random() * 0.9) + 's';
           piece.style.animationDelay = (Math.random() * 0.25) + 's';
           celebrationLayer.appendChild(piece);
         }
@@ -2377,11 +2845,57 @@
       }
 
       /* =========================================
-         10. Settings Modal & Parent Voice Studio Logic
+         10. Settings Modal, Parent Lock & Voice Studio Logic
          ========================================= */
       let activeRecorder = null;
       let activeRecordingKey = null;
       let activeMicStream = null;
+      let settingsBackup = null;
+      let holdToastTimer = null;
+
+      function showHoldToast() {
+        holdToast.classList.remove('hidden');
+        if (holdToastTimer) clearTimeout(holdToastTimer);
+        holdToastTimer = setTimeout(() => {
+          holdToast.classList.add('hidden');
+        }, 2100);
+      }
+
+      // Parent lock: requires holding the gear button for 1.8s so Emma can't open it by accident
+      function attachParentHoldLock(btn) {
+        if (!btn) return;
+        let holdTimer = null;
+        let unlocked = false;
+
+        const cancelHold = () => {
+          btn.classList.remove('holding');
+          if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+        };
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          unlocked = false;
+          btn.classList.add('holding');
+          holdTimer = setTimeout(() => {
+            unlocked = true;
+            btn.classList.remove('holding');
+            holdTimer = null;
+            openSettingsModal();
+          }, 1800);
+        });
+
+        btn.addEventListener('pointerup', () => {
+          if (!unlocked) {
+            cancelHold();
+            showHoldToast();
+          }
+        });
+        btn.addEventListener('pointerleave', cancelHold);
+        btn.addEventListener('pointercancel', cancelHold);
+      }
 
       function showStudioStatus(msg) {
         if (!msg) {
@@ -2578,6 +3092,7 @@
       }
 
       function openSettingsModal() {
+        settingsBackup = { ...settings };
         syncSettingsUI();
         settingsModal.classList.remove('hidden');
       }
@@ -2595,9 +3110,36 @@
           } else if (!learnScreen.classList.contains('hidden')) {
             renderLearnGrid();
           }
+        } else if (settingsBackup) {
+          // Revert any unsaved edits made before pressing ✕
+          settings = { ...settingsBackup };
         }
+        settingsBackup = null;
         settingsModal.classList.add('hidden');
       }
+
+      // Export all locally recorded parent clips for uploading to GitHub Pages ./audio/ folder
+      btnExportClips.addEventListener('click', () => {
+        const entries = Object.entries(recordedClips);
+        if (entries.length === 0) {
+          showStudioStatus('עוד לא הקלטתם קבצים. הקליטו קודם לפחות משפט או מספר אחד.');
+          return;
+        }
+        showStudioStatus(`מוריד ${entries.length} קבצי אודיו... העלו אותם לתיקיית audio/ בריפו בגיטהאב והם יעבדו קבוע מכל מכשיר!`);
+        entries.forEach(([key, blob], idx) => {
+          setTimeout(() => {
+            const ext = (blob.type && blob.type.includes('mp4')) ? 'm4a' : 'webm';
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${key}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          }, idx * 260);
+        });
+      });
 
       // Segmented button clicks
       document.querySelectorAll('.segmented-control').forEach(group => {
@@ -2649,9 +3191,9 @@
         settings.voiceURI = voiceSelect.value || '';
         speakHebrew(`היי ${getSpokenName()}, איפה המספר חמש?`);
       });
-
-      btnOpenSettings.addEventListener('click', openSettingsModal);
-      btnOpenSettingsFromLearn.addEventListener('click', openSettingsModal);
+      attachParentHoldLock(btnOpenSettings);
+      attachParentHoldLock(btnOpenSettingsFromStart);
+      attachParentHoldLock(btnOpenSettingsFromLearn);
       btnCloseSettings.addEventListener('click', () => closeSettingsModal(false));
       btnSaveSettings.addEventListener('click', () => closeSettingsModal(true));
 
@@ -2700,16 +3242,15 @@
       btnBackHomeFromGame.addEventListener('click', goHome);
       btnBackHomeFromLearn.addEventListener('click', goHome);
 
-      spotlightDigit.addEventListener('click', () => {
+      btnSpotlightSpeak.addEventListener('click', () => {
         unlockAudio();
         animateNumberDrawing(currentSpotlightNum);
         speakSpotlightNumber(currentSpotlightNum);
       });
 
-      btnSpotlightSpeak.addEventListener('click', () => {
+      btnSpotlightClear.addEventListener('click', () => {
         unlockAudio();
-        animateNumberDrawing(currentSpotlightNum);
-        speakSpotlightNumber(currentSpotlightNum);
+        clearTraceCanvas();
       });
 
       btnSpotlightPrev.addEventListener('click', () => {
@@ -2726,19 +3267,19 @@
 
       btnSpotlightBack.addEventListener('click', () => {
         stopNumberDrawingAnimation();
+        stopAllVoice();
         spotlightCard.classList.add('hidden');
         learnGridWrap.classList.remove('hidden');
       });
 
       btnSpeakAgain.addEventListener('click', () => {
         unlockAudio();
-        if (currentPromptText) {
-          speakCurrentPrompt();
-        }
+        speakCurrentPrompt();
       });
 
-      // Initialize Hebrew voices & load saved parent recordings after DOM is ready
+      // Initialize Hebrew voices, local recordings & optional GitHub audio/ folder
       loadRecordedClips();
+      probeStaticAudioFolder();
       if ('speechSynthesis' in window) {
         loadHebrewVoices();
         window.speechSynthesis.onvoiceschanged = loadHebrewVoices;
