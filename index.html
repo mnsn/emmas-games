@@ -2159,7 +2159,7 @@
           const named = { clips: [`yes_${num}`], text: `נכון! זה ${HEBREW_NUMBERS[num]}!` };
           const general = roundType === 'count'
             ? [
-                { clips: ['well_counted_a'], text: `ספרת יפה, ${getSpokenName()}!` },
+                { clips: ['well_counted_a'], text: `יפה ספרת, ${getSpokenName()}!` },
                 { clips: ['well_counted_b'], text: 'איזה יופי של ספירה!' }
               ]
             : [
@@ -2203,7 +2203,7 @@
         },
 
         reward() {
-          return { clips: ['reward'], text: `וואו ${getSpokenName()}! אספת חמישה כוכבים, וזכית במדבקה חדשה!` };
+          return { clips: ['reward'], text: `וואו, ${getSpokenName()}! חמישה כוכבים! הנה מדבקה חדשה!` };
         },
 
         learnIntro() {
@@ -3216,8 +3216,9 @@
         settingsModal.classList.add('hidden');
 
         if (!gameScreen.classList.contains('hidden')) {
-          // A round that was already answered had its next round paused, so start it now
+          // Opening the settings stopped the game: go on to the next round, or ask this question again
           if (applyChanges || isRoundLocked) startNewRound();
+          else say(currentPhrase);
         } else if (applyChanges && !learnScreen.classList.contains('hidden')) {
           if (spotlightCard.classList.contains('hidden') || currentSpotlightNum > settings.maxNumber) showLearnGrid();
         }
