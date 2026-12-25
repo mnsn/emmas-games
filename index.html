@@ -9,17 +9,40 @@
   <meta name="theme-color" content="#FFF6EB" />
   <title>המספרים של אמה</title>
 
-  <!-- Unicorn App Icon (SVG for crisp display + dynamic PWA manifest attached via JS) -->
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE4F0'/%3E%3Cstop offset='100%25' stop-color='%23D8F0FF'/%3E%3C/linearGradient%3E%3ClinearGradient id='horn' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE066'/%3E%3Cstop offset='100%25' stop-color='%23FF9F43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='110' cy='115' r='16' fill='%23FFD166' opacity='0.8'/%3E%3Ccircle cx='405' cy='125' r='12' fill='%23FF85A1' opacity='0.8'/%3E%3Ccircle cx='390' cy='385' r='18' fill='%23A78BFA' opacity='0.6'/%3E%3Cpolygon points='256,56 226,162 286,162' fill='url(%23horn)' stroke='%23FFFFFF' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M165,168 C140,120 198,118 214,160 Z' fill='%23FFFFFF' stroke='%23FF85A1' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M347,168 C372,120 314,118 298,160 Z' fill='%23FFFFFF' stroke='%23FF85A1' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M160,210 C150,155 215,132 256,158 C295,126 355,152 352,208 C320,185 285,180 256,190 C225,180 190,185 160,210 Z' fill='%23FF6B8B'/%3E%3Cpath d='M195,175 C218,142 260,140 282,168 C258,166 225,172 195,175 Z' fill='%23A78BFA'/%3E%3Cellipse cx='256' cy='282' rx='118' ry='110' fill='%23FFFFFF'/%3E%3Cellipse cx='256' cy='324' rx='94' ry='64' fill='%23FFE8F0'/%3E%3Ccircle cx='208' cy='258' r='15' fill='%232D3142'/%3E%3Ccircle cx='213' cy='253' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='304' cy='258' r='15' fill='%232D3142'/%3E%3Ccircle cx='309' cy='253' r='5' fill='%23FFFFFF'/%3E%3Cellipse cx='178' cy='292' rx='18' ry='10' fill='%23FF85A1' opacity='0.55'/%3E%3Cellipse cx='334' cy='292' rx='18' ry='10' fill='%23FF85A1' opacity='0.55'/%3E%3Ccircle cx='226' cy='318' r='7' fill='%23FF6B8B'/%3E%3Ccircle cx='286' cy='318' r='7' fill='%23FF6B8B'/%3E%3Cpath d='M234,344 Q256,366 278,344' fill='none' stroke='%23FF6B8B' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
-  <link id="appManifest" rel="manifest" href="" />
-
-  <!-- Google Fonts: Varela Round & Rubik for friendly, chunky Hebrew & digits -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Varela+Round&display=swap" rel="stylesheet" />
+  <!-- Unicorn App Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE4F0'/%3E%3Cstop offset='100%25' stop-color='%23D8F0FF'/%3E%3C/linearGradient%3E%3ClinearGradient id='horn' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE066'/%3E%3Cstop offset='100%25' stop-color='%23FF9F43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='110' cy='115' r='16' fill='%23FFD166' opacity='0.8'/%3E%3Ccircle cx='405' cy='125' r='12' fill='%23FF85A1' opacity='0.8'/%3E%3Ccircle cx='390' cy='385' r='18' fill='%23A78BFA' opacity='0.6'/%3E%3Cpolygon points='256,56 226,162 286,162' fill='url(%23horn)' stroke='%23FFFFFF' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M165,168 C140,120 198,118 214,160 Z' fill='%23FFFFFF' stroke='%23FF85A1' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M347,168 C372,120 314,118 298,160 Z' fill='%23FFFFFF' stroke='%23FF85A1' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M160,210 C150,155 215,132 256,158 C295,126 355,152 352,208 C320,185 285,180 256,190 C225,180 190,185 160,210 Z' fill='%23FF6B8B'/%3E%3Cpath d='M195,175 C218,142 260,140 282,168 C258,166 225,172 195,175 Z' fill='%23A78BFA'/%3E%3Cellipse cx='256' cy='282' rx='118' ry='110' fill='%23FFFFFF'/%3E%3Cellipse cx='256' cy='324' rx='94' ry='64' fill='%23FFE8F0'/%3E%3Ccircle cx='208' cy='258' r='15' fill='%232D3142'/%3E%3Ccircle cx='213' cy='253' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='304' cy='258' r='15' fill='%232D3142'/%3E%3Ccircle cx='309' cy='253' r='5' fill='%23FFFFFF'/%3E%3Cellipse cx='178' cy='292' rx='18' ry='10' fill='%23FF85A1' opacity='0.55'/%3E%3Cellipse cx='334' cy='292' rx='18' ry='10' fill='%23FF85A1' opacity='0.55'/%3E%3Ccircle cx='226' cy='318' r='7' fill='%23FF6B8B'/%3E%3Ccircle cx='286' cy='318' r='7' fill='%23FF6B8B'/%3E%3Cpath d='M234,344 Q256,366 278,344' fill='none' stroke='%23FF6B8B' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
 
   <style>
+    /* Varela Round & Rubik (SIL Open Font License), hosted here so the game also works offline */
+    @font-face {
+      font-family: 'Rubik';
+      font-weight: 500 800;
+      font-display: swap;
+      src: url(fonts/rubik-hebrew.woff2) format('woff2');
+      unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+    }
+    @font-face {
+      font-family: 'Rubik';
+      font-weight: 500 800;
+      font-display: swap;
+      src: url(fonts/rubik-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+    }
+    @font-face {
+      font-family: 'Varela Round';
+      font-display: swap;
+      src: url(fonts/varela-round-hebrew.woff2) format('woff2');
+      unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+    }
+    @font-face {
+      font-family: 'Varela Round';
+      font-display: swap;
+      src: url(fonts/varela-round-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+    }
+
     /* =========================================
        Design Tokens & Base Reset
        ========================================= */
@@ -42,6 +65,10 @@
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     html, body {
@@ -90,7 +117,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(12px, 2.5vw, 28px);
+      padding: clamp(10px, min(2.5vw, 2.5vh), 28px) clamp(12px, 2.5vw, 28px);
     }
 
     .screen {
@@ -435,9 +462,9 @@
       color: #FFFFFF;
       border: none;
       border-radius: var(--btn-radius);
-      padding: clamp(12px, 2vh, 18px) clamp(26px, 5vw, 42px);
+      padding: clamp(9px, 1.8vh, 18px) clamp(26px, 5vw, 42px);
       font-family: var(--font-main);
-      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-size: clamp(1.1rem, min(4.4vw, 3.4vh), 1.7rem);
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 0 #1F83B0, 0 10px 22px rgba(52, 170, 220, 0.3);
@@ -557,7 +584,9 @@
       text-align: center;
     }
 
+    /* Numbers run left to right, like the number line she will meet at school */
     .learn-grid {
+      direction: ltr;
       width: 100%;
       max-width: 820px;
       display: grid;
@@ -573,12 +602,12 @@
       font-family: var(--font-num);
       font-size: clamp(2.2rem, 5.5vw, 3.6rem);
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--text-main);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.4);
       transition: transform 0.12s ease;
     }
 
@@ -645,16 +674,6 @@
       width: auto;
       overflow: visible;
       pointer-events: none;
-    }
-
-    .spotlight-digit:active {
-      transform: scale(0.96);
-    }
-
-    .spotlight-svg {
-      height: 100%;
-      width: auto;
-      overflow: visible;
     }
 
     .stroke-guide {
@@ -745,14 +764,21 @@
       max-width: 820px;
       background: rgba(255, 255, 255, 0.82);
       border-radius: 30px;
-      padding: clamp(14px, 2.5vh, 26px) clamp(16px, 3vw, 32px);
+      padding: clamp(8px, 1.8vh, 24px) clamp(12px, 3vw, 32px);
       box-shadow: 0 10px 28px rgba(45, 49, 66, 0.07), inset 0 0 0 3px rgba(255, 255, 255, 0.9);
-      display: flex;
-      flex-wrap: wrap;
+      /* Rows of five (ten above 10), so she can see the amount and not only count it.
+         Never shrinks: a squeezed stage used to push items under the number cards. */
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, auto);
       align-items: center;
       justify-content: center;
-      gap: clamp(10px, 2vw, 22px);
-      min-height: 110px;
+      gap: clamp(4px, 1.4vh, 16px) clamp(8px, 2.4vw, 28px);
+    }
+
+    .count-stage.compact {
+      grid-template-columns: repeat(10, auto);
+      gap: clamp(4px, 1.4vh, 16px) clamp(2px, 1.2vw, 14px);
     }
 
     .count-stage.hidden {
@@ -761,9 +787,9 @@
 
     .count-item {
       position: relative;
-      font-size: clamp(2.8rem, 6.5vw, 4.4rem);
+      font-size: clamp(1.6rem, min(9vw, 8.5vh), 4.4rem);
       line-height: 1;
-      padding: 8px;
+      padding: clamp(2px, 0.8vh, 8px);
       border-radius: 22px;
       cursor: pointer;
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, background 0.2s ease;
@@ -773,8 +799,8 @@
     }
 
     .count-item.compact {
-      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
-      padding: 5px;
+      font-size: clamp(1.15rem, min(5.6vw, 7vh), 3.2rem);
+      padding: 2px;
     }
 
     .count-item:active {
@@ -851,23 +877,54 @@
       }
     }
 
+    /* Smaller number cards while there are items above them */
+    .count-stage:not(.hidden) ~ .cards-grid .num-card {
+      max-height: clamp(76px, 23vh, 220px);
+    }
+
+    @media (max-width: 640px) {
+      .count-stage:not(.hidden) ~ .cards-grid .num-card {
+        max-height: 16vh;
+      }
+    }
+
+    @media (max-width: 640px) and (max-height: 700px) {
+      .cards-grid .num-card {
+        max-height: 20vh;
+      }
+    }
+
+    /* Phones held sideways: the speaker and the hint share one row */
+    @media (orientation: landscape) and (max-height: 480px) {
+      .app-container { padding: 8px 14px; }
+      .top-bar { padding: 0 4px 4px; }
+      .btn-home, .btn-settings { width: 42px; height: 42px; }
+      .game-stage { gap: 8px; }
+      .prompt-area { flex-direction: row; justify-content: center; }
+      .btn-speaker { padding: 8px 20px; font-size: 1.1rem; flex-shrink: 0; }
+      .hint-banner { width: auto; flex: 0 1 auto; padding: 6px 16px; border-radius: 18px; }
+      .hint-text { font-size: 1rem; }
+      .hint-dots { font-size: 0.95rem; gap: 2px; }
+      .unicorn-pointer { top: -26px; font-size: 1.6rem; }
+    }
+
     .num-card {
       width: 100%;
       aspect-ratio: 1 / 1.05;
-      max-height: clamp(130px, 28vh, 220px);
+      max-height: clamp(76px, 26vh, 220px);
       border: none;
       border-radius: var(--card-radius);
       font-family: var(--font-num);
-      font-size: clamp(3.6rem, 9.5vw, 6.4rem);
+      font-size: clamp(2.6rem, min(9.5vw, 15vh), 6.4rem);
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--text-main);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.25s ease, filter 0.25s ease;
-      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.4);
     }
 
     /* 4 joyful pastel-vibrant card palettes */
@@ -1190,6 +1247,22 @@
       display: block;
     }
 
+    .setting-warning {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #B91C1C;
+      background: #FEE2E2;
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    .device-voice-options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .studio-toggle-row {
       display: flex;
       align-items: center;
@@ -1435,7 +1508,7 @@
 
       <main class="learn-stage">
         <div id="learnGridWrap" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;">
-          <p class="learn-intro">לחצי על מספר כדי לשמוע איך הוא נראה!</p>
+          <p class="learn-intro">לחצי על מספר כדי להכיר אותו!</p>
           <div id="learnGrid" class="learn-grid"></div>
         </div>
 
@@ -1499,30 +1572,39 @@
         </div>
       </div>
 
-      <!-- Speech Tuner Section -->
+      <!-- Game Voice -->
       <div class="speech-section">
-        <div class="speech-section-title">הגדרות דיבור 🗣️</div>
+        <div class="speech-section-title">קול המשחק 🗣️</div>
 
-        <div class="setting-group">
-          <label class="setting-label" for="voiceSelect">קול בעברית</label>
-          <select id="voiceSelect" class="select-field"></select>
+        <div class="segmented-control" data-setting="voiceMode">
+          <button type="button" class="seg-btn" data-value="natural">קול טבעי</button>
+          <button type="button" class="seg-btn" data-value="device">הקול של המכשיר</button>
         </div>
 
-        <div class="setting-group">
-          <label class="setting-label" for="rateSlider">
-            <span>מהירות דיבור</span>
-            <span id="rateValueLabel">1.00</span>
-          </label>
-          <input id="rateSlider" class="range-slider" type="range" min="0.75" max="1.15" step="0.05" value="1.0" />
-        </div>
+        <div id="deviceVoiceOptions" class="device-voice-options hidden">
+          <div id="noHebrewVoice" class="setting-warning hidden">לא נמצא קול עברי במכשיר הזה, ולכן ייתכן שלא יישמע דיבור. מומלץ לבחור ב״קול טבעי״.</div>
 
-        <div class="setting-group">
-          <label class="setting-label" for="spokenNameInput">הגיית השם (לדיבור)</label>
-          <input id="spokenNameInput" class="input-field" type="text" value="אמה" placeholder="אמה" />
-          <div class="name-presets" aria-label="אפשרויות הגייה לשם">
-            <button type="button" class="preset-chip" data-name="אמה">אמה</button>
-            <button type="button" class="preset-chip" data-name="אֵמָה">אֵמָה</button>
-            <button type="button" class="preset-chip" data-name="אֶמָה">אֶמָה</button>
+          <div class="setting-group">
+            <label class="setting-label" for="voiceSelect">קול בעברית</label>
+            <select id="voiceSelect" class="select-field"></select>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label" for="rateSlider">
+              <span>מהירות דיבור</span>
+              <span id="rateValueLabel">1.00</span>
+            </label>
+            <input id="rateSlider" class="range-slider" type="range" min="0.75" max="1.15" step="0.05" value="1.0" />
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label" for="spokenNameInput">הגיית השם (לדיבור)</label>
+            <input id="spokenNameInput" class="input-field" type="text" value="אמה" placeholder="אמה" />
+            <div class="name-presets" aria-label="אפשרויות הגייה לשם">
+              <button type="button" class="preset-chip" data-name="אמה">אמה</button>
+              <button type="button" class="preset-chip" data-name="אֵמָה">אֵמָה</button>
+              <button type="button" class="preset-chip" data-name="אֶמָה">אֶמָה</button>
+            </div>
           </div>
         </div>
 
@@ -1534,7 +1616,7 @@
         <div class="studio-header">
           <div class="studio-title">הקלטת קול של אבא/אמא 🎙️</div>
         </div>
-        <p class="studio-desc">הכי טבעי לאמה! הקליטו בקול שלכם — המשחק ישמיע אתכם במקום הדיבור הממוחשב (נשמר על הטאבלט).</p>
+        <p class="studio-desc">רוצים שאמה תשמע אתכם? הקליטו בקול שלכם, והמשחק ישמיע אתכם במקום הקול הרגיל (נשמר על הטאבלט).</p>
         <div id="studioStatus" class="studio-status" role="alert"></div>
         <label class="studio-toggle-row">
           <span>השתמש בהקלטות שלי</span>
@@ -1590,16 +1672,16 @@
         8: 'שמונה נראית כמו איש שלג, שני עיגולים',
         9: 'לתשע יש ראש עגול למעלה',
         10: 'עשר זה אחת ואפס ביחד',
-        11: 'אחת עשרה זה אחת ועוד אחת',
-        12: 'שתים עשרה זה אחת ושתיים',
-        13: 'שלוש עשרה זה אחת ושלוש',
-        14: 'ארבע עשרה זה אחת וארבע',
-        15: 'חמש עשרה זה אחת וחמש',
-        16: 'שש עשרה זה אחת ושש',
-        17: 'שבע עשרה זה אחת ושבע',
-        18: 'שמונה עשרה זה אחת ושמונה',
-        19: 'תשע עשרה זה אחת ותשע',
-        20: 'עשרים זה שתיים ואפס ביחד'
+        11: 'אחת עשרה זה עשר ועוד אחת',
+        12: 'שתים עשרה זה עשר ועוד שתיים',
+        13: 'שלוש עשרה זה עשר ועוד שלוש',
+        14: 'ארבע עשרה זה עשר ועוד ארבע',
+        15: 'חמש עשרה זה עשר ועוד חמש',
+        16: 'שש עשרה זה עשר ועוד שש',
+        17: 'שבע עשרה זה עשר ועוד שבע',
+        18: 'שמונה עשרה זה עשר ועוד שמונה',
+        19: 'תשע עשרה זה עשר ועוד תשע',
+        20: 'עשרים זה עשר ועוד עשר'
       };
 
       const COUNT_EMOJIS = ['🐶', '🐱', '🦋', '🍓', '🎈', '🦄', '🐥', '🌸'];
@@ -1622,83 +1704,6 @@
       let drawAnimFrameId = null;
 
       /* =========================================
-         1b. Dynamic Unicorn Home-Screen Icon & PWA Manifest
-         ========================================= */
-      function setupUnicornPwaManifest() {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 512;
-          canvas.height = 512;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
-
-          // Pastel gradient background with rounded corners
-          const grad = ctx.createLinearGradient(0, 0, 512, 512);
-          grad.addColorStop(0, '#FFE4F0');
-          grad.addColorStop(1, '#D8F0FF');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(0, 0, 512, 512, 110) : ctx.rect(0, 0, 512, 512);
-          ctx.fill();
-
-          // Cute floating sparkles
-          ctx.fillStyle = '#FFD166';
-          ctx.beginPath(); ctx.arc(100, 110, 16, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FF85A1';
-          ctx.beginPath(); ctx.arc(415, 120, 13, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#A78BFA';
-          ctx.beginPath(); ctx.arc(400, 395, 16, 0, Math.PI * 2); ctx.fill();
-
-          // Unicorn emoji + 123 badge drawn cleanly onto PNG icon
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = '270px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-          ctx.fillText('🦄', 256, 238);
-
-          // Colorful "1 2 3" pill at bottom
-          ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(126, 376, 260, 84, 42) : ctx.rect(126, 376, 260, 84);
-          ctx.fill();
-
-          ctx.font = '800 58px Rubik, Arial, sans-serif';
-          ctx.fillStyle = '#FF5C8A';
-          ctx.fillText('1', 186, 422);
-          ctx.fillStyle = '#FFB703';
-          ctx.fillText('2', 256, 422);
-          ctx.fillStyle = '#34D399';
-          ctx.fillText('3', 326, 422);
-
-          canvas.toBlob((blob) => {
-            if (!blob) return;
-            const pngUrl = URL.createObjectURL(blob);
-            const appleLink = document.getElementById('appleTouchIcon');
-            if (appleLink) appleLink.href = pngUrl;
-
-            const svgIconHref = document.getElementById('faviconLink')?.href || '';
-            const manifestObj = {
-              name: 'המספרים של אמה',
-              short_name: 'אמה 123',
-              start_url: window.location.href,
-              display: 'standalone',
-              background_color: '#FFF6EB',
-              theme_color: '#FFF6EB',
-              icons: [
-                { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
-                { src: svgIconHref, sizes: 'any', type: 'image/svg+xml' }
-              ]
-            };
-            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-            const manifestLink = document.getElementById('appManifest');
-            if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
-          }, 'image/png');
-        } catch (e) {
-          // Fallback silently to SVG favicon
-        }
-      }
-      setupUnicornPwaManifest();
-
-      /* =========================================
          2. Settings & Persistence
          ========================================= */
       const STORAGE_KEY = 'emma_numbers_settings_v2';
@@ -1708,7 +1713,8 @@
         maxNumber: 10,
         mode: 'mixed',      // 'find' | 'count' | 'mixed'
         cardCount: 4,       // 3 | 4
-        speechRate: 1.0,    // 1.0 avoids Android TTS time-stretch robotic distortion
+        voiceMode: 'natural', // 'natural' (clips in voice/) | 'device' (the tablet's own speech)
+        speechRate: 1.0,    // device voice only; 1.0 avoids Android TTS time-stretch robotic distortion
         spokenName: 'אמה',
         voiceURI: '',       // auto-pick best network/neural Hebrew voice if empty
         useRecordedVoice: true
@@ -1737,16 +1743,18 @@
       let progress = loadProgress();
 
       function loadProgress() {
+        const empty = { stars: 0, stickers: [], misses: {} };
         try {
           const raw = localStorage.getItem(PROGRESS_KEY);
-          if (!raw) return { stars: 0, stickers: [] };
+          if (!raw) return empty;
           const parsed = JSON.parse(raw);
           return {
             stars: Number(parsed.stars) || 0,
-            stickers: Array.isArray(parsed.stickers) ? parsed.stickers : []
+            stickers: Array.isArray(parsed.stickers) ? parsed.stickers : [],
+            misses: parsed.misses && typeof parsed.misses === 'object' ? parsed.misses : {} // number -> 0-4
           };
         } catch (e) {
-          return { stars: 0, stickers: [] };
+          return empty;
         }
       }
 
@@ -1840,13 +1848,13 @@
       }
 
       /* =========================================
-         4. Natural Hebrew Speech Engine + Parent Voice Studio (IndexedDB)
+         4. Voice: parent recordings first, then the natural clips in voice/, then the device's own speech
          ========================================= */
       let hebrewVoices = [];
       let speakTimeoutId = null;
-      let activeAudioEl = null;
+      let finishDeviceSpeech = null;
+      let activeClip = null;
       let playbackToken = 0;
-
       // IndexedDB wrapper for storing Dad/Mom voice recordings locally on the tablet
       const VoiceDB = {
         dbPromise: null,
@@ -1908,52 +1916,128 @@
         }
       };
 
-      // In-memory cache of recorded audio Blobs (key -> Blob) and static GitHub audio/ URLs (key -> url)
+      // In-memory cache of recorded audio Blobs (key -> Blob) and recordings uploaded to ./audio/ (key -> file name)
       const recordedClips = {};
-      const staticAudioUrls = {};
+      const uploadedClips = {};
 
       async function loadRecordedClips() {
         try {
           const all = await VoiceDB.getAll();
           Object.assign(recordedClips, all);
         } catch (e) {
-          // IndexedDB unavailable; fallback silently to TTS
+          // IndexedDB unavailable; the other voices still work
         }
       }
 
-      // Auto-detect static audio files hosted in ./audio/ (e.g. GitHub Pages)
-      async function probeStaticAudioFolder() {
+      // audio/index.json lists the uploaded recordings; the export button creates it together with the files
+      async function loadUploadedClips() {
         if (!window.location.protocol.startsWith('http')) return;
-        const exts = ['webm', 'mp3', 'm4a', 'ogg'];
-        let detectedExt = null;
-
-        // Quick probe of a single file first to avoid 404 console spam when audio/ isn't used
-        for (const ext of exts) {
-          try {
-            const res = await fetch(`audio/num_1.${ext}`, { method: 'HEAD' });
-            if (res.ok) {
-              detectedExt = ext;
-              staticAudioUrls['num_1'] = `audio/num_1.${ext}`;
-              break;
-            }
-          } catch (e) {}
-        }
-        if (!detectedExt) return;
-
-        const allKeys = ['prompt_find', 'prompt_count', 'success_1', 'success_2', 'retry'];
-        for (let n = 2; n <= 20; n++) allKeys.push(`num_${n}`);
-
-        await Promise.all(allKeys.map(async (key) => {
-          try {
-            const url = `audio/${key}.${detectedExt}`;
-            const res = await fetch(url, { method: 'HEAD' });
-            if (res.ok) staticAudioUrls[key] = url;
-          } catch (e) {}
-        }));
+        try {
+          const res = await fetch('audio/index.json', { cache: 'no-cache' });
+          if (res.ok) Object.assign(uploadedClips, await res.json());
+        } catch (e) {}
       }
 
       function hasCustomClip(key) {
-        return Boolean(recordedClips[key] || staticAudioUrls[key]);
+        return Boolean(recordedClips[key] || uploadedClips[key]);
+      }
+
+      const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+      // Waits for speech to end, within limits: a device voice may never report that it finished
+      function afterSpeech(speech, minMs, maxMs) {
+        return Promise.race([Promise.all([speech, wait(minMs)]), wait(maxMs)]);
+      }
+
+      const clipCache = new Map(); // id -> Promise<AudioBuffer | null>
+      const MAX_CACHED_CLIPS = 80;
+
+      function loadClip(id, readData) {
+        if (!clipCache.has(id)) {
+          if (clipCache.size >= MAX_CACHED_CLIPS) clipCache.delete(clipCache.keys().next().value);
+          clipCache.set(id, readData()
+            .then(data => getAudioContext().decodeAudioData(data))
+            .catch(() => {
+              clipCache.delete(id);
+              return null;
+            }));
+        }
+        return clipCache.get(id);
+      }
+
+      async function fetchClipData(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`${url}: ${res.status}`);
+        return res.arrayBuffer();
+      }
+
+      function loadNaturalClip(name) {
+        return loadClip(`voice/${name}`, () => fetchClipData(`voice/${name}.mp3`));
+      }
+
+      function loadParentClip(key) {
+        return loadClip(`parent/${key}`, async () => recordedClips[key]
+          ? recordedClips[key].arrayBuffer()
+          : fetchClipData(`audio/${uploadedClips[key]}`));
+      }
+
+      function playClip(buffer) {
+        return new Promise((resolve) => {
+          const ctx = getAudioContext();
+          const source = ctx.createBufferSource();
+          const gain = ctx.createGain();
+          const clip = {
+            stop() {
+              // A short fade avoids a click when a tap interrupts a word
+              gain.gain.setTargetAtTime(0, ctx.currentTime, 0.012);
+              source.stop(ctx.currentTime + 0.06);
+              finish();
+            }
+          };
+          const finish = () => {
+            if (activeClip === clip) activeClip = null;
+            resolve();
+          };
+          source.buffer = buffer;
+          source.connect(gain);
+          gain.connect(ctx.destination);
+          source.onended = finish;
+          activeClip = clip;
+          source.start();
+        });
+      }
+
+      // Returns false if a clip is missing or too slow to arrive, so that the next voice can take over
+      async function playClips(loading, token) {
+        const buffers = await Promise.race([Promise.all(loading), wait(2500).then(() => [null])]);
+        if (token !== playbackToken) return true;
+        if (buffers.length === 0 || buffers.includes(null)) return false;
+        for (const buffer of buffers) {
+          await playClip(buffer);
+          if (token !== playbackToken) return true;
+        }
+        return true;
+      }
+
+      // Speaks one phrase. Resolves when it ends, or as soon as another phrase replaces it.
+      async function say({ parent = [], clips = [], text }) {
+        stopAllVoice();
+        const token = playbackToken;
+        if (settings.useRecordedVoice && parent.length > 0 && parent.every(hasCustomClip)) {
+          if (await playClips(parent.map(loadParentClip), token)) return;
+        }
+        if (settings.voiceMode === 'natural') {
+          if (await playClips(clips.map(loadNaturalClip), token)) return;
+        }
+        if (token === playbackToken) await speakOnDevice(text);
+      }
+
+      // Lets a sound effect finish before the phrase
+      async function sayAfter(ms, phrase) {
+        stopAllVoice();
+        const token = playbackToken;
+        await wait(ms);
+        if (token === playbackToken) await say(phrase);
       }
 
       function stopAllVoice() {
@@ -1962,91 +2046,12 @@
           clearTimeout(speakTimeoutId);
           speakTimeoutId = null;
         }
-        if (activeAudioEl) {
-          try {
-            activeAudioEl.pause();
-            activeAudioEl.currentTime = 0;
-          } catch (e) {}
-          activeAudioEl = null;
-        }
+        if (activeClip) activeClip.stop();
         if ('speechSynthesis' in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
+        if (finishDeviceSpeech) finishDeviceSpeech();
       }
-
-      function playClipKeyOnce(key, token) {
-        return new Promise((resolve) => {
-          if (token !== playbackToken) {
-            resolve();
-            return;
-          }
-          const blob = recordedClips[key];
-          const staticUrl = staticAudioUrls[key];
-          if (!blob && !staticUrl) {
-            resolve();
-            return;
-          }
-          try {
-            const url = blob ? URL.createObjectURL(blob) : staticUrl;
-            const audio = new Audio(url);
-            activeAudioEl = audio;
-            const cleanup = () => {
-              if (blob) URL.revokeObjectURL(url);
-              if (activeAudioEl === audio) activeAudioEl = null;
-              resolve();
-            };
-            audio.onended = cleanup;
-            audio.onerror = cleanup;
-            audio.play().catch(cleanup);
-          } catch (e) {
-            resolve();
-          }
-        });
-      }
-
-      function playBlobOnce(blob, token) {
-        return new Promise((resolve) => {
-          if (token !== playbackToken || !blob) {
-            resolve();
-            return;
-          }
-          try {
-            const url = URL.createObjectURL(blob);
-            const audio = new Audio(url);
-            activeAudioEl = audio;
-            const cleanup = () => {
-              URL.revokeObjectURL(url);
-              if (activeAudioEl === audio) activeAudioEl = null;
-              resolve();
-            };
-            audio.onended = cleanup;
-            audio.onerror = cleanup;
-            audio.play().catch(cleanup);
-          } catch (e) {
-            resolve();
-          }
-        });
-      }
-
-      async function playRecordedSequence(keys, fallbackTtsText) {
-        const canUseRecorded =
-          settings.useRecordedVoice &&
-          keys.length > 0 &&
-          keys.every(k => hasCustomClip(k));
-
-        if (!canUseRecorded) {
-          speakHebrew(fallbackTtsText);
-          return;
-        }
-
-        stopAllVoice();
-        const myToken = playbackToken;
-        for (const key of keys) {
-          if (myToken !== playbackToken) return;
-          await playClipKeyOnce(key, myToken);
-        }
-      }
-
       function loadHebrewVoices() {
         if (!('speechSynthesis' in window)) return;
         const allVoices = window.speechSynthesis.getVoices() || [];
@@ -2067,6 +2072,7 @@
 
         hebrewVoices.sort((a, b) => voiceScore(b) - voiceScore(a));
         populateVoiceDropdown();
+        updateVoiceOptions();
       }
 
       function getSelectedVoice() {
@@ -2078,31 +2084,40 @@
         return hebrewVoices[0];
       }
 
-      function speakHebrew(text) {
-        if (!('speechSynthesis' in window) || !text) return;
-        try {
-          stopAllVoice();
+      function speakOnDevice(text) {
+        if (!('speechSynthesis' in window) || !text) return Promise.resolve();
+        return new Promise((resolve) => {
+          const done = () => {
+            if (finishDeviceSpeech === done) finishDeviceSpeech = null;
+            resolve();
+          };
+          finishDeviceSpeech = done;
 
           // 60ms delay prevents Chrome Android cancel-then-speak silence bug
           speakTimeoutId = setTimeout(() => {
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = 'he-IL';
-            utter.rate = Number(settings.speechRate) || 1.0;
-            utter.pitch = 1.0; // Strictly 1.0 prevents metallic/robotic phase distortion on Android
+            try {
+              const utter = new SpeechSynthesisUtterance(text);
+              utter.lang = 'he-IL';
+              utter.rate = Number(settings.speechRate) || 1.0;
+              utter.pitch = 1.0; // Strictly 1.0 prevents metallic/robotic phase distortion on Android
 
-            const voice = getSelectedVoice();
-            if (voice) {
-              utter.voice = voice;
+              const voice = getSelectedVoice();
+              if (voice) {
+                utter.voice = voice;
+              }
+              utter.onend = done;
+              utter.onerror = done;
+              window.speechSynthesis.speak(utter);
+            } catch (e) {
+              done();
             }
-            window.speechSynthesis.speak(utter);
           }, 60);
-        } catch (e) {
-          // Ignore speech errors
-        }
+        });
       }
 
       /* =========================================
          5. Natural Spoken Israeli Hebrew Phrases
+         Each phrase lists its parent recordings, its clips in voice/, and the same words as text for the device voice.
          ========================================= */
       function pickRandom(arr) {
         return arr[Math.floor(Math.random() * arr.length)];
@@ -2113,102 +2128,142 @@
         return name || 'אמה';
       }
 
-      function getFindPrompt(num) {
-        const name = getSpokenName();
-        const word = HEBREW_NUMBERS[num];
-        return pickRandom([
-          `${name}, איפה המספר ${word}?`,
-          `בואי נמצא את המספר ${word}`,
-          `${name}, את רואה איפה ${word}?`
-        ]);
-      }
+      const Phrases = {
+        find(num) {
+          const word = HEBREW_NUMBERS[num];
+          return {
+            parent: ['prompt_find', `num_${num}`],
+            ...pickRandom([
+              { clips: [`find_a_${num}`], text: `${getSpokenName()}, איפה המספר ${word}?` },
+              { clips: [`find_b_${num}`], text: `בואי נמצא את המספר ${word}!` }
+            ])
+          };
+        },
 
-      function getCountPrompt() {
-        const name = getSpokenName();
-        return pickRandom([
-          `${name}, כמה יש כאן?`,
-          `בואי נספור ביחד. כמה יש כאן?`
-        ]);
-      }
+        howMany() {
+          return {
+            parent: ['prompt_count'],
+            ...pickRandom([
+              { clips: ['count_a'], text: `${getSpokenName()}, כמה יש כאן?` },
+              { clips: ['count_b'], text: 'בואי נספור ביחד! כמה יש כאן?' }
+            ])
+          };
+        },
 
-      function getSuccessPhrase(num) {
-        const name = getSpokenName();
-        const word = HEBREW_NUMBERS[num];
-        return pickRandom([
-          `יופי ${name}!`,
-          `אלופה!`,
-          `כל הכבוד ${name}!`,
-          `בדיוק! זה ${word}!`,
-          `מעולה!`,
-          `איזו חכמה!`
-        ]);
-      }
+        number(num) {
+          return { parent: [`num_${num}`], clips: [`num_${num}`], text: HEBREW_NUMBERS[num] };
+        },
 
-      function getRetryPhrase(clickedNum, targetNum) {
-        const clickedWord = HEBREW_NUMBERS[clickedNum];
-        const targetWord = HEBREW_NUMBERS[targetNum];
-        const shapeHint = NUMBER_SHAPE_HINTS[targetNum] || '';
-        return pickRandom([
-          `זה ${clickedWord}. בואי נחפש את ${targetWord}. ${shapeHint}`,
-          `קרוב! זה ${clickedWord}. אנחנו מחפשות את ${targetWord}. ${shapeHint}`
-        ]);
-      }
+        // Praise what she did, not what she is
+        success(num, roundType) {
+          const named = { clips: [`yes_${num}`], text: `נכון! זה ${HEBREW_NUMBERS[num]}!` };
+          const general = roundType === 'count'
+            ? [
+                { clips: ['well_counted_a'], text: `ספרת יפה, ${getSpokenName()}!` },
+                { clips: ['well_counted_b'], text: 'איזה יופי של ספירה!' }
+              ]
+            : [
+                { clips: ['well_done_a'], text: `כל הכבוד, ${getSpokenName()}!` },
+                { clips: ['well_done_b'], text: `יופי, ${getSpokenName()}! מצאת!` },
+                { clips: ['well_done_c'], text: 'איזה יופי, הצלחת!' }
+              ];
+          const recorded = ['success_1', 'success_2'].filter(hasCustomClip);
+          return {
+            parent: recorded.length > 0 ? [pickRandom(recorded)] : [],
+            ...(Math.random() < 0.5 ? named : pickRandom(general))
+          };
+        },
 
-      function getTeachGuidePhrase(targetNum) {
-        const name = getSpokenName();
-        const targetWord = HEBREW_NUMBERS[targetNum];
-        const shapeHint = NUMBER_SHAPE_HINTS[targetNum] || '';
-        return `בואי אראה לך ${name}. הנה המספר ${targetWord}, איפה שהחד קרן מצביע. ${shapeHint}. תלחצי עליו!`;
-      }
+        retry(tappedNum, targetNum) {
+          return {
+            parent: hasCustomClip(`num_${targetNum}`) ? ['retry', `num_${targetNum}`] : ['retry'],
+            clips: [`this_${tappedNum}`, `look_${targetNum}`],
+            text: `זה ${HEBREW_NUMBERS[tappedNum]}. בואי נחפש את ${HEBREW_NUMBERS[targetNum]}.`
+          };
+        },
 
-      // Smart spoken helpers that automatically prefer Dad/Mom recordings when available
-      function speakCurrentPrompt() {
-        if (currentRoundType === 'find') {
-          playRecordedSequence(['prompt_find', `num_${targetNumber}`], currentPromptText);
-        } else {
-          playRecordedSequence(['prompt_count'], currentPromptText);
+        teach(num) {
+          return {
+            clips: [`here_${num}`, `hint_${num}`, 'tap_it'],
+            text: `הנה המספר ${HEBREW_NUMBERS[num]}! ${NUMBER_SHAPE_HINTS[num]}. לחצי עליו!`
+          };
+        },
+
+        countTogether() {
+          return { clips: ['count_together'], text: 'לא נורא, בואי נספור ביחד!' };
+        },
+
+        soHowMany() {
+          return { clips: ['so_how_many'], text: 'אז כמה יש?' };
+        },
+
+        counted(num) {
+          const word = HEBREW_NUMBERS[num];
+          return { clips: [`counted_${num}`], text: `יפה! ספרת ${word}. איפה המספר ${word}?` };
+        },
+
+        reward() {
+          return { clips: ['reward'], text: `וואו ${getSpokenName()}! אספת חמישה כוכבים, וזכית במדבקה חדשה!` };
+        },
+
+        learnIntro() {
+          return { clips: ['learn_intro'], text: `${getSpokenName()}, לחצי על איזה מספר שאת רוצה, ונכיר אותו ביחד!` };
+        },
+
+        meet(num) {
+          return {
+            parent: [`num_${num}`],
+            clips: [`here_${num}`, `hint_${num}`],
+            text: `הנה המספר ${HEBREW_NUMBERS[num]}! ${NUMBER_SHAPE_HINTS[num]}`
+          };
         }
-      }
+      };
 
-      function speakNumberWord(num) {
-        playRecordedSequence([`num_${num}`], HEBREW_NUMBERS[num]);
-      }
-
-      function speakSuccess(num) {
-        const availableSuccess = ['success_1', 'success_2'].filter(k => hasCustomClip(k));
-        if (settings.useRecordedVoice && availableSuccess.length > 0) {
-          playRecordedSequence([pickRandom(availableSuccess)], getSuccessPhrase(num));
-        } else {
-          speakHebrew(getSuccessPhrase(num));
+      // Fetches what this round may say, so answers to her taps start immediately
+      function preloadRoundClips(choices) {
+        if (settings.voiceMode !== 'natural') return;
+        const names = ['tap_it', `yes_${targetNumber}`, `look_${targetNumber}`, `here_${targetNumber}`, `hint_${targetNumber}`];
+        choices.forEach(num => names.push(`this_${num}`));
+        if (currentRoundType === 'count') {
+          names.push('count_together', 'so_how_many', `counted_${targetNumber}`);
+          for (let n = 1; n <= targetNumber; n++) names.push(`num_${n}`);
         }
+        names.forEach(loadNaturalClip);
       }
-
       /* =========================================
          6. Game State & Adaptive Selection
          ========================================= */
       let currentRoundType = 'find'; // 'find' | 'count'
       let targetNumber = 1;
       let lastTargetNumber = null;
-      let currentPromptText = '';
+      let currentPhrase = null;
       let isRoundLocked = false;
-      let nextRoundTimer = null;
       let countedCount = 0;
       let wrongAttempts = 0;
+      let lastWrongTapAt = -Infinity;
       let currentSpotlightNum = 1;
       let spotlightCounted = 0;
 
-      // Adaptive weight map: numbers with misses get slightly higher weight
-      const missWeights = {};
+      // Every new round, answer or screen change bumps this. Async steps keep the value they
+      // started with and stop once it is no longer current, so nothing pops up on the wrong screen.
+      let flowId = 0;
+      let guidedCountFlow = null;
 
+      const DOUBLE_TAP_MS = 800;
+
+      function isGuidedCounting() {
+        return guidedCountFlow === flowId;
+      }
+
+      // Numbers she missed come up more often, also after the game is closed and opened again
       function pickTargetNumber() {
         const max = settings.maxNumber;
         const candidates = [];
         for (let n = 1; n <= max; n++) {
           if (n === lastTargetNumber && max > 1) continue;
-          const weight = 1 + (missWeights[n] || 0) * 1.4;
+          const weight = 1 + (Number(progress.misses[n]) || 0) * 1.4;
           candidates.push({ num: n, weight });
         }
-
         const totalWeight = candidates.reduce((sum, c) => sum + c.weight, 0);
         let r = Math.random() * totalWeight;
         for (const c of candidates) {
@@ -2288,6 +2343,8 @@
       const btnExportClips = document.getElementById('btnExportClips');
       const studioList = document.getElementById('studioList');
       const studioStatus = document.getElementById('studioStatus');
+      const deviceVoiceOptions = document.getElementById('deviceVoiceOptions');
+      const noHebrewVoice = document.getElementById('noHebrewVoice');
 
       /* =========================================
          8. Round Rendering, Star Progress & Interaction
@@ -2326,10 +2383,7 @@
       }
 
       function startNewRound() {
-        if (nextRoundTimer) {
-          clearTimeout(nextRoundTimer);
-          nextRoundTimer = null;
-        }
+        flowId++;
         rewardOverlay.classList.add('hidden');
         isRoundLocked = false;
         countedCount = 0;
@@ -2353,70 +2407,117 @@
         if (currentRoundType === 'count') {
           renderCountObjects(targetNumber);
           countStage.classList.remove('hidden');
-          currentPromptText = getCountPrompt();
+          currentPhrase = Phrases.howMany();
         } else {
           countStage.classList.add('hidden');
           countStage.innerHTML = '';
-          currentPromptText = getFindPrompt(targetNumber);
+          currentPhrase = Phrases.find(targetNumber);
         }
 
         // Render Number Cards
         renderNumberCards(choices);
 
-        // Speak the prompt (uses Parent Voice if recorded, otherwise improved Hebrew TTS)
-        speakCurrentPrompt();
+        say(currentPhrase);
+        preloadRoundClips(choices);
+      }
+
+      function createCountItem(emoji, isCompact, onTap) {
+        const item = document.createElement('div');
+        item.className = 'count-item' + (isCompact ? ' compact' : '');
+        item.textContent = emoji;
+        item.addEventListener('click', () => onTap(item));
+        return item;
+      }
+
+      function markCounted(item, num) {
+        item.dataset.countNum = String(num);
+        item.classList.add('counted');
+
+        const badge = document.createElement('span');
+        badge.className = 'count-badge';
+        badge.textContent = String(num);
+        item.appendChild(badge);
+      }
+
+      function clearCounted(item) {
+        delete item.dataset.countNum;
+        item.classList.remove('counted');
+        const badge = item.querySelector('.count-badge');
+        if (badge) badge.remove();
+      }
+
+      // Tapping an item again repeats its number instead of counting it twice
+      function repeatCounted(item) {
+        item.classList.remove('counted');
+        void item.offsetWidth;
+        item.classList.add('counted');
+        playPopTick();
+        say(Phrases.number(Number(item.dataset.countNum)));
       }
 
       function renderCountObjects(count) {
         countStage.innerHTML = '';
         const emoji = pickRandom(COUNT_EMOJIS);
         const isCompact = count > 10;
-
+        countStage.classList.toggle('compact', isCompact);
         for (let i = 0; i < count; i++) {
-          const item = document.createElement('div');
-          item.className = 'count-item' + (isCompact ? ' compact' : '');
-          item.textContent = emoji;
-          item.dataset.counted = 'false';
-
-          item.addEventListener('click', () => {
-            if (isRoundLocked) return;
-            if (item.dataset.counted === 'true') {
-              const existingNum = Number(item.dataset.countNum);
-              item.classList.remove('counted');
-              void item.offsetWidth;
-              item.classList.add('counted');
-              playPopTick();
-              speakNumberWord(existingNum);
-              return;
-            }
-
-            countedCount++;
-            item.dataset.counted = 'true';
-            item.dataset.countNum = String(countedCount);
-            item.classList.add('counted');
-
-            const badge = document.createElement('span');
-            badge.className = 'count-badge';
-            badge.textContent = String(countedCount);
-            item.appendChild(badge);
-
-            playPopTick();
-            speakNumberWord(countedCount);
-
-            // Automatic encouraging prompt when Emma finishes counting all objects
-            if (countedCount === count) {
-              const finishedNum = count;
-              setTimeout(() => {
-                if (isRoundLocked || targetNumber !== finishedNum || currentRoundType !== 'count') return;
-                const word = HEBREW_NUMBERS[finishedNum];
-                showHintBanner(`🌟 יופי! ספרת ${finishedNum}! עכשיו איפה המספר ${finishedNum}?`, false);
-                speakHebrew(`יופי ${getSpokenName()}! ספרת ${word}! עכשיו איפה המספר ${word}?`);
-              }, 680);
-            }
-          });
-
-          countStage.appendChild(item);
+          countStage.appendChild(createCountItem(emoji, isCompact, handleCountItemTap));
         }
+      }
+
+      function handleCountItemTap(item) {
+        if (isRoundLocked || isGuidedCounting()) return;
+        if (item.dataset.countNum) {
+          repeatCounted(item);
+          return;
+        }
+        countedCount++;
+        markCounted(item, countedCount);
+        playPopTick();
+        const lastWord = say(Phrases.number(countedCount));
+        if (countedCount === targetNumber) askForCountedNumber(lastWord);
+      }
+
+      // The last number she says is the answer to "how many", so it is heard in full before the next question
+      async function askForCountedNumber(lastWord) {
+        const id = flowId;
+        await afterSpeech(lastWord, 680, 3000);
+        if (id !== flowId) return;
+        showHintBanner('🌟 ספרת יפה! עכשיו מצאי את המספר', false);
+        say(Phrases.counted(targetNumber));
+      }
+
+      // After a wrong answer the items light up one by one, instead of telling her the number
+      async function countTogether() {
+        const id = ++flowId;
+        guidedCountFlow = id;
+        const items = Array.from(countStage.children);
+        items.forEach(clearCounted);
+        countedCount = 0;
+        showHintBanner('🦄 בואי נספור ביחד!', false);
+
+        await afterSpeech(sayAfter(250, Phrases.countTogether()), 0, 6000);
+        for (const item of items) {
+          if (id !== flowId) return;
+          countedCount++;
+          markCounted(item, countedCount);
+          await afterSpeech(say(Phrases.number(countedCount)), 450, 3000);
+          await wait(120);
+        }
+        if (id !== flowId) return;
+        guidedCountFlow = null;
+
+        if (wrongAttempts === 1) {
+          say(Phrases.soHowMany());
+        } else {
+          revealAnswer();
+        }
+      }
+
+      function revealAnswer() {
+        showHintBanner(`🦄 הנה המספר ${targetNumber}! ${NUMBER_SHAPE_HINTS[targetNumber]}`, true);
+        highlightCorrectCardForTeaching();
+        sayAfter(250, Phrases.teach(targetNumber));
       }
 
       function renderNumberCards(choices) {
@@ -2439,70 +2540,74 @@
 
       function handleCardTap(cardBtn, tappedNum) {
         if (isRoundLocked) return;
-
         if (tappedNum === targetNumber) {
-          // Correct!
-          isRoundLocked = true;
-          if (missWeights[targetNumber] > 0) {
-            missWeights[targetNumber] = Math.max(0, missWeights[targetNumber] - 1);
-          }
-
-          cardBtn.classList.add('correct-celebrate');
-          Array.from(cardsGrid.children).forEach(el => {
-            if (el !== cardBtn) el.classList.add('fade-other');
-          });
-
-          playChime();
-          launchCelebration();
-
-          const earnedSticker = awardStarAndCheckReward();
-          if (earnedSticker) {
-            rewardEmoji.textContent = earnedSticker;
-            rewardSub.textContent = `אספת 5 כוכבים וזכית במדבקה חדשה!`;
-            setTimeout(() => {
-              rewardOverlay.classList.remove('hidden');
-              launchCelebration();
-              playChime();
-              speakHebrew(`ואוו ${getSpokenName()}! אספת חמישה כוכבים וזכית במדבקה חדשה!`);
-            }, 700);
-
-            nextRoundTimer = setTimeout(() => {
-              rewardOverlay.classList.add('hidden');
-              startNewRound();
-            }, 3500);
-          } else {
-            speakSuccess(targetNumber);
-            nextRoundTimer = setTimeout(() => {
-              startNewRound();
-            }, 1850);
-          }
+          handleCorrectTap(cardBtn);
         } else {
-          // Gentle progressive teaching retry
-          wrongAttempts++;
-          missWeights[targetNumber] = Math.min(4, (missWeights[targetNumber] || 0) + 1);
-
-          cardBtn.classList.remove('wrong-wiggle');
-          void cardBtn.offsetWidth;
-          cardBtn.classList.add('wrong-wiggle');
-
-          playGentleBoop();
-
-          if (wrongAttempts === 1) {
-            showHintBanner(`🦄 רמז: ${NUMBER_SHAPE_HINTS[targetNumber]}`, false);
-            if (settings.useRecordedVoice && hasCustomClip('retry')) {
-              const seq = hasCustomClip(`num_${targetNumber}`) ? ['retry', `num_${targetNumber}`] : ['retry'];
-              playRecordedSequence(seq, getRetryPhrase(tappedNum, targetNumber));
-            } else {
-              speakHebrew(getRetryPhrase(tappedNum, targetNumber));
-            }
-          } else {
-            showHintBanner(`🦄 הנה המספר ${targetNumber}! ${NUMBER_SHAPE_HINTS[targetNumber]}`, true);
-            highlightCorrectCardForTeaching();
-            speakHebrew(getTeachGuidePhrase(targetNumber));
-          }
+          handleWrongTap(cardBtn, tappedNum);
         }
       }
 
+      async function handleCorrectTap(cardBtn) {
+        const id = ++flowId;
+        isRoundLocked = true;
+
+        // Only a first-try success clears an earlier miss. The tap that follows a hint does not.
+        if (wrongAttempts === 0 && progress.misses[targetNumber] > 0) {
+          progress.misses[targetNumber] -= 1;
+        }
+
+        cardBtn.classList.add('correct-celebrate');
+        Array.from(cardsGrid.children).forEach(el => {
+          if (el !== cardBtn) el.classList.add('fade-other');
+        });
+
+        playChime();
+        launchCelebration();
+
+        const earnedSticker = awardStarAndCheckReward();
+        if (earnedSticker) {
+          stopAllVoice();
+          await wait(700);
+          if (id !== flowId) return;
+          rewardEmoji.textContent = earnedSticker;
+          rewardSub.textContent = `אספת 5 כוכבים וזכית במדבקה חדשה!`;
+          rewardOverlay.classList.remove('hidden');
+          launchCelebration();
+          playChime();
+          await afterSpeech(sayAfter(450, Phrases.reward()), 3000, 10000);
+        } else {
+          await afterSpeech(sayAfter(450, Phrases.success(targetNumber, currentRoundType)), 1850, 7000);
+        }
+        if (id === flowId) startNewRound();
+      }
+
+      // Gentle progressive teaching retry
+      function handleWrongTap(cardBtn, tappedNum) {
+        const now = performance.now();
+        const isSameMistake = now - lastWrongTapAt < DOUBLE_TAP_MS;
+        lastWrongTapAt = now;
+        if (isSameMistake) return;
+
+        flowId++;
+        wrongAttempts++;
+        progress.misses[targetNumber] = Math.min(4, (Number(progress.misses[targetNumber]) || 0) + 1);
+        saveProgress();
+
+        cardBtn.classList.remove('wrong-wiggle');
+        void cardBtn.offsetWidth;
+        cardBtn.classList.add('wrong-wiggle');
+
+        playGentleBoop();
+
+        if (currentRoundType === 'count') {
+          countTogether();
+        } else if (wrongAttempts === 1) {
+          showHintBanner(`🦄 רמז: ${NUMBER_SHAPE_HINTS[targetNumber]}`, false);
+          sayAfter(250, Phrases.retry(tappedNum, targetNumber));
+        } else {
+          revealAnswer();
+        }
+      }
       function hideHintBanner() {
         hintBanner.classList.add('hidden');
         hintText.textContent = '';
@@ -2539,9 +2644,8 @@
       /* =========================================
          8b. Learn Numbers Mode + Finger Glitter Tracing
          ========================================= */
-      let isTracing = false;
       let traceHue = 330;
-      let lastTracePt = null;
+      const tracePoints = new Map(); // pointerId -> last point, so a resting palm never joins the finger's line
 
       function clearTraceCanvas() {
         const ctx = traceCanvas.getContext('2d');
@@ -2550,7 +2654,7 @@
       }
 
       function resizeTraceCanvas() {
-        const rect = spotlightDigit.getBoundingClientRect();
+        const rect = traceCanvas.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         traceCanvas.width = Math.round(rect.width * dpr);
@@ -2558,7 +2662,6 @@
         const ctx = traceCanvas.getContext('2d');
         if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-
       function getCanvasPoint(e) {
         const rect = traceCanvas.getBoundingClientRect();
         return { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -2582,32 +2685,33 @@
         e.preventDefault();
         unlockAudio();
         if (traceCanvas.width === 0) resizeTraceCanvas();
-        isTracing = true;
         traceCanvas.setPointerCapture(e.pointerId);
-        lastTracePt = getCanvasPoint(e);
+        const pt = getCanvasPoint(e);
+        tracePoints.set(e.pointerId, pt);
         const ctx = traceCanvas.getContext('2d');
         if (ctx) {
           ctx.fillStyle = `hsl(${traceHue}, 90%, 60%)`;
           ctx.beginPath();
-          ctx.arc(lastTracePt.x, lastTracePt.y, 7, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
           ctx.fill();
-          drawSparkleAt(ctx, lastTracePt.x, lastTracePt.y, traceHue);
+          drawSparkleAt(ctx, pt.x, pt.y, traceHue);
         }
       });
 
       traceCanvas.addEventListener('pointermove', (e) => {
-        if (!isTracing) return;
+        const last = tracePoints.get(e.pointerId);
+        if (!last) return;
         e.preventDefault();
         const pt = getCanvasPoint(e);
         const ctx = traceCanvas.getContext('2d');
-        if (ctx && lastTracePt) {
+        if (ctx) {
           traceHue = (traceHue + 3) % 360;
           ctx.strokeStyle = `hsl(${traceHue}, 92%, 58%)`;
           ctx.lineWidth = 14;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
           ctx.beginPath();
-          ctx.moveTo(lastTracePt.x, lastTracePt.y);
+          ctx.moveTo(last.x, last.y);
           ctx.lineTo(pt.x, pt.y);
           ctx.stroke();
 
@@ -2615,12 +2719,11 @@
             drawSparkleAt(ctx, pt.x, pt.y, traceHue);
           }
         }
-        lastTracePt = pt;
+        tracePoints.set(e.pointerId, pt);
       });
 
-      function endTrace() {
-        isTracing = false;
-        lastTracePt = null;
+      function endTrace(e) {
+        tracePoints.delete(e.pointerId);
       }
       traceCanvas.addEventListener('pointerup', endTrace);
       traceCanvas.addEventListener('pointercancel', endTrace);
@@ -2764,56 +2867,36 @@
 
         spotlightItems.innerHTML = '';
         const emoji = COUNT_EMOJIS[(num - 1) % COUNT_EMOJIS.length];
-        const isCompact = num > 10;
         for (let i = 0; i < num; i++) {
-          const item = document.createElement('div');
-          item.className = 'count-item' + (isCompact ? ' compact' : '');
-          item.textContent = emoji;
-          item.dataset.counted = 'false';
-
-          item.addEventListener('click', () => {
-            unlockAudio();
-            if (item.dataset.counted === 'true') {
-              const existingNum = Number(item.dataset.countNum);
-              playPopTick();
-              speakNumberWord(existingNum);
-              return;
-            }
-            spotlightCounted++;
-            item.dataset.counted = 'true';
-            item.dataset.countNum = String(spotlightCounted);
-            item.classList.add('counted');
-
-            const badge = document.createElement('span');
-            badge.className = 'count-badge';
-            badge.textContent = String(spotlightCounted);
-            item.appendChild(badge);
-
-            playPopTick();
-            speakNumberWord(spotlightCounted);
-          });
-
-          spotlightItems.appendChild(item);
+          spotlightItems.appendChild(createCountItem(emoji, num > 10, handleSpotlightItemTap));
         }
 
-        speakSpotlightNumber(num);
+        say(Phrases.meet(num));
       }
 
-      function speakSpotlightNumber(num) {
-        const word = HEBREW_NUMBERS[num];
-        const shapeHint = NUMBER_SHAPE_HINTS[num] || '';
-        if (settings.useRecordedVoice && hasCustomClip(`num_${num}`)) {
-          playRecordedSequence([`num_${num}`], `הנה המספר ${word}! ${shapeHint}`);
-        } else {
-          speakHebrew(`הנה המספר ${word}! ${shapeHint}`);
+      function handleSpotlightItemTap(item) {
+        unlockAudio();
+        if (item.dataset.countNum) {
+          repeatCounted(item);
+          return;
         }
+        spotlightCounted++;
+        markCounted(item, spotlightCounted);
+        playPopTick();
+        say(Phrases.number(spotlightCounted));
       }
 
+      function showLearnGrid() {
+        stopNumberDrawingAnimation();
+        spotlightCard.classList.add('hidden');
+        learnGridWrap.classList.remove('hidden');
+        renderLearnGrid();
+      }
       /* =========================================
          9. Confetti & Balloons Celebration
          ========================================= */
       function launchCelebration() {
-        celebrationLayer.innerHTML = '';
+        const burst = document.createElement('div'); // its own container, so two bursts never erase each other
         const colors = ['#FF5C8A', '#FFD166', '#34D399', '#5AC8FA', '#A78BFA', '#FF9F43'];
 
         for (let i = 0; i < 36; i++) {
@@ -2825,7 +2908,7 @@
           piece.style.height = (10 + Math.random() * 12) + 'px';
           piece.style.animationDuration = (1.2 + Math.random() * 0.9) + 's';
           piece.style.animationDelay = (Math.random() * 0.25) + 's';
-          celebrationLayer.appendChild(piece);
+          burst.appendChild(piece);
         }
 
         const balloons = ['🎈', '⭐', '🎉', '🦄', '💖'];
@@ -2836,12 +2919,11 @@
           b.style.left = (10 + Math.random() * 80) + 'vw';
           b.style.animationDuration = (1.4 + Math.random() * 0.7) + 's';
           b.style.animationDelay = (Math.random() * 0.2) + 's';
-          celebrationLayer.appendChild(b);
+          burst.appendChild(b);
         }
 
-        setTimeout(() => {
-          celebrationLayer.innerHTML = '';
-        }, 2300);
+        celebrationLayer.appendChild(burst);
+        setTimeout(() => burst.remove(), 2600);
       }
 
       /* =========================================
@@ -2850,6 +2932,7 @@
       let activeRecorder = null;
       let activeRecordingKey = null;
       let activeMicStream = null;
+      let recordRequest = 0;
       let settingsBackup = null;
       let holdToastTimer = null;
 
@@ -2877,6 +2960,7 @@
 
         btn.addEventListener('pointerdown', (e) => {
           e.preventDefault();
+          cancelHold(); // a second finger must not leave the first one's timer running
           unlocked = false;
           btn.classList.add('holding');
           holdTimer = setTimeout(() => {
@@ -2908,6 +2992,7 @@
       }
 
       function stopActiveRecording() {
+        recordRequest++; // a microphone that is still starting closes as soon as it opens
         if (activeRecorder && activeRecorder.state === 'recording') {
           try { activeRecorder.stop(); } catch (e) {}
         }
@@ -2952,8 +3037,13 @@
           return;
         }
 
+        const request = ++recordRequest;
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (request !== recordRequest) {
+            stream.getTracks().forEach(t => t.stop());
+            return;
+          }
           activeMicStream = stream;
           const chunks = [];
           const recorder = new MediaRecorder(stream);
@@ -2966,15 +3056,16 @@
 
           recorder.onstop = async () => {
             const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-            if (activeMicStream) {
-              activeMicStream.getTracks().forEach(t => t.stop());
+            stream.getTracks().forEach(t => t.stop());
+            if (activeRecorder === recorder) {
               activeMicStream = null;
+              activeRecorder = null;
+              activeRecordingKey = null;
             }
-            activeRecorder = null;
-            activeRecordingKey = null;
 
             if (blob.size > 0) {
               recordedClips[key] = blob;
+              clipCache.delete(`parent/${key}`);
               try {
                 await VoiceDB.save(key, blob);
               } catch (e) {}
@@ -2985,6 +3076,7 @@
           recorder.start();
           renderStudioList();
         } catch (err) {
+          if (request !== recordRequest) return;
           showStudioStatus('אין גישה למיקרופון. יש לאשר הרשאת מיקרופון בדפדפן.');
           stopActiveRecording();
           renderStudioList();
@@ -3024,7 +3116,7 @@
             btnPlay.textContent = '▶️';
             btnPlay.addEventListener('click', () => {
               stopAllVoice();
-              playBlobOnce(recordedClips[key], playbackToken);
+              playClips([loadParentClip(key)], playbackToken);
             });
             actions.appendChild(btnPlay);
 
@@ -3034,7 +3126,9 @@
             btnDel.title = 'מחק';
             btnDel.textContent = '🗑️';
             btnDel.addEventListener('click', async () => {
+              if (!window.confirm(`למחוק את ההקלטה ${label}?`)) return;
               delete recordedClips[key];
+              clipCache.delete(`parent/${key}`);
               try { await VoiceDB.remove(key); } catch (e) {}
               renderStudioList();
             });
@@ -3073,6 +3167,11 @@
         }
       }
 
+      function updateVoiceOptions() {
+        deviceVoiceOptions.classList.toggle('hidden', settings.voiceMode !== 'device');
+        noHebrewVoice.classList.toggle('hidden', hebrewVoices.length > 0);
+      }
+
       function syncSettingsUI() {
         document.querySelectorAll('.segmented-control').forEach(group => {
           const key = group.dataset.setting;
@@ -3088,10 +3187,14 @@
         useRecordedToggle.checked = Boolean(settings.useRecordedVoice);
         showStudioStatus('');
         populateVoiceDropdown();
+        updateVoiceOptions();
         renderStudioList();
       }
 
       function openSettingsModal() {
+        flowId++; // whatever the game was about to say or show waits for the parent
+        stopAllVoice();
+        rewardOverlay.classList.add('hidden');
         settingsBackup = { ...settings };
         syncSettingsUI();
         settingsModal.classList.remove('hidden');
@@ -3099,23 +3202,25 @@
 
       function closeSettingsModal(applyChanges) {
         stopActiveRecording();
+        stopAllVoice();
         if (applyChanges) {
           settings.speechRate = parseFloat(rateSlider.value) || 1.0;
           settings.spokenName = spokenNameInput.value.trim() || 'אמה';
-          settings.voiceURI = voiceSelect.value || '';
           settings.useRecordedVoice = useRecordedToggle.checked;
           saveSettings();
-          if (!gameScreen.classList.contains('hidden')) {
-            startNewRound();
-          } else if (!learnScreen.classList.contains('hidden')) {
-            renderLearnGrid();
-          }
         } else if (settingsBackup) {
           // Revert any unsaved edits made before pressing ✕
           settings = { ...settingsBackup };
         }
         settingsBackup = null;
         settingsModal.classList.add('hidden');
+
+        if (!gameScreen.classList.contains('hidden')) {
+          // A round that was already answered had its next round paused, so start it now
+          if (applyChanges || isRoundLocked) startNewRound();
+        } else if (applyChanges && !learnScreen.classList.contains('hidden')) {
+          if (spotlightCard.classList.contains('hidden') || currentSpotlightNum > settings.maxNumber) showLearnGrid();
+        }
       }
 
       // Export all locally recorded parent clips for uploading to GitHub Pages ./audio/ folder
@@ -3125,14 +3230,22 @@
           showStudioStatus('עוד לא הקלטתם קבצים. הקליטו קודם לפחות משפט או מספר אחד.');
           return;
         }
-        showStudioStatus(`מוריד ${entries.length} קבצי אודיו... העלו אותם לתיקיית audio/ בריפו בגיטהאב והם יעבדו קבוע מכל מכשיר!`);
-        entries.forEach(([key, blob], idx) => {
+        const files = {};
+        const downloads = entries.map(([key, blob]) => {
+          files[key] = `${key}.${blob.type && blob.type.includes('mp4') ? 'm4a' : 'webm'}`;
+          return { name: files[key], blob };
+        });
+        // Keeps recordings that were uploaded from another device
+        const index = JSON.stringify({ ...uploadedClips, ...files }, null, 2);
+        downloads.push({ name: 'index.json', blob: new Blob([index], { type: 'application/json' }) });
+
+        showStudioStatus(`מוריד ${entries.length} הקלטות ועוד קובץ index.json. העלו את כולם לתיקיית audio בריפו, והם יעבדו מכל מכשיר. שימו לב: הריפו ציבורי, אז גם ההקלטות יהיו ציבוריות.`);
+        downloads.forEach(({ name, blob }, idx) => {
           setTimeout(() => {
-            const ext = (blob.type && blob.type.includes('mp4')) ? 'm4a' : 'webm';
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${key}.${ext}`;
+            a.download = name;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -3153,6 +3266,7 @@
           group.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           if (key === 'maxNumber') renderStudioList();
+          if (key === 'voiceMode') updateVoiceOptions();
         });
       });
 
@@ -3162,8 +3276,7 @@
           const val = chip.dataset.name;
           spokenNameInput.value = val;
           settings.spokenName = val;
-          unlockAudio();
-          speakHebrew(`היי ${val}, איפה המספר חמש?`);
+          previewDeviceVoice();
         });
       });
 
@@ -3184,13 +3297,22 @@
         settings.spokenName = spokenNameInput.value;
       });
 
-      btnTestSpeech.addEventListener('click', () => {
+      function previewDeviceVoice() {
         unlockAudio();
-        settings.speechRate = parseFloat(rateSlider.value) || 1.0;
-        settings.spokenName = spokenNameInput.value.trim() || 'אמה';
-        settings.voiceURI = voiceSelect.value || '';
-        speakHebrew(`היי ${getSpokenName()}, איפה המספר חמש?`);
+        stopAllVoice();
+        speakOnDevice(`היי ${getSpokenName()}, איפה המספר חמש?`);
+      }
+
+      btnTestSpeech.addEventListener('click', () => {
+        if (settings.voiceMode === 'device') {
+          previewDeviceVoice();
+          return;
+        }
+        unlockAudio();
+        const sample = Phrases.find(5);
+        say({ clips: sample.clips, text: sample.text });
       });
+
       attachParentHoldLock(btnOpenSettings);
       attachParentHoldLock(btnOpenSettingsFromStart);
       attachParentHoldLock(btnOpenSettingsFromLearn);
@@ -3207,10 +3329,8 @@
          11. Start Game, Learn Mode & Navigation
          ========================================= */
       function goHome() {
-        if (nextRoundTimer) {
-          clearTimeout(nextRoundTimer);
-          nextRoundTimer = null;
-        }
+        flowId++;
+        rewardOverlay.classList.add('hidden');
         stopNumberDrawingAnimation();
         stopAllVoice();
         gameScreen.classList.add('hidden');
@@ -3233,10 +3353,8 @@
         startScreen.classList.add('hidden');
         gameScreen.classList.add('hidden');
         learnScreen.classList.remove('hidden');
-        spotlightCard.classList.add('hidden');
-        learnGridWrap.classList.remove('hidden');
-        renderLearnGrid();
-        speakHebrew(`${getSpokenName()}, לחצי על איזה מספר שאת רוצה ונכיר אותו ביחד!`);
+        showLearnGrid();
+        say(Phrases.learnIntro());
       });
 
       btnBackHomeFromGame.addEventListener('click', goHome);
@@ -3245,7 +3363,7 @@
       btnSpotlightSpeak.addEventListener('click', () => {
         unlockAudio();
         animateNumberDrawing(currentSpotlightNum);
-        speakSpotlightNumber(currentSpotlightNum);
+        say(Phrases.meet(currentSpotlightNum));
       });
 
       btnSpotlightClear.addEventListener('click', () => {
@@ -3266,23 +3384,28 @@
       });
 
       btnSpotlightBack.addEventListener('click', () => {
-        stopNumberDrawingAnimation();
         stopAllVoice();
-        spotlightCard.classList.add('hidden');
-        learnGridWrap.classList.remove('hidden');
+        showLearnGrid();
       });
 
       btnSpeakAgain.addEventListener('click', () => {
+        if (isRoundLocked) return;
         unlockAudio();
-        speakCurrentPrompt();
+        flowId++; // replaces a guided count or a follow-up question
+        say(currentPhrase);
       });
 
-      // Initialize Hebrew voices, local recordings & optional GitHub audio/ folder
+      // Initialize Hebrew voices, local recordings & recordings uploaded to audio/
       loadRecordedClips();
-      probeStaticAudioFolder();
+      loadUploadedClips();
       if ('speechSynthesis' in window) {
         loadHebrewVoices();
         window.speechSynthesis.onvoiceschanged = loadHebrewVoices;
+      }
+
+      // Keeps the game and its voice available without internet
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
       }
 
     })();
