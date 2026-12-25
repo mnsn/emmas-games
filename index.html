@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="המספרים של אמה" />
+  <meta name="theme-color" content="#FFF6EB" />
+  <title>המספרים של אמה</title>
+
+  <!-- Unicorn App Icon (SVG for crisp display + dynamic PWA manifest attached via JS) -->
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE4F0'/%3E%3Cstop offset='100%25' stop-color='%23D8F0FF'/%3E%3C/linearGradient%3E%3ClinearGradient id='horn' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE066'/%3E%3Cstop offset='100%25' stop-color='%23FF9F43'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='110' cy='115' r='16' fill='%23FFD166' opacity='0.8'/%3E%3Ccircle cx='405' cy='125' r='12' fill='%23FF85A1' opacity='0.8'/%3E%3Ccircle cx='390' cy='385' r='18' fill='%23A78BFA' opacity='0.6'/%3E%3Cpolygon points='256,56 226,162 286,162' fill='url(%23horn)' stroke='%23FFFFFF' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M165,168 C140,120 198,118 214,160 Z' fill='%23FFFFFF' stroke='%23FF85A1' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M347,168 C372,120 314,118 298,160 Z' fill='%23FFFFFF' stroke='%23FF85A1' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M160,210 C150,155 215,132 256,158 C295,126 355,152 352,208 C320,185 285,180 256,190 C225,180 190,185 160,210 Z' fill='%23FF6B8B'/%3E%3Cpath d='M195,175 C218,142 260,140 282,168 C258,166 225,172 195,175 Z' fill='%23A78BFA'/%3E%3Cellipse cx='256' cy='282' rx='118' ry='110' fill='%23FFFFFF'/%3E%3Cellipse cx='256' cy='324' rx='94' ry='64' fill='%23FFE8F0'/%3E%3Ccircle cx='208' cy='258' r='15' fill='%232D3142'/%3E%3Ccircle cx='213' cy='253' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='304' cy='258' r='15' fill='%232D3142'/%3E%3Ccircle cx='309' cy='253' r='5' fill='%23FFFFFF'/%3E%3Cellipse cx='178' cy='292' rx='18' ry='10' fill='%23FF85A1' opacity='0.55'/%3E%3Cellipse cx='334' cy='292' rx='18' ry='10' fill='%23FF85A1' opacity='0.55'/%3E%3Ccircle cx='226' cy='318' r='7' fill='%23FF6B8B'/%3E%3Ccircle cx='286' cy='318' r='7' fill='%23FF6B8B'/%3E%3Cpath d='M234,344 Q256,366 278,344' fill='none' stroke='%23FF6B8B' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="appManifest" rel="manifest" href="" />
+
+  <!-- Google Fonts: Varela Round & Rubik for friendly, chunky Hebrew & digits -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Varela+Round&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       Design Tokens & Base Reset
+       ========================================= */
+    :root {
+      --bg-top: #FFF6EB;
+      --bg-bottom: #E8F4FF;
+      --text-main: #2D3142;
+      --text-soft: #5C6478;
+      --card-radius: 28px;
+      --btn-radius: 999px;
+      --font-main: 'Varela Round', 'Rubik', system-ui, -apple-system, sans-serif;
+      --font-num: 'Rubik', 'Varela Round', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-main);
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    }
+
+    /* =========================================
+       Background Floating Decorations
+       ========================================= */
+    .bg-decorations {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0.22;
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      font-family: var(--font-num);
+      animation: gentleFloat 12s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-22px) rotate(8deg); }
+    }
+
+    /* =========================================
+       App Layout & Screens
+       ========================================= */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 2.5vw, 28px);
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .screen.hidden {
+      display: none;
+    }
+
+    /* =========================================
+       Start Screen
+       ========================================= */
+    .start-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 36px;
+      padding: clamp(28px, 5vw, 56px) clamp(24px, 6vw, 68px);
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(45, 49, 66, 0.1), 0 0 0 6px rgba(255, 255, 255, 0.7);
+      max-width: 580px;
+      width: 92%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .start-icons {
+      display: flex;
+      gap: 16px;
+      font-size: clamp(2.6rem, 6vw, 3.8rem);
+      animation: bounceSlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .start-title {
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      color: #FF6B8B;
+      text-shadow: 0 3px 0 rgba(255, 107, 139, 0.18);
+      line-height: 1.2;
+    }
+
+    .start-subtitle {
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      color: var(--text-soft);
+    }
+
+    .btn-play {
+      background: linear-gradient(180deg, #4CD964 0%, #34C759 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--btn-radius);
+      padding: clamp(18px, 3vw, 24px) clamp(42px, 8vw, 72px);
+      font-family: var(--font-main);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #249A42, 0 14px 28px rgba(52, 199, 89, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-play:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #249A42, 0 6px 12px rgba(52, 199, 89, 0.25);
+    }
+
+    .btn-learn {
+      background: linear-gradient(180deg, #B794F4 0%, #8B5CF6 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--btn-radius);
+      padding: clamp(13px, 2.2vw, 18px) clamp(30px, 6vw, 48px);
+      font-family: var(--font-main);
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #6D3FD6, 0 10px 22px rgba(139, 92, 246, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-learn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #6D3FD6, 0 4px 10px rgba(139, 92, 246, 0.22);
+    }
+
+    /* =========================================
+       Top Bar (Settings & Speaker)
+       ========================================= */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 10px 4px;
+      flex-shrink: 0;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-home {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: #6B7280;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-home:active {
+      transform: scale(0.92);
+      background: #FFFFFF;
+    }
+
+    .game-title-mini {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      color: #FF6B8B;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Gear button positioned in top-left corner (in RTL, end of flex row) */
+    .btn-settings {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: #6B7280;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-settings:active {
+      transform: scale(0.92);
+      background: #FFFFFF;
+    }
+
+    /* =========================================
+       Game Stage
+       ========================================= */
+    .game-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: clamp(12px, 2.5vh, 26px);
+      min-height: 0;
+    }
+
+    /* Prompt / Speaker Area */
+    .prompt-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-speaker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(180deg, #5AC8FA 0%, #34AADC 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--btn-radius);
+      padding: clamp(12px, 2vh, 18px) clamp(26px, 5vw, 42px);
+      font-family: var(--font-main);
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #1F83B0, 0 10px 22px rgba(52, 170, 220, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      animation: softPulse 2.6s ease-in-out infinite;
+    }
+
+    .btn-speaker:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1F83B0, 0 4px 10px rgba(52, 170, 220, 0.25);
+    }
+
+    .btn-speaker .speaker-icon {
+      font-size: 1.4em;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* =========================================
+       Teaching Hint Banner & Unicorn Helper
+       ========================================= */
+    .hint-banner {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #FFD166;
+      border-radius: 24px;
+      padding: 10px 20px;
+      max-width: 720px;
+      width: 94%;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(255, 183, 3, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: hintPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hint-banner.hidden {
+      display: none;
+    }
+
+    .hint-text {
+      font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+      font-weight: 700;
+      color: #2D3142;
+      line-height: 1.35;
+    }
+
+    .hint-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    }
+
+    @keyframes hintPopIn {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .num-card.teach-highlight {
+      box-shadow: 0 0 0 8px #FFE066, 0 0 28px rgba(255, 193, 7, 0.75);
+      animation: teachBounce 0.85s ease-in-out infinite alternate;
+      z-index: 6;
+    }
+
+    .unicorn-pointer {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(2.1rem, 4.5vw, 2.9rem);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+      animation: pointerBob 0.7s ease-in-out infinite alternate;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @keyframes teachBounce {
+      0% { transform: scale(1.02); }
+      100% { transform: scale(1.09); }
+    }
+
+    @keyframes pointerBob {
+      0% { transform: translateX(-50%) translateY(0); }
+      100% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    /* =========================================
+       Learn Numbers Screen (Explore & Learn)
+       ========================================= */
+    .learn-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 6px 4px;
+    }
+
+    .learn-intro {
+      font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+      font-weight: 700;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .learn-grid {
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(clamp(82px, 16vw, 130px), 1fr));
+      gap: clamp(10px, 2vw, 18px);
+      padding: 8px;
+    }
+
+    .learn-num-btn {
+      aspect-ratio: 1 / 1;
+      border: none;
+      border-radius: 24px;
+      font-family: var(--font-num);
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+      transition: transform 0.12s ease;
+    }
+
+    .learn-num-btn:active {
+      transform: scale(0.93);
+    }
+
+    .spotlight-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 34px;
+      padding: clamp(20px, 3.5vw, 36px);
+      width: 100%;
+      max-width: 680px;
+      box-shadow: 0 18px 42px rgba(45, 49, 66, 0.12), 0 0 0 5px rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .spotlight-card.hidden {
+      display: none;
+    }
+
+    .spotlight-digit {
+      font-family: var(--font-num);
+      font-size: clamp(5.5rem, 15vw, 9rem);
+      font-weight: 800;
+      line-height: 1;
+      color: #FF5C8A;
+      text-shadow: 0 6px 0 rgba(255, 92, 138, 0.18);
+      cursor: pointer;
+      animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .spotlight-desc {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .spotlight-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #FFF8EE;
+      border-radius: 22px;
+      width: 100%;
+    }
+
+    .spotlight-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .btn-nav-pill {
+      border: none;
+      border-radius: var(--btn-radius);
+      padding: 12px 22px;
+      font-family: var(--font-main);
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      font-weight: 700;
+      cursor: pointer;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #5AC8FA 0%, #34AADC 100%);
+      box-shadow: 0 4px 0 #1F83B0;
+    }
+
+    .btn-nav-pill.secondary {
+      background: linear-gradient(180deg, #FF85A1 0%, #FF5C8A 100%);
+      box-shadow: 0 4px 0 #D93B6B;
+    }
+
+    .btn-nav-pill:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* =========================================
+       Counting Objects Area (Count Mode)
+       ========================================= */
+    .count-stage {
+      width: 100%;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 30px;
+      padding: clamp(14px, 2.5vh, 26px) clamp(16px, 3vw, 32px);
+      box-shadow: 0 10px 28px rgba(45, 49, 66, 0.07), inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2vw, 22px);
+      min-height: 110px;
+    }
+
+    .count-stage.hidden {
+      display: none;
+    }
+
+    .count-item {
+      position: relative;
+      font-size: clamp(2.8rem, 6.5vw, 4.4rem);
+      line-height: 1;
+      padding: 8px;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, background 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .count-item.compact {
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+      padding: 5px;
+    }
+
+    .count-item:active {
+      transform: scale(1.18);
+    }
+
+    .count-item.counted {
+      background: rgba(255, 224, 102, 0.35);
+      filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.65));
+      animation: popBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .count-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #FF6B8B;
+      color: #FFFFFF;
+      font-family: var(--font-num);
+      font-size: 0.95rem;
+      font-weight: 800;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      box-shadow: 0 3px 8px rgba(255, 107, 139, 0.4);
+      animation: badgePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28) rotate(-6deg); }
+      100% { transform: scale(1.06) rotate(0deg); }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    /* =========================================
+       Number Cards Grid
+       ========================================= */
+    .cards-grid {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      gap: clamp(14px, 2.5vw, 26px);
+      justify-items: center;
+      align-items: center;
+      padding: 6px;
+    }
+
+    .cards-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 740px;
+    }
+
+    .cards-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Portrait mobile / narrow tablet: 2x2 for 4 cards */
+    @media (max-width: 640px) {
+      .cards-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 420px;
+      }
+      .cards-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .num-card {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      max-height: clamp(130px, 28vh, 220px);
+      border: none;
+      border-radius: var(--card-radius);
+      font-family: var(--font-num);
+      font-size: clamp(3.6rem, 9.5vw, 6.4rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.25s ease, filter 0.25s ease;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    /* 4 joyful pastel-vibrant card palettes */
+    .card-color-0 {
+      background: linear-gradient(180deg, #FF85A1 0%, #FF5C8A 100%);
+      box-shadow: 0 10px 0 #D93B6B, 0 16px 28px rgba(255, 92, 138, 0.28);
+    }
+    .card-color-1 {
+      background: linear-gradient(180deg, #FFD166 0%, #FFB703 100%);
+      box-shadow: 0 10px 0 #D49000, 0 16px 28px rgba(255, 183, 3, 0.28);
+    }
+    .card-color-2 {
+      background: linear-gradient(180deg, #6EE7B7 0%, #34D399 100%);
+      box-shadow: 0 10px 0 #1DA877, 0 16px 28px rgba(52, 211, 153, 0.28);
+    }
+    .card-color-3 {
+      background: linear-gradient(180deg, #A78BFA 0%, #8B5CF6 100%);
+      box-shadow: 0 10px 0 #6D3FD6, 0 16px 28px rgba(139, 92, 246, 0.28);
+    }
+
+    .num-card:active:not(:disabled) {
+      transform: translateY(6px);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18), 0 6px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .num-card.wrong-wiggle {
+      animation: gentleWiggle 0.48s ease-in-out;
+      opacity: 0.55;
+      filter: saturate(0.6);
+    }
+
+    .num-card.correct-celebrate {
+      animation: happyPulse 0.7s ease-in-out infinite alternate;
+      z-index: 5;
+      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.9), 0 14px 36px rgba(255, 193, 7, 0.5);
+    }
+
+    .num-card.fade-other {
+      opacity: 0.35;
+      transform: scale(0.94);
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px) rotate(-2deg); }
+      45% { transform: translateX(10px) rotate(2deg); }
+      70% { transform: translateX(-6px) rotate(-1deg); }
+      85% { transform: translateX(6px) rotate(1deg); }
+    }
+
+    @keyframes happyPulse {
+      0% { transform: scale(1.04); }
+      100% { transform: scale(1.13); }
+    }
+
+    /* =========================================
+       Celebration Layer (Confetti & Balloons)
+       ========================================= */
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      top: -20px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .balloon-piece {
+      position: absolute;
+      bottom: -80px;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      animation: balloonRise ease-out forwards;
+    }
+
+    @keyframes balloonRise {
+      0% { transform: translateY(0) translateX(0) rotate(-6deg); opacity: 1; }
+      50% { transform: translateY(-55vh) translateX(18px) rotate(6deg); opacity: 1; }
+      100% { transform: translateY(-115vh) translateX(-12px) rotate(-4deg); opacity: 0; }
+    }
+
+    /* =========================================
+       Parent Settings Modal
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 35, 50, 0.45);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #F1F5F9;
+      padding-bottom: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.45rem;
+      color: var(--text-main);
+    }
+
+    .btn-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #F1F5F9;
+      color: #475569;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setting-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .segmented-control {
+      display: flex;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 16px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: var(--font-main);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #64748B;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #FFFFFF;
+      color: #2563EB;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .speech-section {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .speech-section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .input-field, .select-field {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      font-family: var(--font-main);
+      font-size: 1rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    .input-field:focus, .select-field:focus {
+      border-color: #3B82F6;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: #3B82F6;
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .btn-test-speech {
+      background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1D4ED8;
+    }
+
+    .btn-test-speech:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1D4ED8;
+    }
+
+    .name-presets {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-chip:active {
+      background: #EFF6FF;
+      border-color: #3B82F6;
+    }
+
+    /* Parent Voice Recording Studio */
+    .studio-section {
+      background: #FFF7ED;
+      border: 2px solid #FED7AA;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .studio-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #9A3412;
+    }
+
+    .studio-desc {
+      font-size: 0.9rem;
+      color: #7C2D12;
+      line-height: 1.35;
+    }
+
+    .studio-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #B91C1C;
+      background: #FEE2E2;
+      padding: 8px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .studio-status.visible {
+      display: block;
+    }
+
+    .studio-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid #FED7AA;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .studio-toggle-row input {
+      width: 22px;
+      height: 22px;
+      accent-color: #F97316;
+      cursor: pointer;
+    }
+
+    .studio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+
+    .studio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .studio-row-label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1E293B;
+      flex: 1;
+    }
+
+    .studio-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-rec {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #FFFFFF;
+      background: #F97316;
+    }
+
+    .btn-rec.recording {
+      background: #DC2626;
+      animation: recPulse 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes recPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    .btn-rec-mini {
+      border: none;
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1F5F9;
+      color: #334155;
+    }
+
+    .btn-rec-mini.play {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .btn-rec-mini.del {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .btn-save-close {
+      background: linear-gradient(180deg, #4CD964 0%, #34C759 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-family: var(--font-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #249A42;
+      margin-top: 4px;
+    }
+
+    .btn-save-close:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #249A42;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft Floating Background Decorations -->
+  <div class="bg-decorations" aria-hidden="true">
+    <span class="float-item" style="top: 8%; right: 10%; color: #FF6B8B; animation-delay: 0s;">3</span>
+    <span class="float-item" style="top: 15%; left: 12%; animation-delay: 2s;">🦄</span>
+    <span class="float-item" style="bottom: 18%; right: 8%; animation-delay: 4s;">🎈</span>
+    <span class="float-item" style="bottom: 12%; left: 14%; color: #8B5CF6; animation-delay: 1.5s;">7</span>
+    <span class="float-item" style="top: 48%; right: 4%; color: #34D399; animation-delay: 3s;">5</span>
+    <span class="float-item" style="top: 52%; left: 5%; animation-delay: 5s;">🦋</span>
+  </div>
+
+  <!-- Celebration Confetti & Balloons Layer -->
+  <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+
+  <div class="app-container">
+
+    <!-- =========================================
+         1. Welcome / Start Screen
+         ========================================= -->
+    <section id="startScreen" class="screen">
+      <div class="start-card">
+        <div class="start-icons" aria-hidden="true">
+          <span>🦄</span><span>🎈</span><span>🦋</span>
+        </div>
+        <h1 class="start-title">המספרים של אמה</h1>
+        <p class="start-subtitle">בואי נשחק, נספור ונמצא מספרים ביחד!</p>
+        <button id="btnStartGame" class="btn-play" type="button">בואי נשחק!</button>
+        <button id="btnStartLearn" class="btn-learn" type="button">בואי נכיר מספרים 🦄</button>
+      </div>
+    </section>
+
+    <!-- =========================================
+         2. Main Game Screen
+         ========================================= -->
+    <section id="gameScreen" class="screen hidden">
+      <header class="top-bar">
+        <div class="game-title-mini">המספרים של אמה 🦄</div>
+        <div class="top-bar-actions">
+          <button id="btnBackHomeFromGame" class="btn-home" type="button" aria-label="מסך הבית" title="מסך הבית">
+            🏠
+          </button>
+          <button id="btnOpenSettings" class="btn-settings" type="button" aria-label="הגדרות הורים" title="הגדרות הורים">
+            ⚙️
+          </button>
+        </div>
+      </header>
+
+      <main class="game-stage">
+        <!-- Prompt / Replay Speaker Button -->
+        <div class="prompt-area">
+          <button id="btnSpeakAgain" class="btn-speaker" type="button">
+            <span class="speaker-icon">🔊</span>
+            <span>שמעי שוב</span>
+          </button>
+
+          <!-- Visual Teaching Hint Banner (shown when Emma needs a little help) -->
+          <div id="hintBanner" class="hint-banner hidden" aria-live="polite">
+            <div id="hintText" class="hint-text"></div>
+            <div id="hintDots" class="hint-dots"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Counting Objects (shown in Count mode) -->
+        <div id="countStage" class="count-stage hidden" aria-label="פריטים לספירה"></div>
+
+        <!-- Big Chunky Number Cards -->
+        <div id="cardsGrid" class="cards-grid cols-4"></div>
+      </main>
+    </section>
+
+    <!-- =========================================
+         2b. Learn Numbers Screen (Explore & See Shapes)
+         ========================================= -->
+    <section id="learnScreen" class="screen hidden">
+      <header class="top-bar">
+        <div class="game-title-mini">לומדים מספרים 🦄</div>
+        <div class="top-bar-actions">
+          <button id="btnBackHomeFromLearn" class="btn-home" type="button" aria-label="מסך הבית" title="מסך הבית">
+            🏠
+          </button>
+          <button id="btnOpenSettingsFromLearn" class="btn-settings" type="button" aria-label="הגדרות הורים" title="הגדרות הורים">
+            ⚙️
+          </button>
+        </div>
+      </header>
+
+      <main class="learn-stage">
+        <div id="learnGridWrap" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+          <p class="learn-intro">לחצי על מספר כדי לשמוע איך הוא נראה!</p>
+          <div id="learnGrid" class="learn-grid"></div>
+        </div>
+
+        <div id="spotlightCard" class="spotlight-card hidden">
+          <div id="spotlightDigit" class="spotlight-digit" title="לחצי לשמוע שוב">5</div>
+          <div id="spotlightDesc" class="spotlight-desc"></div>
+          <div id="spotlightItems" class="spotlight-items"></div>
+          <div class="spotlight-nav">
+            <button id="btnSpotlightPrev" class="btn-nav-pill" type="button">➡️ הקודם</button>
+            <button id="btnSpotlightSpeak" class="btn-nav-pill secondary" type="button">🔊 שמעי שוב</button>
+            <button id="btnSpotlightNext" class="btn-nav-pill" type="button">הבא ⬅️</button>
+            <button id="btnSpotlightBack" class="btn-nav-pill" type="button">כל המספרים</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+  </div>
+
+  <!-- =========================================
+       3. Parent Settings Modal
+       ========================================= -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle">הגדרות הורים ⚙️</h2>
+        <button id="btnCloseSettings" class="btn-close" type="button" aria-label="סגור">✕</button>
+      </div>
+
+      <!-- Number Range -->
+      <div class="setting-group">
+        <span class="setting-label">טווח מספרים</span>
+        <div class="segmented-control" data-setting="maxNumber">
+          <button type="button" class="seg-btn" data-value="5">1–5</button>
+          <button type="button" class="seg-btn" data-value="10">1–10</button>
+          <button type="button" class="seg-btn" data-value="20">1–20</button>
+        </div>
+      </div>
+
+      <!-- Game Mode -->
+      <div class="setting-group">
+        <span class="setting-label">מצב משחק</span>
+        <div class="segmented-control" data-setting="mode">
+          <button type="button" class="seg-btn" data-value="find">זיהוי מספר</button>
+          <button type="button" class="seg-btn" data-value="count">ספירה</button>
+          <button type="button" class="seg-btn" data-value="mixed">משולב</button>
+        </div>
+      </div>
+
+      <!-- Number of Cards -->
+      <div class="setting-group">
+        <span class="setting-label">כמות כרטיסיות</span>
+        <div class="segmented-control" data-setting="cardCount">
+          <button type="button" class="seg-btn" data-value="3">3 כרטיסיות</button>
+          <button type="button" class="seg-btn" data-value="4">4 כרטיסיות</button>
+        </div>
+      </div>
+
+      <!-- Speech Tuner Section -->
+      <div class="speech-section">
+        <div class="speech-section-title">הגדרות דיבור 🗣️</div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="voiceSelect">קול בעברית</label>
+          <select id="voiceSelect" class="select-field"></select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="rateSlider">
+            <span>מהירות דיבור</span>
+            <span id="rateValueLabel">1.00</span>
+          </label>
+          <input id="rateSlider" class="range-slider" type="range" min="0.75" max="1.15" step="0.05" value="1.0" />
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="spokenNameInput">הגיית השם (לדיבור)</label>
+          <input id="spokenNameInput" class="input-field" type="text" value="אמה" placeholder="אמה" />
+          <div class="name-presets" aria-label="אפשרויות הגייה לשם">
+            <button type="button" class="preset-chip" data-name="אמה">אמה</button>
+            <button type="button" class="preset-chip" data-name="אֵמָה">אֵמָה</button>
+            <button type="button" class="preset-chip" data-name="אֶמָה">אֶמָה</button>
+          </div>
+        </div>
+
+        <button id="btnTestSpeech" class="btn-test-speech" type="button">בדוק דיבור 🔊</button>
+      </div>
+
+      <!-- Parent Voice Recording Studio (Best Natural Experience!) -->
+      <div class="studio-section">
+        <div class="studio-header">
+          <div class="studio-title">הקלטת קול של אבא/אמא 🎙️</div>
+        </div>
+        <p class="studio-desc">הכי טבעי לאמה! הקליטו בקול שלכם — המשחק ישמיע אתכם במקום הדיבור הממוחשב (נשמר על הטאבלט).</p>
+        <div id="studioStatus" class="studio-status" role="alert"></div>
+        <label class="studio-toggle-row">
+          <span>השתמש בהקלטות שלי</span>
+          <input id="useRecordedToggle" type="checkbox" checked />
+        </label>
+        <div id="studioList" class="studio-list"></div>
+      </div>
+
+      <button id="btnSaveSettings" class="btn-save-close" type="button">שמור וחזור למשחק</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. Natural Hebrew Number Words (Clean spelling without Nikud so Android TTS sounds smooth)
+         ========================================= */
+      const HEBREW_NUMBERS = {
+        1: 'אחת',
+        2: 'שתיים',
+        3: 'שלוש',
+        4: 'ארבע',
+        5: 'חמש',
+        6: 'שש',
+        7: 'שבע',
+        8: 'שמונה',
+        9: 'תשע',
+        10: 'עשר',
+        11: 'אחת עשרה',
+        12: 'שתים עשרה',
+        13: 'שלוש עשרה',
+        14: 'ארבע עשרה',
+        15: 'חמש עשרה',
+        16: 'שש עשרה',
+        17: 'שבע עשרה',
+        18: 'שמונה עשרה',
+        19: 'תשע עשרה',
+        20: 'עשרים'
+      };
+
+      // Friendly visual shape descriptions in clean Israeli Hebrew (no Nikud distortion)
+      const NUMBER_SHAPE_HINTS = {
+        1: 'אחת נראית כמו מקל ישר',
+        2: 'שתיים נראית כמו ברבור',
+        3: 'לשלוש יש שתי בטנים עגולות',
+        4: 'ארבע נראית כמו כיסא הפוך',
+        5: 'לחמש יש כובע ובטן עגולה',
+        6: 'לשש יש בטן עגולה למטה',
+        7: 'שבע נראית כמו דגל',
+        8: 'שמונה נראית כמו איש שלג, שני עיגולים',
+        9: 'לתשע יש ראש עגול למעלה',
+        10: 'עשר זה אחת ואפס ביחד',
+        11: 'אחת עשרה זה אחת ועוד אחת',
+        12: 'שתים עשרה זה אחת ושתיים',
+        13: 'שלוש עשרה זה אחת ושלוש',
+        14: 'ארבע עשרה זה אחת וארבע',
+        15: 'חמש עשרה זה אחת וחמש',
+        16: 'שש עשרה זה אחת ושש',
+        17: 'שבע עשרה זה אחת ושבע',
+        18: 'שמונה עשרה זה אחת ושמונה',
+        19: 'תשע עשרה זה אחת ותשע',
+        20: 'עשרים זה שתיים ואפס ביחד'
+      };
+
+      const COUNT_EMOJIS = ['🐶', '🐱', '🦋', '🍓', '🎈', '🦄', '🐥', '🌸'];
+
+      /* =========================================
+         1b. Dynamic Unicorn Home-Screen Icon & PWA Manifest
+         ========================================= */
+      function setupUnicornPwaManifest() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          // Pastel gradient background with rounded corners
+          const grad = ctx.createLinearGradient(0, 0, 512, 512);
+          grad.addColorStop(0, '#FFE4F0');
+          grad.addColorStop(1, '#D8F0FF');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(0, 0, 512, 512, 110) : ctx.rect(0, 0, 512, 512);
+          ctx.fill();
+
+          // Cute floating sparkles
+          ctx.fillStyle = '#FFD166';
+          ctx.beginPath(); ctx.arc(100, 110, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FF85A1';
+          ctx.beginPath(); ctx.arc(415, 120, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#A78BFA';
+          ctx.beginPath(); ctx.arc(400, 395, 16, 0, Math.PI * 2); ctx.fill();
+
+          // Unicorn emoji + 123 badge drawn cleanly onto PNG icon
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '270px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+          ctx.fillText('🦄', 256, 238);
+
+          // Colorful "1 2 3" pill at bottom
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(126, 376, 260, 84, 42) : ctx.rect(126, 376, 260, 84);
+          ctx.fill();
+
+          ctx.font = '800 58px Rubik, Arial, sans-serif';
+          ctx.fillStyle = '#FF5C8A';
+          ctx.fillText('1', 186, 422);
+          ctx.fillStyle = '#FFB703';
+          ctx.fillText('2', 256, 422);
+          ctx.fillStyle = '#34D399';
+          ctx.fillText('3', 326, 422);
+
+          canvas.toBlob((blob) => {
+            if (!blob) return;
+            const pngUrl = URL.createObjectURL(blob);
+            const appleLink = document.getElementById('appleTouchIcon');
+            if (appleLink) appleLink.href = pngUrl;
+
+            const svgIconHref = document.getElementById('faviconLink')?.href || '';
+            const manifestObj = {
+              name: 'המספרים של אמה',
+              short_name: 'אמה 123',
+              start_url: window.location.href,
+              display: 'standalone',
+              background_color: '#FFF6EB',
+              theme_color: '#FFF6EB',
+              icons: [
+                { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+                { src: svgIconHref, sizes: 'any', type: 'image/svg+xml' }
+              ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestLink = document.getElementById('appManifest');
+            if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+          }, 'image/png');
+        } catch (e) {
+          // Fallback silently to SVG favicon
+        }
+      }
+      setupUnicornPwaManifest();
+
+      /* =========================================
+         2. Settings & Persistence
+         ========================================= */
+      const STORAGE_KEY = 'emma_numbers_settings_v2';
+
+      const DEFAULT_SETTINGS = {
+        maxNumber: 10,
+        mode: 'mixed',      // 'find' | 'count' | 'mixed'
+        cardCount: 4,       // 3 | 4
+        speechRate: 1.0,    // 1.0 avoids Android TTS time-stretch robotic distortion
+        spokenName: 'אמה',
+        voiceURI: '',       // auto-pick best network/neural Hebrew voice if empty
+        useRecordedVoice: true
+      };
+
+      let settings = loadSettings();
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_SETTINGS };
+          return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+        } catch (e) {
+          return { ...DEFAULT_SETTINGS };
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      /* =========================================
+         3. Web Audio API Cheerful Sound Effects
+         ========================================= */
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            audioCtx = new AudioCtx();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function unlockAudio() {
+        getAudioContext();
+      }
+
+      function playPopTick() {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } catch (e) {}
+      }
+
+      function playChime() {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const now = ctx.currentTime;
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const start = now + i * 0.085;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.22, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.32);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.34);
+          });
+        } catch (e) {}
+      }
+
+      function playGentleBoop() {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.16);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } catch (e) {}
+      }
+
+      /* =========================================
+         4. Natural Hebrew Speech Engine + Parent Voice Studio (IndexedDB)
+         ========================================= */
+      let hebrewVoices = [];
+      let speakTimeoutId = null;
+      let activeAudioEl = null;
+      let playbackToken = 0;
+
+      // IndexedDB wrapper for storing Dad/Mom voice recordings locally on the tablet
+      const VoiceDB = {
+        dbPromise: null,
+        open() {
+          if (this.dbPromise) return this.dbPromise;
+          this.dbPromise = new Promise((resolve, reject) => {
+            if (!('indexedDB' in window)) {
+              reject(new Error('No IndexedDB'));
+              return;
+            }
+            const req = indexedDB.open('EmmaVoiceStudioDB', 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('clips')) {
+                db.createObjectStore('clips');
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          return this.dbPromise;
+        },
+        async save(key, blob) {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('clips', 'readwrite');
+            tx.objectStore('clips').put(blob, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        },
+        async getAll() {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('clips', 'readonly');
+            const store = tx.objectStore('clips');
+            const map = {};
+            const req = store.openCursor();
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                map[cursor.key] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve(map);
+              }
+            };
+            req.onerror = () => reject(req.error);
+          });
+        },
+        async remove(key) {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction('clips', 'readwrite');
+            tx.objectStore('clips').delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+      };
+
+      // In-memory cache of recorded audio Blobs (key -> Blob)
+      const recordedClips = {};
+
+      async function loadRecordedClips() {
+        try {
+          const all = await VoiceDB.getAll();
+          Object.assign(recordedClips, all);
+        } catch (e) {
+          // IndexedDB unavailable; fallback silently to TTS
+        }
+      }
+
+      function stopAllVoice() {
+        playbackToken++;
+        if (speakTimeoutId) {
+          clearTimeout(speakTimeoutId);
+          speakTimeoutId = null;
+        }
+        if (activeAudioEl) {
+          try {
+            activeAudioEl.pause();
+            activeAudioEl.currentTime = 0;
+          } catch (e) {}
+          activeAudioEl = null;
+        }
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+      }
+
+      function playBlobOnce(blob, token) {
+        return new Promise((resolve) => {
+          if (token !== playbackToken || !blob) {
+            resolve();
+            return;
+          }
+          try {
+            const url = URL.createObjectURL(blob);
+            const audio = new Audio(url);
+            activeAudioEl = audio;
+            const cleanup = () => {
+              URL.revokeObjectURL(url);
+              if (activeAudioEl === audio) activeAudioEl = null;
+              resolve();
+            };
+            audio.onended = cleanup;
+            audio.onerror = cleanup;
+            audio.play().catch(cleanup);
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      async function playRecordedSequence(keys, fallbackTtsText) {
+        const canUseRecorded =
+          settings.useRecordedVoice &&
+          keys.length > 0 &&
+          keys.every(k => Boolean(recordedClips[k]));
+
+        if (!canUseRecorded) {
+          speakHebrew(fallbackTtsText);
+          return;
+        }
+
+        stopAllVoice();
+        const myToken = playbackToken;
+        for (const key of keys) {
+          if (myToken !== playbackToken) return;
+          await playBlobOnce(recordedClips[key], myToken);
+        }
+      }
+
+      function loadHebrewVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const allVoices = window.speechSynthesis.getVoices() || [];
+        hebrewVoices = allVoices.filter(v =>
+          (v.lang && v.lang.toLowerCase().startsWith('he')) ||
+          (v.lang && v.lang.toLowerCase().startsWith('iw'))
+        );
+
+        // Score voices: strongly prefer neural/network voices (!localService) & Google Hebrew
+        function voiceScore(v) {
+          let score = 0;
+          if (!v.localService) score += 50; // Network/neural voices sound vastly better on Android
+          if (/network|wavenet|neural|natural/i.test(v.name)) score += 30;
+          if (/google/i.test(v.name)) score += 20;
+          if (/he-il/i.test(v.lang)) score += 10;
+          return score;
+        }
+
+        hebrewVoices.sort((a, b) => voiceScore(b) - voiceScore(a));
+        populateVoiceDropdown();
+      }
+
+      function getSelectedVoice() {
+        if (hebrewVoices.length === 0) return null;
+        if (settings.voiceURI) {
+          const match = hebrewVoices.find(v => v.voiceURI === settings.voiceURI);
+          if (match) return match;
+        }
+        return hebrewVoices[0];
+      }
+
+      function speakHebrew(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          stopAllVoice();
+
+          // 60ms delay prevents Chrome Android cancel-then-speak silence bug
+          speakTimeoutId = setTimeout(() => {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'he-IL';
+            utter.rate = Number(settings.speechRate) || 1.0;
+            utter.pitch = 1.0; // Strictly 1.0 prevents metallic/robotic phase distortion on Android
+
+            const voice = getSelectedVoice();
+            if (voice) {
+              utter.voice = voice;
+            }
+            window.speechSynthesis.speak(utter);
+          }, 60);
+        } catch (e) {
+          // Ignore speech errors
+        }
+      }
+
+      /* =========================================
+         5. Natural Spoken Israeli Hebrew Phrases
+         ========================================= */
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function getSpokenName() {
+        const name = (settings.spokenName || '').trim();
+        return name || 'אמה';
+      }
+
+      function getFindPrompt(num) {
+        const name = getSpokenName();
+        const word = HEBREW_NUMBERS[num];
+        return pickRandom([
+          `${name}, איפה המספר ${word}?`,
+          `בואי נמצא את המספר ${word}`,
+          `${name}, את רואה איפה ${word}?`
+        ]);
+      }
+
+      function getCountPrompt() {
+        const name = getSpokenName();
+        return pickRandom([
+          `${name}, כמה יש כאן?`,
+          `בואי נספור ביחד. כמה יש כאן?`
+        ]);
+      }
+
+      function getSuccessPhrase(num) {
+        const name = getSpokenName();
+        const word = HEBREW_NUMBERS[num];
+        return pickRandom([
+          `יופי ${name}!`,
+          `אלופה!`,
+          `כל הכבוד ${name}!`,
+          `בדיוק! זה ${word}!`,
+          `מעולה!`,
+          `איזו חכמה!`
+        ]);
+      }
+
+      function getRetryPhrase(clickedNum, targetNum) {
+        const clickedWord = HEBREW_NUMBERS[clickedNum];
+        const targetWord = HEBREW_NUMBERS[targetNum];
+        const shapeHint = NUMBER_SHAPE_HINTS[targetNum] || '';
+        return pickRandom([
+          `זה ${clickedWord}. בואי נחפש את ${targetWord}. ${shapeHint}`,
+          `קרוב! זה ${clickedWord}. אנחנו מחפשות את ${targetWord}. ${shapeHint}`
+        ]);
+      }
+
+      function getTeachGuidePhrase(targetNum) {
+        const name = getSpokenName();
+        const targetWord = HEBREW_NUMBERS[targetNum];
+        const shapeHint = NUMBER_SHAPE_HINTS[targetNum] || '';
+        return `בואי אראה לך ${name}. הנה המספר ${targetWord}, איפה שהחד קרן מצביע. ${shapeHint}. תלחצי עליו!`;
+      }
+
+      // Smart spoken helpers that automatically prefer Dad/Mom recordings when available
+      function speakCurrentPrompt() {
+        if (currentRoundType === 'find') {
+          playRecordedSequence(['prompt_find', `num_${targetNumber}`], currentPromptText);
+        } else {
+          playRecordedSequence(['prompt_count'], currentPromptText);
+        }
+      }
+
+      function speakNumberWord(num) {
+        playRecordedSequence([`num_${num}`], HEBREW_NUMBERS[num]);
+      }
+
+      function speakSuccess(num) {
+        const availableSuccess = ['success_1', 'success_2'].filter(k => Boolean(recordedClips[k]));
+        if (settings.useRecordedVoice && availableSuccess.length > 0) {
+          playRecordedSequence([pickRandom(availableSuccess)], getSuccessPhrase(num));
+        } else {
+          speakHebrew(getSuccessPhrase(num));
+        }
+      }
+
+      /* =========================================
+         6. Game State & Adaptive Selection
+         ========================================= */
+      let currentRoundType = 'find'; // 'find' | 'count'
+      let targetNumber = 1;
+      let lastTargetNumber = null;
+      let currentPromptText = '';
+      let isRoundLocked = false;
+      let nextRoundTimer = null;
+      let countedCount = 0;
+      let wrongAttempts = 0;
+      let currentSpotlightNum = 1;
+      let spotlightCounted = 0;
+
+      // Adaptive weight map: numbers with misses get slightly higher weight
+      const missWeights = {};
+
+      function pickTargetNumber() {
+        const max = settings.maxNumber;
+        const candidates = [];
+        for (let n = 1; n <= max; n++) {
+          if (n === lastTargetNumber && max > 1) continue;
+          const weight = 1 + (missWeights[n] || 0) * 1.4;
+          candidates.push({ num: n, weight });
+        }
+
+        const totalWeight = candidates.reduce((sum, c) => sum + c.weight, 0);
+        let r = Math.random() * totalWeight;
+        for (const c of candidates) {
+          r -= c.weight;
+          if (r <= 0) return c.num;
+        }
+        return candidates[0].num;
+      }
+
+      function pickChoices(target, count, max) {
+        const set = new Set([target]);
+        while (set.size < count && set.size < max) {
+          const candidate = Math.floor(Math.random() * max) + 1;
+          set.add(candidate);
+        }
+        // Shuffle choices
+        const arr = Array.from(set);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      /* =========================================
+         7. DOM References
+         ========================================= */
+      const startScreen = document.getElementById('startScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const learnScreen = document.getElementById('learnScreen');
+      const btnStartGame = document.getElementById('btnStartGame');
+      const btnStartLearn = document.getElementById('btnStartLearn');
+      const btnBackHomeFromGame = document.getElementById('btnBackHomeFromGame');
+      const btnBackHomeFromLearn = document.getElementById('btnBackHomeFromLearn');
+      const btnOpenSettingsFromLearn = document.getElementById('btnOpenSettingsFromLearn');
+      const btnSpeakAgain = document.getElementById('btnSpeakAgain');
+      const hintBanner = document.getElementById('hintBanner');
+      const hintText = document.getElementById('hintText');
+      const hintDots = document.getElementById('hintDots');
+      const countStage = document.getElementById('countStage');
+      const cardsGrid = document.getElementById('cardsGrid');
+      const celebrationLayer = document.getElementById('celebrationLayer');
+
+      // Learn Screen DOM
+      const learnGridWrap = document.getElementById('learnGridWrap');
+      const learnGrid = document.getElementById('learnGrid');
+      const spotlightCard = document.getElementById('spotlightCard');
+      const spotlightDigit = document.getElementById('spotlightDigit');
+      const spotlightDesc = document.getElementById('spotlightDesc');
+      const spotlightItems = document.getElementById('spotlightItems');
+      const btnSpotlightPrev = document.getElementById('btnSpotlightPrev');
+      const btnSpotlightNext = document.getElementById('btnSpotlightNext');
+      const btnSpotlightSpeak = document.getElementById('btnSpotlightSpeak');
+      const btnSpotlightBack = document.getElementById('btnSpotlightBack');
+
+      // Settings Modal DOM
+      const settingsModal = document.getElementById('settingsModal');
+      const btnOpenSettings = document.getElementById('btnOpenSettings');
+      const btnCloseSettings = document.getElementById('btnCloseSettings');
+      const btnSaveSettings = document.getElementById('btnSaveSettings');
+      const voiceSelect = document.getElementById('voiceSelect');
+      const rateSlider = document.getElementById('rateSlider');
+      const rateValueLabel = document.getElementById('rateValueLabel');
+      const spokenNameInput = document.getElementById('spokenNameInput');
+      const btnTestSpeech = document.getElementById('btnTestSpeech');
+      const useRecordedToggle = document.getElementById('useRecordedToggle');
+      const studioList = document.getElementById('studioList');
+      const studioStatus = document.getElementById('studioStatus');
+
+      /* =========================================
+         8. Round Rendering & Interaction
+         ========================================= */
+      function startNewRound() {
+        if (nextRoundTimer) {
+          clearTimeout(nextRoundTimer);
+          nextRoundTimer = null;
+        }
+        isRoundLocked = false;
+        countedCount = 0;
+        wrongAttempts = 0;
+        hideHintBanner();
+
+        // Decide round type
+        if (settings.mode === 'mixed') {
+          currentRoundType = currentRoundType === 'find' ? 'count' : 'find';
+        } else {
+          currentRoundType = settings.mode;
+        }
+
+        targetNumber = pickTargetNumber();
+        lastTargetNumber = targetNumber;
+
+        const choices = pickChoices(targetNumber, settings.cardCount, settings.maxNumber);
+
+        // Render Count Stage if in 'count' mode
+        if (currentRoundType === 'count') {
+          renderCountObjects(targetNumber);
+          countStage.classList.remove('hidden');
+          currentPromptText = getCountPrompt();
+        } else {
+          countStage.classList.add('hidden');
+          countStage.innerHTML = '';
+          currentPromptText = getFindPrompt(targetNumber);
+        }
+
+        // Render Number Cards
+        renderNumberCards(choices);
+
+        // Speak the prompt (uses Parent Voice if recorded, otherwise improved Hebrew TTS)
+        speakCurrentPrompt();
+      }
+
+      function renderCountObjects(count) {
+        countStage.innerHTML = '';
+        const emoji = pickRandom(COUNT_EMOJIS);
+        const isCompact = count > 10;
+
+        for (let i = 0; i < count; i++) {
+          const item = document.createElement('div');
+          item.className = 'count-item' + (isCompact ? ' compact' : '');
+          item.textContent = emoji;
+          item.dataset.counted = 'false';
+
+          item.addEventListener('click', () => {
+            if (isRoundLocked) return;
+            if (item.dataset.counted === 'true') {
+              const existingNum = Number(item.dataset.countNum);
+              item.classList.remove('counted');
+              void item.offsetWidth;
+              item.classList.add('counted');
+              playPopTick();
+              speakNumberWord(existingNum);
+              return;
+            }
+
+            countedCount++;
+            item.dataset.counted = 'true';
+            item.dataset.countNum = String(countedCount);
+            item.classList.add('counted');
+
+            const badge = document.createElement('span');
+            badge.className = 'count-badge';
+            badge.textContent = String(countedCount);
+            item.appendChild(badge);
+
+            playPopTick();
+            speakNumberWord(countedCount);
+          });
+
+          countStage.appendChild(item);
+        }
+      }
+
+      function renderNumberCards(choices) {
+        cardsGrid.innerHTML = '';
+        cardsGrid.className = `cards-grid cols-${choices.length}`;
+
+        const colorIndices = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+
+        choices.forEach((num, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `num-card card-color-${colorIndices[idx % 4]}`;
+          btn.textContent = String(num);
+          btn.dataset.num = String(num);
+
+          btn.addEventListener('click', () => handleCardTap(btn, num));
+          cardsGrid.appendChild(btn);
+        });
+      }
+
+      function handleCardTap(cardBtn, tappedNum) {
+        if (isRoundLocked) return;
+
+        if (tappedNum === targetNumber) {
+          // Correct!
+          isRoundLocked = true;
+          if (missWeights[targetNumber] > 0) {
+            missWeights[targetNumber] = Math.max(0, missWeights[targetNumber] - 1);
+          }
+
+          cardBtn.classList.add('correct-celebrate');
+          Array.from(cardsGrid.children).forEach(el => {
+            if (el !== cardBtn) el.classList.add('fade-other');
+          });
+
+          playChime();
+          launchCelebration();
+          speakSuccess(targetNumber);
+
+          nextRoundTimer = setTimeout(() => {
+            startNewRound();
+          }, 1850);
+        } else {
+          // Gentle progressive teaching retry
+          wrongAttempts++;
+          missWeights[targetNumber] = Math.min(4, (missWeights[targetNumber] || 0) + 1);
+
+          cardBtn.classList.remove('wrong-wiggle');
+          void cardBtn.offsetWidth;
+          cardBtn.classList.add('wrong-wiggle');
+
+          playGentleBoop();
+
+          if (wrongAttempts === 1) {
+            showHintBanner(`🦄 רמז: ${NUMBER_SHAPE_HINTS[targetNumber]}`, false);
+            if (settings.useRecordedVoice && recordedClips['retry']) {
+              const seq = recordedClips[`num_${targetNumber}`] ? ['retry', `num_${targetNumber}`] : ['retry'];
+              playRecordedSequence(seq, getRetryPhrase(tappedNum, targetNumber));
+            } else {
+              speakHebrew(getRetryPhrase(tappedNum, targetNumber));
+            }
+          } else {
+            showHintBanner(`🦄 הנה המספר ${targetNumber}! ${NUMBER_SHAPE_HINTS[targetNumber]}`, true);
+            highlightCorrectCardForTeaching();
+            speakHebrew(getTeachGuidePhrase(targetNumber));
+          }
+        }
+      }
+
+      function hideHintBanner() {
+        hintBanner.classList.add('hidden');
+        hintText.textContent = '';
+        hintDots.innerHTML = '';
+      }
+
+      function showHintBanner(message, showVisualDots) {
+        hintText.textContent = message;
+        hintDots.innerHTML = '';
+        if (showVisualDots && currentRoundType === 'find') {
+          for (let i = 0; i < targetNumber; i++) {
+            const star = document.createElement('span');
+            star.textContent = '⭐';
+            hintDots.appendChild(star);
+          }
+        }
+        hintBanner.classList.remove('hidden');
+      }
+
+      function highlightCorrectCardForTeaching() {
+        const correctBtn = Array.from(cardsGrid.children).find(
+          el => Number(el.dataset.num) === targetNumber
+        );
+        if (!correctBtn || correctBtn.classList.contains('teach-highlight')) return;
+
+        correctBtn.classList.add('teach-highlight');
+        const pointer = document.createElement('span');
+        pointer.className = 'unicorn-pointer';
+        pointer.textContent = '🦄👇';
+        pointer.setAttribute('aria-hidden', 'true');
+        correctBtn.appendChild(pointer);
+      }
+
+      /* =========================================
+         8b. Learn Numbers Mode ("בואי נכיר מספרים")
+         ========================================= */
+      function renderLearnGrid() {
+        learnGrid.innerHTML = '';
+        for (let n = 1; n <= settings.maxNumber; n++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `learn-num-btn card-color-${(n - 1) % 4}`;
+          btn.textContent = String(n);
+          btn.addEventListener('click', () => {
+            unlockAudio();
+            showNumberSpotlight(n);
+          });
+          learnGrid.appendChild(btn);
+        }
+      }
+
+      function showNumberSpotlight(num) {
+        currentSpotlightNum = num;
+        spotlightCounted = 0;
+
+        learnGridWrap.classList.add('hidden');
+        spotlightCard.classList.remove('hidden');
+
+        spotlightDigit.textContent = String(num);
+        spotlightDigit.style.animation = 'none';
+        void spotlightDigit.offsetWidth;
+        spotlightDigit.style.animation = '';
+
+        spotlightDesc.textContent = NUMBER_SHAPE_HINTS[num] || '';
+
+        spotlightItems.innerHTML = '';
+        const emoji = COUNT_EMOJIS[(num - 1) % COUNT_EMOJIS.length];
+        const isCompact = num > 10;
+        for (let i = 0; i < num; i++) {
+          const item = document.createElement('div');
+          item.className = 'count-item' + (isCompact ? ' compact' : '');
+          item.textContent = emoji;
+          item.dataset.counted = 'false';
+
+          item.addEventListener('click', () => {
+            unlockAudio();
+            if (item.dataset.counted === 'true') {
+              const existingNum = Number(item.dataset.countNum);
+              playPopTick();
+              speakNumberWord(existingNum);
+              return;
+            }
+            spotlightCounted++;
+            item.dataset.counted = 'true';
+            item.dataset.countNum = String(spotlightCounted);
+            item.classList.add('counted');
+
+            const badge = document.createElement('span');
+            badge.className = 'count-badge';
+            badge.textContent = String(spotlightCounted);
+            item.appendChild(badge);
+
+            playPopTick();
+            speakNumberWord(spotlightCounted);
+          });
+
+          spotlightItems.appendChild(item);
+        }
+
+        speakSpotlightNumber(num);
+      }
+
+      function speakSpotlightNumber(num) {
+        const word = HEBREW_NUMBERS[num];
+        const shapeHint = NUMBER_SHAPE_HINTS[num] || '';
+        if (settings.useRecordedVoice && recordedClips[`num_${num}`]) {
+          playRecordedSequence([`num_${num}`], `הנה המספר ${word}! ${shapeHint}`);
+        } else {
+          speakHebrew(`הנה המספר ${word}! ${shapeHint}`);
+        }
+      }
+
+      /* =========================================
+         9. Celebration Animation (Confetti & Balloons)
+         ========================================= */
+      function launchCelebration() {
+        celebrationLayer.innerHTML = '';
+        const colors = ['#FF6B8B', '#FFD166', '#4CD964', '#5AC8FA', '#A78BFA', '#FF9F43'];
+
+        for (let i = 0; i < 28; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.width = (10 + Math.random() * 10) + 'px';
+          piece.style.height = (10 + Math.random() * 10) + 'px';
+          piece.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+          piece.style.animationDelay = (Math.random() * 0.25) + 's';
+          celebrationLayer.appendChild(piece);
+        }
+
+        const balloons = ['🎈', '⭐', '🎉', '🦄', '💖'];
+        for (let i = 0; i < 6; i++) {
+          const b = document.createElement('div');
+          b.className = 'balloon-piece';
+          b.textContent = balloons[i % balloons.length];
+          b.style.left = (10 + Math.random() * 80) + 'vw';
+          b.style.animationDuration = (1.4 + Math.random() * 0.7) + 's';
+          b.style.animationDelay = (Math.random() * 0.2) + 's';
+          celebrationLayer.appendChild(b);
+        }
+
+        setTimeout(() => {
+          celebrationLayer.innerHTML = '';
+        }, 2300);
+      }
+
+      /* =========================================
+         10. Settings Modal & Parent Voice Studio Logic
+         ========================================= */
+      let activeRecorder = null;
+      let activeRecordingKey = null;
+      let activeMicStream = null;
+
+      function showStudioStatus(msg) {
+        if (!msg) {
+          studioStatus.textContent = '';
+          studioStatus.classList.remove('visible');
+          return;
+        }
+        studioStatus.textContent = msg;
+        studioStatus.classList.add('visible');
+      }
+
+      function stopActiveRecording() {
+        if (activeRecorder && activeRecorder.state === 'recording') {
+          try { activeRecorder.stop(); } catch (e) {}
+        }
+        if (activeMicStream) {
+          activeMicStream.getTracks().forEach(t => t.stop());
+          activeMicStream = null;
+        }
+        activeRecorder = null;
+        activeRecordingKey = null;
+      }
+
+      function getStudioItems() {
+        const items = [
+          { key: 'prompt_find', label: '״אמה, איפה המספר...״' },
+          { key: 'prompt_count', label: '״אמה, כמה יש כאן?״' },
+          { key: 'success_1', label: '״כל הכבוד אמה! אלופה!״' },
+          { key: 'success_2', label: '״יופי אמה! איזו חכמה!״' },
+          { key: 'retry', label: '״בואי ננסה שוב!״' }
+        ];
+        for (let n = 1; n <= settings.maxNumber; n++) {
+          items.push({ key: `num_${n}`, label: `מספר ${n} (${HEBREW_NUMBERS[n]})` });
+        }
+        return items;
+      }
+
+      async function toggleRecordClip(key) {
+        showStudioStatus('');
+        stopAllVoice();
+
+        if (activeRecordingKey === key) {
+          stopActiveRecording();
+          renderStudioList();
+          return;
+        }
+
+        if (activeRecordingKey) {
+          stopActiveRecording();
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+          showStudioStatus('הדפדפן לא תומך בהקלטת מיקרופון כאן (נדרש חיבור HTTPS מאובטח).');
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          activeMicStream = stream;
+          const chunks = [];
+          const recorder = new MediaRecorder(stream);
+          activeRecorder = recorder;
+          activeRecordingKey = key;
+
+          recorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+
+          recorder.onstop = async () => {
+            const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+            if (activeMicStream) {
+              activeMicStream.getTracks().forEach(t => t.stop());
+              activeMicStream = null;
+            }
+            activeRecorder = null;
+            activeRecordingKey = null;
+
+            if (blob.size > 0) {
+              recordedClips[key] = blob;
+              try {
+                await VoiceDB.save(key, blob);
+              } catch (e) {}
+            }
+            renderStudioList();
+          };
+
+          recorder.start();
+          renderStudioList();
+        } catch (err) {
+          showStudioStatus('אין גישה למיקרופון. יש לאשר הרשאת מיקרופון בדפדפן.');
+          stopActiveRecording();
+          renderStudioList();
+        }
+      }
+
+      function renderStudioList() {
+        studioList.innerHTML = '';
+        const items = getStudioItems();
+
+        items.forEach(({ key, label }) => {
+          const row = document.createElement('div');
+          row.className = 'studio-row';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'studio-row-label';
+          lbl.textContent = label;
+
+          const actions = document.createElement('div');
+          actions.className = 'studio-row-actions';
+
+          const hasClip = Boolean(recordedClips[key]);
+          const isRec = activeRecordingKey === key;
+
+          const btnRec = document.createElement('button');
+          btnRec.type = 'button';
+          btnRec.className = 'btn-rec' + (isRec ? ' recording' : '');
+          btnRec.textContent = isRec ? '⏹️ עצור' : (hasClip ? '🎙️ הקלט שוב' : '🎙️ הקלט');
+          btnRec.addEventListener('click', () => toggleRecordClip(key));
+          actions.appendChild(btnRec);
+
+          if (hasClip && !isRec) {
+            const btnPlay = document.createElement('button');
+            btnPlay.type = 'button';
+            btnPlay.className = 'btn-rec-mini play';
+            btnPlay.title = 'השמע';
+            btnPlay.textContent = '▶️';
+            btnPlay.addEventListener('click', () => {
+              stopAllVoice();
+              playBlobOnce(recordedClips[key], playbackToken);
+            });
+            actions.appendChild(btnPlay);
+
+            const btnDel = document.createElement('button');
+            btnDel.type = 'button';
+            btnDel.className = 'btn-rec-mini del';
+            btnDel.title = 'מחק';
+            btnDel.textContent = '🗑️';
+            btnDel.addEventListener('click', async () => {
+              delete recordedClips[key];
+              try { await VoiceDB.remove(key); } catch (e) {}
+              renderStudioList();
+            });
+            actions.appendChild(btnDel);
+          }
+
+          row.appendChild(lbl);
+          row.appendChild(actions);
+          studioList.appendChild(row);
+        });
+      }
+
+      function populateVoiceDropdown() {
+        voiceSelect.innerHTML = '';
+        if (hebrewVoices.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'קול עברי ברירת מחדל של המכשיר';
+          voiceSelect.appendChild(opt);
+          return;
+        }
+
+        hebrewVoices.forEach(voice => {
+          const opt = document.createElement('option');
+          opt.value = voice.voiceURI;
+          const qualityTag = !voice.localService ? '⭐ איכות גבוהה' : 'מקומי';
+          opt.textContent = `${voice.name} (${qualityTag})`;
+          if (settings.voiceURI && voice.voiceURI === settings.voiceURI) {
+            opt.selected = true;
+          }
+          voiceSelect.appendChild(opt);
+        });
+
+        if (!settings.voiceURI && hebrewVoices[0]) {
+          voiceSelect.value = hebrewVoices[0].voiceURI;
+        }
+      }
+
+      function syncSettingsUI() {
+        document.querySelectorAll('.segmented-control').forEach(group => {
+          const key = group.dataset.setting;
+          const currentVal = String(settings[key]);
+          group.querySelectorAll('.seg-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.value === currentVal);
+          });
+        });
+
+        rateSlider.value = settings.speechRate;
+        rateValueLabel.textContent = Number(settings.speechRate).toFixed(2);
+        spokenNameInput.value = settings.spokenName;
+        useRecordedToggle.checked = Boolean(settings.useRecordedVoice);
+        showStudioStatus('');
+        populateVoiceDropdown();
+        renderStudioList();
+      }
+
+      function openSettingsModal() {
+        syncSettingsUI();
+        settingsModal.classList.remove('hidden');
+      }
+
+      function closeSettingsModal(applyChanges) {
+        stopActiveRecording();
+        if (applyChanges) {
+          settings.speechRate = parseFloat(rateSlider.value) || 1.0;
+          settings.spokenName = spokenNameInput.value.trim() || 'אמה';
+          settings.voiceURI = voiceSelect.value || '';
+          settings.useRecordedVoice = useRecordedToggle.checked;
+          saveSettings();
+          if (!gameScreen.classList.contains('hidden')) {
+            startNewRound();
+          } else if (!learnScreen.classList.contains('hidden')) {
+            renderLearnGrid();
+          }
+        }
+        settingsModal.classList.add('hidden');
+      }
+
+      // Segmented button clicks
+      document.querySelectorAll('.segmented-control').forEach(group => {
+        group.addEventListener('click', (e) => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          const key = group.dataset.setting;
+          const rawVal = btn.dataset.value;
+          settings[key] = (key === 'maxNumber' || key === 'cardCount') ? Number(rawVal) : rawVal;
+
+          group.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (key === 'maxNumber') renderStudioList();
+        });
+      });
+
+      // Quick name pronunciation chips
+      document.querySelectorAll('.preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const val = chip.dataset.name;
+          spokenNameInput.value = val;
+          settings.spokenName = val;
+          unlockAudio();
+          speakHebrew(`היי ${val}, איפה המספר חמש?`);
+        });
+      });
+
+      useRecordedToggle.addEventListener('change', () => {
+        settings.useRecordedVoice = useRecordedToggle.checked;
+      });
+
+      rateSlider.addEventListener('input', () => {
+        settings.speechRate = parseFloat(rateSlider.value);
+        rateValueLabel.textContent = settings.speechRate.toFixed(2);
+      });
+
+      voiceSelect.addEventListener('change', () => {
+        settings.voiceURI = voiceSelect.value;
+      });
+
+      spokenNameInput.addEventListener('input', () => {
+        settings.spokenName = spokenNameInput.value;
+      });
+
+      btnTestSpeech.addEventListener('click', () => {
+        unlockAudio();
+        settings.speechRate = parseFloat(rateSlider.value) || 1.0;
+        settings.spokenName = spokenNameInput.value.trim() || 'אמה';
+        settings.voiceURI = voiceSelect.value || '';
+        speakHebrew(`היי ${getSpokenName()}, איפה המספר חמש?`);
+      });
+
+      btnOpenSettings.addEventListener('click', openSettingsModal);
+      btnOpenSettingsFromLearn.addEventListener('click', openSettingsModal);
+      btnCloseSettings.addEventListener('click', () => closeSettingsModal(false));
+      btnSaveSettings.addEventListener('click', () => closeSettingsModal(true));
+
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) {
+          closeSettingsModal(false);
+        }
+      });
+
+      /* =========================================
+         11. Start Game, Learn Mode & Navigation
+         ========================================= */
+      function goHome() {
+        if (nextRoundTimer) {
+          clearTimeout(nextRoundTimer);
+          nextRoundTimer = null;
+        }
+        stopAllVoice();
+        gameScreen.classList.add('hidden');
+        learnScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+      }
+
+      btnStartGame.addEventListener('click', () => {
+        unlockAudio();
+        loadHebrewVoices();
+        startScreen.classList.add('hidden');
+        learnScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+        startNewRound();
+      });
+
+      btnStartLearn.addEventListener('click', () => {
+        unlockAudio();
+        loadHebrewVoices();
+        startScreen.classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        learnScreen.classList.remove('hidden');
+        spotlightCard.classList.add('hidden');
+        learnGridWrap.classList.remove('hidden');
+        renderLearnGrid();
+        speakHebrew(`${getSpokenName()}, לחצי על איזה מספר שאת רוצה ונכיר אותו ביחד!`);
+      });
+
+      btnBackHomeFromGame.addEventListener('click', goHome);
+      btnBackHomeFromLearn.addEventListener('click', goHome);
+
+      spotlightDigit.addEventListener('click', () => {
+        unlockAudio();
+        speakSpotlightNumber(currentSpotlightNum);
+      });
+
+      btnSpotlightSpeak.addEventListener('click', () => {
+        unlockAudio();
+        speakSpotlightNumber(currentSpotlightNum);
+      });
+
+      btnSpotlightPrev.addEventListener('click', () => {
+        unlockAudio();
+        const prev = currentSpotlightNum > 1 ? currentSpotlightNum - 1 : settings.maxNumber;
+        showNumberSpotlight(prev);
+      });
+
+      btnSpotlightNext.addEventListener('click', () => {
+        unlockAudio();
+        const next = currentSpotlightNum < settings.maxNumber ? currentSpotlightNum + 1 : 1;
+        showNumberSpotlight(next);
+      });
+
+      btnSpotlightBack.addEventListener('click', () => {
+        spotlightCard.classList.add('hidden');
+        learnGridWrap.classList.remove('hidden');
+      });
+
+      btnSpeakAgain.addEventListener('click', () => {
+        unlockAudio();
+        if (currentPromptText) {
+          speakCurrentPrompt();
+        }
+      });
+
+      // Initialize Hebrew voices & load saved parent recordings after DOM is ready
+      loadRecordedClips();
+      if ('speechSynthesis' in window) {
+        loadHebrewVoices();
+        window.speechSynthesis.onvoiceschanged = loadHebrewVoices;
+      }
+
+    })();
+  </script>
+</body>
+</html>
